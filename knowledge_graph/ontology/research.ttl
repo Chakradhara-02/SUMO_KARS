@@ -1,0 +1,47 @@
+@prefix k: <https://sumo-kars.local/research#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sf: <http://www.opengis.net/ont/sf#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+k:Ontology a owl:Ontology .
+k:Position a owl:Class . k:Speed a owl:Class . k:SpeedLimit a owl:Class .
+k:TrafficLightColor a owl:Class . k:LaneMarking a owl:Class .
+k:FrameScene a owl:Class . k:SequentialScene a owl:Class .
+k:Vehicle a owl:Class; owl:equivalentClass [a owl:Class; owl:intersectionOf (
+ [a owl:Restriction; owl:onProperty k:locatedAt; owl:someValuesFrom k:Position]
+ [a owl:Restriction; owl:onProperty k:hasSpeed; owl:someValuesFrom k:Speed])].
+k:Lane a owl:Class; owl:equivalentClass [a owl:Class; owl:unionOf (
+ [a owl:Restriction; owl:onProperty k:hasNextLane; owl:someValuesFrom k:Lane]
+ [a owl:Restriction; owl:onProperty k:hasPreviousLane; owl:someValuesFrom k:Lane]
+ [a owl:Restriction; owl:onProperty k:hasLeftLane; owl:someValuesFrom k:Lane]
+ [a owl:Restriction; owl:onProperty k:hasRightLane; owl:someValuesFrom k:Lane])].
+k:laneHasSlice a owl:ObjectProperty; owl:inverseOf k:sliceOfLane .
+k:LaneSlice a owl:Class; owl:equivalentClass [a owl:Class; owl:intersectionOf (
+ [a owl:Restriction; owl:onProperty k:sliceOfLane; owl:someValuesFrom k:Lane]
+ [a owl:Restriction; owl:onProperty k:laneSliceHasWidth; owl:someValuesFrom xsd:double]
+ [a owl:Restriction; owl:onProperty k:hasLaneMarking; owl:someValuesFrom k:LaneMarking])].
+k:TrafficLightStopArea a owl:Class; rdfs:subClassOf k:StopArea .
+k:YieldStopArea a owl:Class; rdfs:subClassOf k:StopArea .
+k:StopSignArea a owl:Class; rdfs:subClassOf k:StopArea .
+k:StopArea a owl:Class; owl:equivalentClass [a owl:Class; owl:unionOf
+ (k:TrafficLightStopArea k:YieldStopArea k:StopSignArea)].
+k:Walkway a owl:Class; owl:equivalentClass [a owl:Restriction; owl:onProperty k:walkwayIsNextTo; owl:someValuesFrom k:Lane].
+k:PedCrossing a owl:Class; owl:equivalentClass [a owl:Restriction; owl:onProperty k:connectsWalkways;
+ owl:maxQualifiedCardinality "2"^^xsd:nonNegativeInteger; owl:onClass k:Walkway].
+k:Intersection a owl:Class; owl:equivalentClass [a owl:Class; owl:intersectionOf (
+ [a owl:Restriction; owl:onProperty k:hasLane; owl:someValuesFrom k:Lane]
+ [a owl:Restriction; owl:onProperty k:controlledBy; owl:someValuesFrom k:TrafficLight])].
+k:TrafficLight a owl:Class; owl:equivalentClass [a owl:Class; owl:intersectionOf (
+ [a owl:Restriction; owl:onProperty k:controls; owl:someValuesFrom k:Intersection]
+ [a owl:Restriction; owl:onProperty k:hasCurrentColor; owl:someValuesFrom k:TrafficLightColor]
+ [a owl:Restriction; owl:onProperty k:hasFutureColor; owl:someValuesFrom k:TrafficLightColor])].
+k:RoadBlock a owl:Class; owl:equivalentClass [a owl:Restriction; owl:onProperty k:hasType;
+ owl:someValuesFrom [a owl:Class; owl:oneOf (k:Construction k:Accident)]].
+k:SpeedLimitZone a owl:Class; owl:equivalentClass [a owl:Class; owl:intersectionOf (
+ [a owl:Restriction; owl:onProperty k:hasSpeedLimit; owl:someValuesFrom k:SpeedLimit]
+ [a owl:Restriction; owl:onProperty k:hasSpeedLimitValue; owl:someValuesFrom xsd:integer])].
+k:Pedestrian a owl:Class . k:PassengerVehicle a owl:Class; rdfs:subClassOf k:Vehicle .
+k:hasBoundary a owl:ObjectProperty; rdfs:range sf:Geometry .
+k:hasShape a owl:ObjectProperty; rdfs:range sf:Geometry .
+geo:asWKT a owl:DatatypeProperty .

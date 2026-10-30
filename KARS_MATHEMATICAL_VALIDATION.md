@@ -17,3 +17,7 @@ Implementation: research/reachability.py. InputEffectSet gives c+G[-1,1]^m; inpu
 28 cumulative tests passed in 1.78 s. Independent brute-force control-corner support tests establish small-case superposition; independent LP convex-combination feasibility agrees with every stored transition in the small fixture. Cell unions equal reference control-corner hulls. A missing file or edited transition data raises OfflineDataUnavailable; no silent online graph rebuild.
 
 Limit: pairwise region transition feasibility does not guarantee a common continuous state witness along an arbitrary multi-edge graph path. The later trajectory solve must enforce dynamics jointly. The paper itself does not specify all discretization/abstraction details; this exact axial geometric realization is a declared reconstruction, not claimed author source code.
+
+## Phase 3: semantic extraction
+
+research/knowledge.py implements explicit geometry-aware SPARQL rules on static + current named scene graphs. Six tests verify graph-only speed/shape changes, timed restrictions, phase schedules, protected participants, schema declarations and frame-history isolation. 34 cumulative tests passed in 1.77 s. No general OWL-DL classifier is run. Overlapping speed-zone extraction extends Algorithm 1 containment to partial overlap while preserving the zone shape for downstream intersection; this interpretation is explicit. End-to-end plan mutation acceptance is deferred until the research planner is connected.
