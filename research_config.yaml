@@ -9,6 +9,8 @@ velocity_lower: [0.0, -3.0]
 velocity_upper: [22.2222222222, 3.0]
 alpha: [1.0, 1.0, 1.0]
 beta: [0.1, 0.3, 1.0]
+# Eq. 29 repeats beta2 in print; prose defines beta3. Both are executable.
+trajectory_objective_reading: three_weights
 merge_threshold: 0.25
 replan_seconds: 1.0
 # Explicit engineering interpretation of the paper's situational assessment.

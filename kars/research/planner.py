@@ -11,7 +11,7 @@ from .trajectory import optimize_trajectory
 
 
 def configuration_space(restriction,length,width):
-    if restriction.category not in ('RoadBlock','construction','accident','Vehicle','PassengerVehicle','Pedestrian','LaneMarking'):
+    if restriction.category not in ('RoadBlock','construction','accident','Vehicle','PassengerVehicle','Pedestrian','LaneMarking','Walkway'):
         return restriction
     # Axis-aligned rectangle Minkowski sum for a front-bumper ego reference.
     # Arbitrary polygon bounding boxes are conservative, not exact Minkowski sums.

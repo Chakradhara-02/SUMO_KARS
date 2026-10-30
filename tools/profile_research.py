@@ -23,7 +23,7 @@ def fixture(steps,overrides=None):
         q=PointState(vehicle['x_m'],vehicle['speed_mps'],vehicle['y_m'],0.,state.time)
         kg.add_vehicle(vehicle['sumo_vehicle'],q,vehicle['length_m'],vehicle['width_m'],steps,config['dt'])
     planner=ResearchPlanner(cache,model,steps,config['grid'],CostWeights(*config['alpha']),
-        TrajectoryWeights(*config['beta']),config['merge_threshold'])
+        TrajectoryWeights(*config['beta'],reading=config.get('trajectory_objective_reading','three_weights')),config['merge_threshold'])
     allowed=box(ego['length_m'],-9.6+ego['width_m']/2,1000,-ego['width_m']/2)
     return planner,state,kg,allowed,LineString([(0,-4.8),(1000,-4.8)]),ego,scene
 

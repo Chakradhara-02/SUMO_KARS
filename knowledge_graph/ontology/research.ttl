@@ -42,6 +42,20 @@ k:SpeedLimitZone a owl:Class; owl:equivalentClass [a owl:Class; owl:intersection
  [a owl:Restriction; owl:onProperty k:hasSpeedLimit; owl:someValuesFrom k:SpeedLimit]
  [a owl:Restriction; owl:onProperty k:hasSpeedLimitValue; owl:someValuesFrom xsd:integer])].
 k:Pedestrian a owl:Class . k:PassengerVehicle a owl:Class; rdfs:subClassOf k:Vehicle .
+k:VehicleOccupancy a owl:Class . k:PassengerVehicleOccupancy a owl:Class; rdfs:subClassOf k:VehicleOccupancy .
+k:Construction a owl:NamedIndividual . k:Accident a owl:NamedIndividual .
+k:hasPhase a owl:ObjectProperty . k:hasCategory a owl:DatatypeProperty .
+k:prohibitsCrossing a owl:DatatypeProperty . k:hasEgoClearance a owl:DatatypeProperty .
+k:speedLimitUnit a owl:DatatypeProperty .
+k:locatedAt a owl:ObjectProperty . k:hasSpeed a owl:ObjectProperty . k:hasType a owl:ObjectProperty .
+k:hasNextLane a owl:ObjectProperty . k:hasPreviousLane a owl:ObjectProperty .
+k:hasLeftLane a owl:ObjectProperty . k:hasRightLane a owl:ObjectProperty .
+k:sliceOfLane a owl:ObjectProperty . k:hasLaneMarking a owl:ObjectProperty .
+k:walkwayIsNextTo a owl:ObjectProperty . k:connectsWalkways a owl:ObjectProperty .
+k:hasLane a owl:ObjectProperty . k:controls a owl:ObjectProperty . k:controlledBy a owl:ObjectProperty .
+k:hasCurrentColor a owl:ObjectProperty . k:hasFutureColor a owl:ObjectProperty .
+k:hasSpeedLimit a owl:ObjectProperty . k:hasSpeedLimitValue a owl:DatatypeProperty .
+k:laneSliceHasWidth a owl:DatatypeProperty .
 k:hasBoundary a owl:ObjectProperty; rdfs:range sf:Geometry .
 k:hasShape a owl:ObjectProperty; rdfs:range sf:Geometry .
 geo:asWKT a owl:DatatypeProperty .

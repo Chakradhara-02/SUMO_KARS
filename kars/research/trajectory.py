@@ -19,10 +19,15 @@ class TrajectoryWeights:
     acceleration: float
     jerk: float
     reference: float
+    reading: str = 'three_weights'
 
     def __post_init__(self):
         if not all(math.isfinite(v) and v>=0 for v in (self.acceleration,self.jerk,self.reference)):
             raise ValueError('Explicit finite nonnegative trajectory weights required')
+        if self.reading not in ('three_weights','printed_beta2'):raise ValueError('Unknown Eq. 29 reading')
+
+    @property
+    def reference_coefficient(self):return self.jerk if self.reading=='printed_beta2' else self.reference
 
 
 @dataclass
@@ -38,6 +43,18 @@ class TrajectoryResult:
 def finite_differences(positions,dt):
     values=np.asarray(positions,dtype=float)
     return np.diff(values,n=2)/dt**2,np.diff(values,n=3)/dt**3
+
+
+def position_objective(positions,reference,dt,weights):
+    """Eq. 29-31; U/J are vectors, squared means sum of squared entries."""
+    acceleration,jerk=finite_differences(positions,dt)
+    deviation=np.asarray(positions)-np.asarray(reference)
+    return _objective_terms(acceleration,jerk,deviation,weights)
+
+
+def _objective_terms(acceleration,jerk,deviation,weights):
+    return float(weights.acceleration*np.sum(acceleration**2)+weights.jerk*np.sum(jerk**2)
+                 +weights.reference_coefficient*np.sum(deviation**2))
 
 
 @lru_cache(maxsize=2048)
@@ -124,10 +141,10 @@ def optimize_trajectory(initial,regions,model,weights,restrictions=(),allowed=No
     D2=np.diff(X,n=2,axis=0)/model.dt**2;D3=np.diff(X,n=3,axis=0)/model.dt**3
     c2=np.diff(free_x,n=2)/model.dt**2;c3=np.diff(free_x,n=3)/model.dt**3
     reference=np.array([r.centroid.x for r in regions]);deviation=free_x-reference
-    H=weights.acceleration*(D2.T@D2)+weights.jerk*(D3.T@D3)+weights.reference*(X.T@X)
-    linear=weights.acceleration*D2.T@c2+weights.jerk*D3.T@c3+weights.reference*X.T@deviation
+    H=weights.acceleration*(D2.T@D2)+weights.jerk*(D3.T@D3)+weights.reference_coefficient*(X.T@X)
+    linear=weights.acceleration*D2.T@c2+weights.jerk*D3.T@c3+weights.reference_coefficient*X.T@deviation
     scale=max(1.,float(np.max(np.abs(H)))/1000.)
-    objective=lambda u:float(weights.acceleration*np.sum((D2@u+c2)**2)+weights.jerk*np.sum((D3@u+c3)**2)+weights.reference*np.sum((X@u+deviation)**2))
+    objective=lambda u:_objective_terms(D2@u+c2,D3@u+c3,X@u+deviation,weights)
     solver_constraints=[]
     if fixed.any():solver_constraints.append(LinearConstraint(constraints[fixed],lo[fixed],hi[fixed]))
     if (~fixed).any():solver_constraints.append(LinearConstraint(constraints[~fixed],lo[~fixed],hi[~fixed]))

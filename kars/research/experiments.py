@@ -4,6 +4,7 @@ import json
 from kars.models import ROOT
 from kars.simulation import run_simulation
 from .sumo import prepare_offline,settings
+from .metrics import aggregate_runs
 
 
 def condition_manifest(trials=15):
@@ -47,4 +48,5 @@ def run_manifest(folder,ids=None,duration=8.,trials=15):
         results.append({'id':condition['id'],'status':'MEASURED_SYNTHETIC','metrics':metrics})
         (folder/'results.json').write_text(json.dumps(results,indent=2))
     (folder/'results.json').write_text(json.dumps(results,indent=2))
+    (folder/'aggregate.json').write_text(json.dumps(aggregate_runs(results),indent=2))
     return results

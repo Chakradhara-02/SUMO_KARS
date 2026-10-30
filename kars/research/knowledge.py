@@ -79,17 +79,74 @@ class ResearchKnowledge:
         node=K[name];road_lane=K[lane]
         self.static.add((road_lane,RDF.type,K.Lane));self.static.add((node,RDF.type,K.LaneSlice))
         self.static.add((road_lane,K.laneHasSlice,node));self.static.add((node,K.sliceOfLane,road_lane))
-        self.static.add((node,K.laneSliceHasWidth,Literal(width)));self._geometry(self.static,node,geometry)
+        self.static.add((node,K.laneSliceHasWidth,Literal(float(width),datatype=XSD.double)));self._geometry(self.static,node,geometry)
 
-    def add_speed_zone(self,name,geometry,cap,active=None,dynamic=False):
+    def connect_lanes(self,source,target,relation='hasNextLane'):
+        inverse={'hasNextLane':'hasPreviousLane','hasPreviousLane':'hasNextLane',
+                 'hasLeftLane':'hasRightLane','hasRightLane':'hasLeftLane'}
+        if relation not in inverse:raise ValueError('Unknown lane relationship')
+        for name in [source,target]:
+            if (K[name],RDF.type,K.Lane) not in self.static:raise ValueError('Unknown lane '+name)
+        self.static.add((K[source],K[relation],K[target]))
+        self.static.add((K[target],K[inverse[relation]],K[source]))
+
+    def add_lane_marking(self,name,geometry,slices,solid=False,inferred=False):
+        node=K[name];self.static.add((node,RDF.type,K.LaneMarking))
+        self.static.set((node,K.prohibitsCrossing,Literal(bool(solid))))
+        self.static.set((node,K.geometryInferredFromMap,Literal(bool(inferred))))
+        self._geometry(self.static,node,geometry)
+        for identifier in slices:
+            if (K[identifier],RDF.type,K.LaneSlice) not in self.static:raise ValueError('Unknown lane slice')
+            self.static.add((K[identifier],K.hasLaneMarking,node))
+
+    def add_walkway(self,name,geometry,lane):
+        if (K[lane],RDF.type,K.Lane) not in self.static:raise ValueError('Walkway requires a known adjacent lane')
+        self.static.add((K[name],RDF.type,K.Walkway));self.static.add((K[name],K.walkwayIsNextTo,K[lane]))
+        self._geometry(self.static,K[name],geometry)
+
+    def add_crossing(self,name,geometry,walkways=(),speed_limit=None,speed_zone_name=None):
+        endpoints=set(self.static.objects(K[name],K.connectsWalkways))|{K[w] for w in walkways}
+        if len(endpoints)>2:raise ValueError('Eq. 6 permits at most two distinct walkways')
+        for walkway in walkways:
+            if (K[walkway],RDF.type,K.Walkway) not in self.static:raise ValueError('Unknown crossing walkway')
+        self.static.add((K[name],RDF.type,K.PedCrossing));self._geometry(self.static,K[name],geometry)
+        for walkway in walkways:self.static.add((K[name],K.connectsWalkways,K[walkway]))
+        if speed_limit is not None:
+            zone=speed_zone_name or name+'_limit';self.add_speed_zone(zone,geometry,speed_limit)
+            self.static.add((K[name],K.hasSpeedLimitZone,K[zone]))
+
+    def add_intersection(self,name,lanes,controller,geometry=None):
+        if not lanes:raise ValueError('Eq. 7 intersection requires at least one lane')
+        for lane in lanes:
+            if (K[lane],RDF.type,K.Lane) not in self.static:raise ValueError('Unknown intersection lane')
+            self.static.add((K[name],K.hasLane,K[lane]))
+        self.static.add((K[name],RDF.type,K.Intersection))
+        self.static.add((K[name],K.controlledBy,K[controller]));self.static.add((K[controller],K.controls,K[name]))
+        if geometry is not None:self._geometry(self.static,K[name],geometry)
+
+    def add_stop_area(self,name,geometry,kind='StopSignArea',active=None,cleared=False):
+        if kind not in ('YieldStopArea','StopSignArea'):raise ValueError('Use add_signal for signal stop areas')
+        self.dynamic.add((K[name],RDF.type,K[kind]));self._geometry(self.dynamic,K[name],geometry)
+        self._time(self.dynamic,K[name],active)
+        # Clearance is an explicit scene observation/decision, not inferred
+        # from a class name. No author-specific yield/stop dwell policy assumed.
+        self.dynamic.set((K[name],K.hasEgoClearance,Literal(bool(cleared))))
+
+    def add_speed_zone(self,name,geometry,cap,active=None,dynamic=False,source_value=None,source_unit='m/s'):
         if not math.isfinite(cap) or cap<0:raise ValueError('Invalid speed cap')
         graph=self.dynamic if dynamic else self.static;node=K[name]
-        graph.add((node,RDF.type,K.SpeedLimitZone));graph.set((node,K.hasSpeedLimitValue,Literal(cap)))
+        value=cap if source_value is None else source_value
+        if source_unit not in ('m/s','km/h'):raise ValueError('Unsupported speed-limit unit')
+        converted=value/3.6 if source_unit=='km/h' else value
+        if not math.isclose(converted,cap,rel_tol=1e-12,abs_tol=1e-12):raise ValueError('Source speed limit disagrees with SI cap')
+        literal=Literal(int(value),datatype=XSD.integer) if float(value).is_integer() else Literal(float(value),datatype=XSD.double)
+        graph.add((node,RDF.type,K.SpeedLimitZone));graph.set((node,K.hasSpeedLimitValue,literal))
+        graph.set((node,K.speedLimitUnit,Literal(source_unit)))
         speed=K[name+'_speed_limit'];graph.add((speed,RDF.type,K.SpeedLimit))
         graph.set((speed,K.value,Literal(cap)));graph.set((node,K.hasSpeedLimit,speed))
         self._geometry(graph,node,geometry);self._time(graph,node,active)
 
-    def add_vehicle(self,name,state,length,width,horizon,dt):
+    def add_vehicle(self,name,state,length,width,horizon,dt,ego=False):
         from shapely.geometry import box,Point
         vehicle=K[name];position=K[name+'_position'];speed=K[name+'_speed']
         for triple in [(vehicle,RDF.type,K.Vehicle),(vehicle,K.locatedAt,position),
@@ -98,6 +155,8 @@ class ResearchKnowledge:
                        (vehicle,K.velocityX,Literal(state.vx)),(vehicle,K.velocityY,Literal(state.vy))]:
             self.dynamic.add(triple)
         self._geometry(self.dynamic,position,Point(state.x,state.y))
+        if ego:
+            self.dynamic.add((vehicle,K.isEgo,Literal(True)));return
         # Input facts are measured state and explicit constant-velocity prediction
         # geometries, not operational Constraint objects. Prediction assumption
         # is recorded and remains distinct from semantic restriction extraction.
@@ -109,9 +168,12 @@ class ResearchKnowledge:
 
     def add_obstacle(self,name,geometry,active=None,category='construction',dynamic=True):
         graph=self.dynamic if dynamic else self.static;node=K[name]
-        cls={'vehicle':K.Vehicle,'passenger':K.PassengerVehicle,'pedestrian':K.Pedestrian,
+        cls={'vehicle':K.VehicleOccupancy,'passenger':K.PassengerVehicleOccupancy,'pedestrian':K.Pedestrian,
              'marking':K.LaneMarking}.get(category,K.RoadBlock)
-        graph.add((node,RDF.type,cls));graph.add((node,K.hasType,Literal(category)))
+        graph.add((node,RDF.type,cls));graph.add((node,K.hasCategory,Literal(category)))
+        if category in ('construction','accident'):
+            graph.set((node,K.hasType,K.Construction if category=='construction' else K.Accident))
+        if category=='marking':graph.set((node,K.prohibitsCrossing,Literal(True)))
         self._geometry(graph,node,geometry);self._time(graph,node,active)
 
     @staticmethod
@@ -123,10 +185,18 @@ class ResearchKnowledge:
 
     def add_signal(self,name,stop_region,current_color,schedule):
         light=K[name];self.dynamic.add((light,RDF.type,K.TrafficLight))
-        self.dynamic.add((light,K.hasCurrentColor,Literal(current_color)))
+        current=K[name+'_current_color'];self.dynamic.add((light,K.hasCurrentColor,current))
+        self.dynamic.add((current,RDF.type,K.TrafficLightColor));self.dynamic.set((current,K.value,Literal(current_color)))
+        if not self.static.value(light,K.controls):
+            lanes=[]
+            for slice_node in self.static.subjects(RDF.type,K.LaneSlice):
+                shape=self.static.value(self.static.value(slice_node,K.hasBoundary),GEO.asWKT)
+                lane=self.static.value(slice_node,K.sliceOfLane)
+                if shape is not None and _wkt_geometry(str(shape)).intersects(stop_region):lanes.append(str(lane).split('#')[-1])
+            if lanes:self.add_intersection(name+'_intersection',sorted(set(lanes)),name)
         for i,(begin,end,color) in enumerate(schedule):
             phase=K[f'{name}_phase_{i}'];self.dynamic.add((light,K.hasFutureColor,phase))
-            self.dynamic.add((phase,K.hasCurrentColor,Literal(color)))
+            self.dynamic.add((phase,RDF.type,K.TrafficLightColor));self.dynamic.add((phase,K.value,Literal(color)))
             self._time(self.dynamic,phase,(begin,end))
             # Keep semantic stop geometry for every phase. Whether it prohibits
             # motion is derived from the CURRENT graph phase facts in SPARQL,
@@ -142,12 +212,14 @@ class ResearchKnowledge:
         return list((self.static+self.dynamic).query(_prepared_query(text)))
 
     def restrictions(self):
-        prefixes=f'PREFIX k: <{K}> PREFIX geo: <{GEO}> PREFIX geof: <{GEOF}>'
+        prefixes=f'PREFIX k: <{K}> PREFIX geo: <{GEO}> PREFIX geof: <{GEOF}> PREFIX xsd: <{XSD}>'
         self.queries=[];result=[]
         query=prefixes+'''
         SELECT DISTINCT ?zone ?zoneShape ?cap ?begin ?finish WHERE {
           ?slice a k:LaneSlice; k:hasBoundary/geo:asWKT ?sliceShape .
-          ?zone a k:SpeedLimitZone; k:hasBoundary/geo:asWKT ?zoneShape; k:hasSpeedLimitValue ?cap .
+          ?zone a k:SpeedLimitZone; k:hasBoundary/geo:asWKT ?zoneShape; k:hasSpeedLimitValue ?value .
+          OPTIONAL { ?zone k:speedLimitUnit ?unit }
+          BIND(IF(BOUND(?unit) && ?unit="km/h", xsd:double(?value)/3.6, xsd:double(?value)) AS ?cap)
           FILTER(geof:sfWithin(?sliceShape,?zoneShape) || geof:sfIntersects(?sliceShape,?zoneShape))
           OPTIONAL { ?zone k:begin ?begin; k:finish ?finish }
         }'''
@@ -156,21 +228,29 @@ class ResearchKnowledge:
             result.append(Restriction('spatial_temporal_speed' if active else 'spatial_speed',
                 from_wkt(str(wkt)),str(source),(float(cap),math.inf),active))
         query=prefixes+'''
-        SELECT DISTINCT ?entity ?type ?shape ?begin ?finish ?role ?phaseBegin ?phaseFinish WHERE {
-          VALUES ?type { k:RoadBlock k:Vehicle k:PassengerVehicle k:Pedestrian k:LaneMarking k:TrafficLightStopArea }
+        SELECT DISTINCT ?entity ?type ?shape ?begin ?finish ?role ?phaseBegin ?phaseFinish ?blockType WHERE {
+          VALUES ?type { k:RoadBlock k:Vehicle k:PassengerVehicle k:VehicleOccupancy k:PassengerVehicleOccupancy k:Pedestrian k:LaneMarking k:Walkway k:TrafficLightStopArea k:StopSignArea k:YieldStopArea }
           ?entity a ?type; k:hasBoundary/geo:asWKT ?shape .
           OPTIONAL { ?entity k:begin ?begin; k:finish ?finish }
-          OPTIONAL { ?entity k:hasType ?role }
+          OPTIONAL { ?entity k:hasCategory ?role }
+          OPTIONAL { ?entity k:hasType ?blockType }
+          FILTER(?type != k:LaneMarking || NOT EXISTS { ?entity k:prohibitsCrossing false })
+          FILTER(?type NOT IN (k:StopSignArea,k:YieldStopArea) || NOT EXISTS { ?entity k:hasEgoClearance true })
           OPTIONAL { ?entity k:hasPhase ?phase .
-                     ?phase k:hasCurrentColor ?phaseColor; k:begin ?phaseBegin; k:finish ?phaseFinish }
+                     ?phase k:begin ?phaseBegin; k:finish ?phaseFinish .
+                     OPTIONAL { ?phase k:value ?colorValue }
+                     OPTIONAL { ?phase k:hasCurrentColor ?legacyColor }
+                     BIND(COALESCE(?legacyColor,?colorValue) AS ?phaseColor) }
           FILTER(?type != k:TrafficLightStopArea || !BOUND(?phaseColor) || LCASE(STR(?phaseColor)) IN ("r", "y"))
         }'''
-        for source,kind,wkt,begin,finish,role,phase_begin,phase_finish in self.query(query):
+        for source,kind,wkt,begin,finish,role,phase_begin,phase_finish,block_type in self.query(query):
             if phase_begin is not None:begin,finish=phase_begin,phase_finish
             active=(float(begin),float(finish)) if begin is not None else None
-            stop=kind==K.TrafficLightStopArea
-            result.append(Restriction('spatial_temporal_speed' if stop else 'spatial_temporal' if active else 'spatial',
+            stop=kind in (K.TrafficLightStopArea,K.StopSignArea,K.YieldStopArea)
+            category=(str(block_type).split('#')[-1].lower() if kind==K.RoadBlock and block_type in (K.Construction,K.Accident)
+                      else 'RoadBlock' if kind==K.RoadBlock else str(kind).split('#')[-1].removesuffix('Occupancy'))
+            result.append(Restriction(('spatial_temporal_speed' if active else 'spatial_speed') if stop else 'spatial_temporal' if active else 'spatial',
                 from_wkt(str(wkt)),str(source),(0.,math.inf) if stop else None,active,
-                kind in (K.Vehicle,K.PassengerVehicle,K.Pedestrian),
-                str(role) if kind==K.RoadBlock and role is not None else str(kind).split('#')[-1]))
+                kind in (K.Vehicle,K.PassengerVehicle,K.VehicleOccupancy,K.PassengerVehicleOccupancy,K.Pedestrian,K.Walkway),
+                category))
         return result

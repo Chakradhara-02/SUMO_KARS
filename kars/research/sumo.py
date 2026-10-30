@@ -29,6 +29,7 @@ from .costs import CostWeights
 from .trajectory import TrajectoryWeights
 from .planner import ResearchPlanner
 from .traffic_models import IDMParameters,IDMMOBILController
+from .metrics import sample_metrics
 
 
 def settings(overrides=None):
@@ -42,7 +43,7 @@ def settings(overrides=None):
         raise ValueError('Invalid research horizon/grid')
     if not math.isfinite(result['replan_seconds']) or result['replan_seconds']<=0:
         raise ValueError('Invalid replan period')
-    CostWeights(*result['alpha']);TrajectoryWeights(*result['beta'])
+    CostWeights(*result['alpha']);TrajectoryWeights(*result['beta'],reading=result.get('trajectory_objective_reading','three_weights'))
     if result.get('background_model') not in ('IDM_MOBIL','SUMO'):raise ValueError('Unknown background model')
     IDMParameters(**result['idm'])
     return result
@@ -92,13 +93,29 @@ def static_knowledge(config=None):
             points=[[float(v) for v in p.split(',')[:2]] for p in lane.get('shape').split()]
             width=float(lane.get('width','3.2'));y=points[0][1]
             kg.add_lane_slice(lane.get('id'),box(points[0][0],y-width/2,points[-1][0],y+width/2),width,lane.get('id'))
+            # Map-derived boundary witness; unknown paint type is NOT assumed
+            # solid and therefore introduces no extra prohibition.
+            kg.add_lane_marking(lane.get('id')+'_mapped_boundary',
+                LineString([(points[0][0],y-width/2),(points[-1][0],y-width/2)]),
+                [lane.get('id')],solid=False,inferred=True)
+        lanes=sorted(edge.findall('lane'),key=lambda l:int(l.get('index')))
+        for right,left in zip(lanes,lanes[1:]):kg.connect_lanes(right.get('id'),left.get('id'),'hasLeftLane')
+    known={lane.get('id') for edge in root.findall('edge') if edge.get('id') in ('in','out') for lane in edge.findall('lane')}
+    for link in root.findall('connection'):
+        source=link.get('from')+'_'+link.get('fromLane');target=link.get('to')+'_'+link.get('toLane')
+        if source in known and target in known:kg.connect_lanes(source,target)
+    for junction in root.findall('junction'):
+        if junction.get('type')=='traffic_light':
+            lanes=[lane for lane in junction.get('incLanes','').split() if lane in known]
+            if lanes:kg.add_intersection('intersection_'+junction.get('id'),lanes,junction.get('id'))
     kg.add_speed_zone('road_limit',box(0,-10,1000,1),16.)
     kg.add_speed_zone('speed_zone',box(650,-10,800,1),8.)
     profile=(config or {}).get('experiment',{})
     if profile.get('kind') not in ('red_to_green','green_to_red','lead_braking'):
-        kg.add_speed_zone('crossing_advisory',box(420,-10,450,1),5.)
+        kg.add_crossing('pedestrian_crossing',box(420,-10,450,1),speed_limit=5.,speed_zone_name='crossing_advisory')
     if profile.get('kind')=='static_speed':
-        kg.add_speed_zone('experimental_speed_zone',box(50,-10,100,1),profile['cap_mps'])
+        kg.add_speed_zone('experimental_speed_zone',box(50,-10,100,1),profile['cap_mps'],
+                          source_value=round(profile['cap_mps']*3.6),source_unit='km/h')
     for i,y in enumerate([-6.4,-3.2]):kg.add_obstacle('solid_marking_'+str(i),box(80,y-.001,140,y+.001),category='marking',dynamic=False)
     return kg
 
@@ -106,7 +123,9 @@ def static_knowledge(config=None):
 def observe_knowledge(kg,connection,vehicles,ego,now,config,scenario):
     kg.begin_frame(now);frame=RoadFrame()
     for vehicle in vehicles:
-        if vehicle.vehicle_id=='ego':continue
+        if vehicle.vehicle_id=='ego':
+            kg.add_vehicle('ego',frame.observe(vehicle,now),vehicle.length,vehicle.width,0,config['dt'],ego=True)
+            continue
         kg.add_vehicle(vehicle.vehicle_id,frame.observe(vehicle,now),vehicle.length,vehicle.width,
                        config['steps'],config['dt'])
     if scenario in ('semi_dynamic','demo','iot_delay'):
@@ -181,7 +200,7 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
     config=settings(overrides);model=model_for(config)
     cache=Path(legacy_config.get('research_cache') or ROOT/'research_cache/pointmass.json')
     planner=ResearchPlanner(cache,model,config['steps'],config['grid'],CostWeights(*config['alpha']),
-                            TrajectoryWeights(*config['beta']),config['merge_threshold'],config.get('emergency_relax_infrastructure',False))
+                            TrajectoryWeights(*config['beta'],reading=config.get('trajectory_objective_reading','three_weights')),config['merge_threshold'],config.get('emergency_relax_infrastructure',False))
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
     scenario=legacy_config.get('research_scenario','static')
     routes=prepare_routes(output,scenario,legacy_config.get('research_density',9));additional=prepare_additional(output)
@@ -307,15 +326,15 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
     if data.empty:raise RuntimeError('Research run produced no ego samples')
     data.to_csv(output/'ego.csv',index=False);pd.DataFrame(traffic).to_csv(output/'traffic.csv',index=False)
     atomic_json(output/'plans.json',plans);kg.dataset.serialize(output/'knowledge.trig',format='trig')
+    from .ontology_validation import validate_instances
+    atomic_json(output/'ontology_instances.json',validate_instances(kg))
     atomic_json(output/'timeline.json',world.timeline)
     if background:pd.DataFrame(background.records).to_csv(output/'background_commands.csv',index=False)
-    acceleration=data.acceleration.to_numpy();jerk=np.diff(acceleration)/dt
     metrics={'scenario':scenario,'algorithm':'research','seed':seed,'arrived':int(arrived),'collision_events':collisions,
         'success':int(arrived and collisions==0),'compliant_success':int(arrived and collisions==0 and data.rule_violation.sum()==0),
         'rule_violations':int(data.rule_violation.sum()),'planner_feasible_fraction':float(data.planner_feasible.mean()),
         'controller_intervention_samples':int(data.controller_fallback.sum()),'execution_deviation_samples':int(data.execution_deviation.sum()),
-        'average_speed':float(data.speed.mean()),'acceleration_rms':float(np.sqrt(np.mean(acceleration**2))),
-        'max_jerk':float(np.max(np.abs(jerk))) if len(jerk) else 0.,'final_time':now,
+        **sample_metrics(data.speed.to_numpy(),data.acceleration.to_numpy(),data.timestamp.to_numpy()),'final_time':now,
         'end_reason':'cancelled' if cancelled else 'arrived' if arrived else 'duration_limit',
         'synthetic_alternative':True,'exact_paper_reproduction':False,'sumo_safety_enabled':True,
         'compliance_scope':'speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws'}

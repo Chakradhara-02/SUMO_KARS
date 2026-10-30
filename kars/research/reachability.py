@@ -55,7 +55,23 @@ class InputEffectSet:
         return float(d @ self.center + np.abs(d @ self.generators).sum())
 
     def project(self, model, initial, steps):
-        return InputEffectSet(self.center+model.free_evolution(initial,steps).vector(), self.generators.copy())
+        return self.project_initial_box(model,initial.vector(),initial.vector(),steps)
+
+    def project_initial_box(self,model,lower,upper,steps):
+        """Eq. 14-15 for a four-state box P, before physical state pruning.
+
+        Native planning observes a singleton P. This additional exact zonotope
+        API supports bounded initial uncertainty without convexifying a union
+        of disconnected sets or falsely claiming uncertain-root graph control.
+        """
+        lo,hi=np.asarray(lower,dtype=float),np.asarray(upper,dtype=float)
+        if lo.shape!=(4,) or hi.shape!=(4,) or not np.all(np.isfinite([lo,hi])) or np.any(lo>hi):
+            raise ValueError('Expected finite ordered four-state initial bounds')
+        if not isinstance(steps,int) or steps<0:raise ValueError('Nonnegative integer horizon required')
+        image=np.linalg.matrix_power(model.A,steps);radius=(hi-lo)/2
+        G=self.generators.copy()
+        if np.any(radius):G=np.hstack([G,(image@np.diag(radius))[:,radius>0]])
+        return InputEffectSet(self.center+image@((lo+hi)/2),G)
 
 
 def input_effect(model, steps):
