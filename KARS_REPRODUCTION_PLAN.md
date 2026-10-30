@@ -58,3 +58,5 @@ Phase 7 checkpoint: three numerical/geometry tests pass. Exact author weights, t
 Phase 8 checkpoint: geometric-chain DP optimum and path reconstruction verified against exhaustive enumeration; four targeted tests pass.
 
 Phase 9 checkpoint: constrained research trajectory solve and analytic segment validation implemented; six targeted tests pass after repairing an objective-scaling convergence failure. Full SUMO integration and experiment matrices remain next.
+
+Phase 10 checkpoint: actual research CLI dispatch and native speed/sublane execution verified for three synthetic scenario types in short integration fixtures. All phases remain reconstruction-level where author choices/data are missing. UI/city and legacy algorithms preserved; research frontend exposure is intentionally not switched on by default.

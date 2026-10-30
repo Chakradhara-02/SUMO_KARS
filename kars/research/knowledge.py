@@ -75,7 +75,27 @@ class ResearchKnowledge:
         if not math.isfinite(cap) or cap<0:raise ValueError('Invalid speed cap')
         graph=self.dynamic if dynamic else self.static;node=K[name]
         graph.add((node,RDF.type,K.SpeedLimitZone));graph.set((node,K.hasSpeedLimitValue,Literal(cap)))
+        speed=K[name+'_speed_limit'];graph.add((speed,RDF.type,K.SpeedLimit))
+        graph.set((speed,K.value,Literal(cap)));graph.set((node,K.hasSpeedLimit,speed))
         self._geometry(graph,node,geometry);self._time(graph,node,active)
+
+    def add_vehicle(self,name,state,length,width,horizon,dt):
+        from shapely.geometry import box,Point
+        vehicle=K[name];position=K[name+'_position'];speed=K[name+'_speed']
+        for triple in [(vehicle,RDF.type,K.Vehicle),(vehicle,K.locatedAt,position),
+                       (position,RDF.type,K.Position),(vehicle,K.hasSpeed,speed),(speed,RDF.type,K.Speed),
+                       (speed,K.value,Literal(math.hypot(state.vx,state.vy))),
+                       (vehicle,K.velocityX,Literal(state.vx)),(vehicle,K.velocityY,Literal(state.vy))]:
+            self.dynamic.add(triple)
+        self._geometry(self.dynamic,position,Point(state.x,state.y))
+        # Input facts are measured state and explicit constant-velocity prediction
+        # geometries, not operational Constraint objects. Prediction assumption
+        # is recorded and remains distinct from semantic restriction extraction.
+        self.dynamic.add((vehicle,K.predictionModel,Literal('constant velocity')))
+        for k in range(horizon+1):
+            t=k*dt;x=state.x+state.vx*t;y=state.y+state.vy*t
+            self.add_obstacle(f'{name}_occupancy_{k}',box(x-length,y-width/2,x,y+width/2),
+                              (state.time+t-dt/2,state.time+t+dt/2),'vehicle')
 
     def add_obstacle(self,name,geometry,active=None,category='construction',dynamic=True):
         graph=self.dynamic if dynamic else self.static;node=K[name]

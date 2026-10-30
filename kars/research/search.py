@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import math
 import networkx as nx
 from shapely.ops import unary_union
-from .costs import subcorridor_cost
+from .costs import center_velocity
 
 
 @dataclass
@@ -25,12 +25,19 @@ def dynamic_programming(graph,weights,road_center,reference_regions=None):
     for a,b in graph.edges:
         if graph.nodes[b]['layer']!=graph.nodes[a]['layer']+1:raise ValueError('Transition skips a planning layer')
     regions=reference_regions if reference_regions is not None else layer_regions(graph)
+    base={};velocity={}
+    for node in graph:
+        cell=graph.nodes[node]['cell'];region=cell.position
+        total=regions[cell.step].bounds[2]-regions[cell.step].bounds[0]
+        ratio=(region.bounds[2]-region.bounds[0])/total if total>1e-12 else 0.
+        base[node]=weights.center*region.centroid.distance(road_center)+weights.extent*ratio
+        velocity[node]=center_velocity(cell)
     value={root:0.};parent={}
     for node in nx.topological_sort(graph):
         if node not in value:continue
         for child in graph.successors(node):
-            previous=graph.nodes[node]['cell'];current=graph.nodes[child]['cell']
-            cost=subcorridor_cost(previous,current,regions[current.step],road_center,weights)
+            dv=velocity[child]-velocity[node]
+            cost=base[child]+weights.velocity*math.hypot(dv[0],dv[1])
             if not math.isfinite(cost):raise ValueError('Non-finite sub-corridor cost')
             trial=value[node]+cost
             if trial<value.get(child,math.inf):value[child]=trial;parent[child]=node

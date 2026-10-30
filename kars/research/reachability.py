@@ -7,6 +7,7 @@ relations. This factorization is exact for the independent input intervals in
 Eq. 11, and avoids enumerating four-dimensional control corners offline.
 """
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 from itertools import product
 import hashlib
@@ -110,7 +111,7 @@ class SubReachableSet:
     longitudinal: object
     lateral: object
 
-    @property
+    @cached_property
     def position(self):
         a,b = self.longitudinal.bounds,self.lateral.bounds
         if abs(a[2]-a[0])<1e-12 and abs(b[2]-b[0])<1e-12:
@@ -121,7 +122,7 @@ class SubReachableSet:
             return LineString([(a[0],b[0]),(a[2],b[0])])
         return box(a[0],b[0],a[2],b[2])
 
-    @property
+    @cached_property
     def velocity_intervals(self):
         return ((self.longitudinal.bounds[1],self.longitudinal.bounds[3]),
                 (self.lateral.bounds[1],self.lateral.bounds[3]))

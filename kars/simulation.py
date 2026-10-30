@@ -19,7 +19,7 @@ from .control import TrajectoryTracker, collision_risk
 from .storage import atomic_json, read_text_retry, read_json
 
 SCENARIOS = ['static','semi_dynamic','dynamic','emergency','iot_delay','demo','city']
-ALGORITHMS = ['kars','kars_delay','astar','rs','city']
+ALGORITHMS = ['kars','kars_delay','astar','rs','city','research']
 
 def collect(connection, now):
     vehicles = []
@@ -366,7 +366,7 @@ def run_simulation(scenario='demo',algorithm='kars_delay',seed=1,duration=None,g
                 'delay':delay,'loss':loss,'config':config,'started_at':time.time(),
                 'python':platform.python_version(),'sumo_binary':binary('sumo'),
                 'source_hashes':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
-                                 for p in [ROOT/'main.py',*sorted((ROOT/'kars').glob('*.py'))]},
+                                 for p in [ROOT/'main.py',*sorted((ROOT/'kars').rglob('*.py'))]},
                 'config_sha256':hashlib.sha256(json.dumps(config,sort_keys=True).encode()).hexdigest()}
     if scenario=='city':manifest.update(city_network='metro_flow_v9.net.xml',traffic_side='left')
     atomic_json(folder/'manifest.json',manifest)
@@ -375,6 +375,13 @@ def run_simulation(scenario='demo',algorithm='kars_delay',seed=1,duration=None,g
         if scenario=='city':
             from .city import run_city
             result=run_city(folder,config,seed,duration or config['duration'],gui,control_file)
+        elif algorithm=='research':
+            if delay or loss or config.get('delay_jitter',0) or config.get('outage_begin')!=config.get('outage_end'):
+                raise ValueError('Research reconstruction currently requires perfect semantic observations; IoT impairment is not implemented')
+            from .research.sumo import run_research
+            research_config={**config,'research_scenario':scenario,'research_density':density}
+            result=run_research(folder,research_config,seed,duration or config['duration'],gui,control_file,
+                                config.get('research_overrides'))
         else:
             if algorithm=='city':raise ValueError('City routing requires the city scenario')
             result = _run_simulation(scenario,algorithm,seed,duration,gui,delay,loss,folder,

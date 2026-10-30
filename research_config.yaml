@@ -1,0 +1,13 @@
+# Declared reconstruction parameters. The paper does not publish these weights,
+# merge threshold, acceleration/velocity bounds or the processed NGSIM subset.
+dt: 0.1
+steps: 30
+grid: 1.0
+acceleration_lower: [-4.0, -2.0]
+acceleration_upper: [2.0, 2.0]
+velocity_lower: [0.0, -3.0]
+velocity_upper: [22.2222222222, 3.0]
+alpha: [1.0, 1.0, 1.0]
+beta: [0.1, 0.3, 1.0]
+merge_threshold: 0.25
+replan_seconds: 1.0

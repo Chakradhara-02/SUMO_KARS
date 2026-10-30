@@ -37,6 +37,9 @@ def main():
     elif args.command=='setup':
         print('SUMO:',binary('sumo'))
         print('Network:',build_network())
+        if args.algorithm=='research':
+            from kars.research.sumo import prepare_offline
+            print('Required offline research cache:',prepare_offline())
     elif args.command=='replay':
         from kars.replay import replay
         replay(args.output or ROOT/'outputs/demo_kars_delay_seed1')
