@@ -64,7 +64,23 @@ def outcome_flags(arrived,collisions,rule_samples):
             'compliant_success':int(bool(arrived) and collisions==0 and rule_samples==0)}
 
 
-def static_knowledge():
+def supported_rule_violation(state,length,width,restrictions,previous=None,previous_restrictions=()):
+    footprint=box(state.x-length,state.y-width/2,state.x,state.y+width/2)
+    if not box(0,-9.6,1000,0).covers(footprint):return True
+    for r in restrictions:
+        if r.active and not r.active[0]<=state.time<r.active[1]:continue
+        if r.prohibited_velocity:
+            if r.region.covers(Point(state.x,state.y)) and state.vx>r.prohibited_velocity[0]+.5:return True
+        elif r.category in ('LaneMarking','construction','accident','RoadBlock') and footprint.intersects(r.region):return True
+    if previous is not None:
+        segment=LineString([(previous.x,previous.y),(state.x,state.y)])
+        for r in previous_restrictions:
+            if r.category=='TrafficLightStopArea' and segment.intersects(r.region):
+                if r.active and previous.time<r.active[1] and state.time>=r.active[0] and max(previous.vx,state.vx)>.5:return True
+    return False
+
+
+def static_knowledge(config=None):
     kg=ResearchKnowledge()
     root=ET.parse(ROOT/'sumo/network/road.net.xml').getroot()
     for edge in root.findall('edge'):
@@ -76,6 +92,9 @@ def static_knowledge():
     kg.add_speed_zone('road_limit',box(0,-10,1000,1),16.)
     kg.add_speed_zone('speed_zone',box(650,-10,800,1),8.)
     kg.add_speed_zone('crossing_advisory',box(420,-10,450,1),5.)
+    profile=(config or {}).get('experiment',{})
+    if profile.get('kind')=='static_speed':
+        kg.add_speed_zone('experimental_speed_zone',box(50,-10,100,1),profile['cap_mps'])
     for i,y in enumerate([-6.4,-3.2]):kg.add_obstacle('solid_marking_'+str(i),box(80,y-.001,140,y+.001),category='marking',dynamic=False)
     return kg
 
@@ -87,11 +106,22 @@ def observe_knowledge(kg,connection,vehicles,ego,now,config,scenario):
         kg.add_vehicle(vehicle.vehicle_id,frame.observe(vehicle,now),vehicle.length,vehicle.width,
                        config['steps'],config['dt'])
     if scenario in ('semi_dynamic','demo','iot_delay'):
-        kg.add_obstacle('construction',box(280,-9.6,315,-6.4),category='construction')
-        if now>=10:kg.add_obstacle('temporary_works',box(360,-6.4,390,-3.2),(10,80))
+        profile=config.get('experiment',{})
+        length=profile.get('length',35);width=profile.get('width',3.2)
+        kg.add_obstacle('construction',box(315-length,-8-width/2,315,-8+width/2),category='construction')
+        if now>=10:kg.add_obstacle('temporary_works',box(390-profile.get('length',30),-4.8-width/2,390,-4.8+width/2),(10,80))
     tls=connection.vehicle.getNextTLS('ego')
     if tls and tls[0][2]>=0:
         name,link,distance,color=tls[0]
+        profile=config.get('experiment',{})
+        if profile.get('kind') in ('red_to_green','green_to_red'):
+            switch=profile['switch_seconds'];before,after=('r','G') if profile['kind']=='red_to_green' else ('G','r')
+            schedule=[]
+            if now<switch:schedule.append((now,switch,before))
+            schedule.append((max(now,switch),now+config['steps']*config['dt']+1,after))
+            stop=ego.x+distance-1
+            kg.add_signal(name,box(stop,-10,stop+.1,1),color,schedule)
+            return
         logic=next(p for p in connection.trafficlight.getAllProgramLogics(name)
                    if p.programID==connection.trafficlight.getProgram(name))
         phase=connection.trafficlight.getPhase(name);begin=now;end=connection.trafficlight.getNextSwitch(name)
@@ -101,6 +131,14 @@ def observe_knowledge(kg,connection,vehicles,ego,now,config,scenario):
             phase=(phase+1)%len(logic.phases);end=begin+logic.phases[phase].duration
         stop=ego.x+distance-1
         kg.add_signal(name,box(stop,-10,stop+.1,1),color,schedule)
+
+
+def experiment_signal_state(profile,now,links,main_links=None):
+    if profile.get('kind') not in ('red_to_green','green_to_red','lead_braking'):return None
+    green=True if profile['kind']=='lead_braking' else (now>=profile['switch_seconds']) if profile['kind']=='red_to_green' else (now<profile['switch_seconds'])
+    # Synthetic controlled main movement; conflicting movements stay red.
+    indices=set(main_links if main_links is not None else range(min(2,links)))
+    return ''.join('G' if green and i in indices else 'r' for i in range(links))
 
 
 def _snapshot(plan,state,ego,kg):
@@ -127,7 +165,7 @@ def _snapshot(plan,state,ego,kg):
         'triples':len(kg.static)+len(kg.dynamic),'research':{'method':'four-state geometric reconstruction',
         'timings_ms':plan.timings_ms,'reason':plan.reason,'corridor_area':plan.corridor.score if plan.corridor else None,
         'trajectory_objective':plan.trajectory.objective if plan.feasible else None,
-        'backward_viability':True,'offline_required':True},
+        'backward_viability':True,'offline_required':True,'relaxed_sources':plan.relaxed_sources},
         'pipeline':{'query_used':True,'query':'\n'.join(kg.queries),'query_rows':[],
                     'rdf_groups':{},'static_triples':len(kg.static),'dynamic_triples':len(kg.dynamic)}}
 
@@ -137,20 +175,37 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
     config=settings(overrides);model=model_for(config)
     cache=Path(legacy_config.get('research_cache') or ROOT/'research_cache/pointmass.json')
     planner=ResearchPlanner(cache,model,config['steps'],config['grid'],CostWeights(*config['alpha']),
-                            TrajectoryWeights(*config['beta']),config['merge_threshold'])
+                            TrajectoryWeights(*config['beta']),config['merge_threshold'],config.get('emergency_relax_infrastructure',False))
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
     scenario=legacy_config.get('research_scenario','static')
     routes=prepare_routes(output,scenario,legacy_config.get('research_density',9));additional=prepare_additional(output)
-    tree=ET.parse(routes);tree.getroot().find("vType[@id='car']").set('laneChangeModel','SL2015');tree.write(routes)
+    tree=ET.parse(routes);car=tree.getroot().find("vType[@id='car']");car.set('laneChangeModel','SL2015')
+    profile=config.get('experiment',{})
+    if profile.get('kind')=='static_speed':
+        car.set('maxSpeed','22.2222222222');tree.getroot().find("vehicle[@id='ego']").set('departSpeed','15')
+    if profile.get('kind') in ('red_to_green','green_to_red','lead_braking'):
+        tree.getroot().find("vehicle[@id='ego']").set('departPos','440')
+        tree.getroot().find("vehicle[@id='ego']").set('departSpeed','10')
+        tree.getroot().find("vehicle[@id='lead']").set('departPos','475' if profile['kind']=='lead_braking' else '100')
+    if profile.get('kind')=='construction':
+        for name in ('work_truck_type','temporary_barrier_type'):
+            vtype=tree.getroot().find(f"vType[@id='{name}']")
+            if vtype is not None:vtype.set('length',str(profile['length']));vtype.set('width',str(profile['width']))
+    tree.write(routes)
     dt=min(config['dt'],legacy_config['simulation_dt']);label='research_'+str(time.time_ns())
     traci.start([binary('sumo-gui' if gui else 'sumo'),'-c',str(ROOT/'sumo/configs/demo.sumocfg'),
         '--route-files',str(routes),'--additional-files',str(additional),'--seed',str(seed),
         '--end',str(duration),'--step-length',str(dt),'--lateral-resolution','0.2',
         '--no-step-log','true','--duration-log.disable','true',
         '--tripinfo-output',str(output/'tripinfo.xml'),'--start','--quit-on-end'],label=label)
-    con=traci.getConnection(label);kg=static_knowledge();frame=RoadFrame();world=ScenarioWorld(scenario,legacy_config,{})
+    con=traci.getConnection(label);kg=static_knowledge(config);frame=RoadFrame()
+    world=ScenarioWorld('static' if profile.get('kind')=='lead_braking' else scenario,legacy_config,{})
+    if profile.get('kind')=='static_speed':
+        for lane in con.lane.getIDList():
+            if lane.startswith(('in_','out_')):con.lane.setMaxSpeed(lane,22.2222222222)
     manifest=read_json(output/'manifest.json',{})
     manifest.update(research_config=config,offline_sha256=hashlib.sha256(cache.read_bytes()).hexdigest(),
+        actual_delay=0.,actual_loss=0.,observation_model='perfect TraCI semantic observations',
         reconstruction_parameters=True,synthetic_alternative=True,sumo_version=con.getVersion()[1],
         dependencies={name:importlib.metadata.version(name) for name in ['numpy','scipy','shapely','rdflib','traci']},
         input_hashes={name:hashlib.sha256(p.read_bytes()).hexdigest() for name,p in {
@@ -158,7 +213,7 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
             'network':ROOT/'sumo/network/road.net.xml','ontology':ROOT/'knowledge_graph/ontology/research.ttl'}.items()})
     atomic_json(output/'manifest.json',manifest)
     rows=[];traffic=[];plans=[];active=None;last_plan=-math.inf;arrived=False;collisions=0;cancelled=False
-    previous_command=None;now=0.;snapshot={};initialized=False
+    previous_command=None;previous_state=None;previous_restrictions=[];now=0.;snapshot={};initialized=False
     trace=(output/'trace.jsonl').open('w',encoding='utf-8')
     try:
         while now<duration and con.simulation.getMinExpectedNumber()>0:
@@ -166,7 +221,13 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
             if command.get('action')=='stop':cancelled=True;break
             if command.get('action')=='pause':
                 atomic_json(output/'status.json',{'state':'paused','time':now});time.sleep(.1);continue
-            begin=time.perf_counter();con.simulationStep();now=con.simulation.getTime()
+            begin=time.perf_counter()
+            for signal in con.trafficlight.getIDList():
+                main_links=[i for i,connections in enumerate(con.trafficlight.getControlledLinks(signal))
+                            if any(a.startswith('in_') and b.startswith('out_') for a,b,_ in connections)]
+                value=experiment_signal_state(profile,con.simulation.getTime()+dt,len(con.trafficlight.getRedYellowGreenState(signal)),main_links)
+                if value is not None:con.trafficlight.setRedYellowGreenState(signal,value)
+            con.simulationStep();now=con.simulation.getTime()
             collisions+=sum('ego' in (c.collider,c.victim) for c in con.simulation.getCollisions())
             if 'ego' in con.simulation.getArrivedIDList():arrived=True;break
             vehicles=collect(con,now);ego=next((v for v in vehicles if v.vehicle_id=='ego'),None)
@@ -174,6 +235,10 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
             if not initialized:
                 con.vehicle.setSpeedMode('ego',31);con.vehicle.setLaneChangeMode('ego',512);initialized=True
             world.step(con,now,ego)
+            if profile.get('kind')=='lead_braking' and now>=profile['onset_seconds'] and 'research_brake' not in world.events:
+                if 'lead' in con.vehicle.getIDList():
+                    con.vehicle.slowDown('lead',0.,2.);world.events['research_brake']=now
+                    world.log(now,'braking','Synthetic condition lead braking',onset=profile['onset_seconds'])
             t=time.perf_counter();observe_knowledge(kg,con,vehicles,ego,now,config,scenario);rdf_ms=(time.perf_counter()-t)*1000
             state=frame.observe(ego,now)
             planned=now-last_plan>=config['replan_seconds']-1e-8
@@ -192,9 +257,8 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
             con.vehicle.setSpeed('ego',float(target_speed))
             if abs(offset)>.005 and ego.road_id in ('in','out'):con.vehicle.changeSublane('ego',float(offset))
             semantic=kg.restrictions()
-            violation=any(r.prohibited_velocity and r.region.covers(Point(state.x,state.y))
-                and (r.active is None or r.active[0]<=now<r.active[1])
-                and state.vx>r.prohibited_velocity[0]+.5 for r in semantic)
+            violation=supported_rule_violation(state,ego.length,ego.width,semantic,previous_state,previous_restrictions)
+            previous_state=state;previous_restrictions=semantic
             rows.append({**ego.record(),'distance':con.vehicle.getDistance('ego'),'rule_violation':int(violation),
                 'planner_feasible':int(not fallback),'controller_fallback':int(fallback),'planned':int(planned),
                 'command_speed':target_speed,'command_lateral_offset':offset,
@@ -215,6 +279,7 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
     if data.empty:raise RuntimeError('Research run produced no ego samples')
     data.to_csv(output/'ego.csv',index=False);pd.DataFrame(traffic).to_csv(output/'traffic.csv',index=False)
     atomic_json(output/'plans.json',plans);kg.dataset.serialize(output/'knowledge.trig',format='trig')
+    atomic_json(output/'timeline.json',world.timeline)
     acceleration=data.acceleration.to_numpy();jerk=np.diff(acceleration)/dt
     metrics={'scenario':scenario,'algorithm':'research','seed':seed,'arrived':int(arrived),'collision_events':collisions,
         'success':int(arrived and collisions==0),'compliant_success':int(arrived and collisions==0 and data.rule_violation.sum()==0),
@@ -223,7 +288,8 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
         'average_speed':float(data.speed.mean()),'acceleration_rms':float(np.sqrt(np.mean(acceleration**2))),
         'max_jerk':float(np.max(np.abs(jerk))) if len(jerk) else 0.,'final_time':now,
         'end_reason':'cancelled' if cancelled else 'arrived' if arrived else 'duration_limit',
-        'synthetic_alternative':True,'exact_paper_reproduction':False,'sumo_safety_enabled':True}
+        'synthetic_alternative':True,'exact_paper_reproduction':False,'sumo_safety_enabled':True,
+        'compliance_scope':'speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws'}
     metrics.update(outcome_flags(arrived,collisions,int(data.rule_violation.sum())))
     atomic_json(output/'metrics.json',metrics)
     return metrics

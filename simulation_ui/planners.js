@@ -1,4 +1,14 @@
 export const plannerProfiles = {
+  research: {
+    title:'Research reconstruction', short:'Research', tag:'EXPERIMENTAL', color:'#237c65',
+    summary:'Four-state geometric research pipeline with explicit reconstruction parameters; exact paper reproduction remains incomplete.',
+    knowledge:'Semantic RDF geometry and signal schedules', search:'Geometric DP with continuous-history validation',
+    prediction:'Point-mass reachable regions from a required offline cache. Surrounding traffic uses constant-velocity predictions.',
+    constraints:'Geometric spatial, speed and time restrictions, forward adjustment and backward terminal viability.',
+    fallback:'Rejected or resource-limited plans request bounded braking; SUMO safeguards remain active.',
+    paper:'Weights, threshold and dataset choices are explicitly declared. Original datasets, independent baselines and full experiments remain unverified.',
+    stages:['Observe semantic facts','Derive graph restrictions','Project cached sub-RSs','Filter and prune dead ends','Area corridors + geometric DP','Validate joint trajectory'],
+  },
   kars: {
     title:'KARS', short:'KARS', tag:'KNOWLEDGE AUGMENTED', color:'#337aaf',
     summary:'The main paper-inspired pipeline using traffic knowledge and reachable states.',

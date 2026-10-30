@@ -11,3 +11,7 @@ alpha: [1.0, 1.0, 1.0]
 beta: [0.1, 0.3, 1.0]
 merge_threshold: 0.25
 replan_seconds: 1.0
+# Explicit engineering interpretation of the paper's situational assessment.
+# Disabled until the operator elects to relax unoccupied construction/markings;
+# road boundaries, signals and protected participants can never be relaxed.
+emergency_relax_infrastructure: false

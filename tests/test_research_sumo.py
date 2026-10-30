@@ -3,6 +3,10 @@ import pytest
 from kars.models import load_config
 from kars.simulation import run_simulation
 from kars.research.sumo import prepare_offline,outcome_flags
+from kars.research.sumo import supported_rule_violation
+from kars.research.dynamics import PointState
+from kars.research.knowledge import Restriction
+from shapely.geometry import box
 
 
 @pytest.mark.parametrize('scenario',['static','semi_dynamic','dynamic'])
@@ -13,7 +17,7 @@ def test_actual_sumo_executes_research_pipeline_and_records_separate_outcomes(tm
         config_overrides={'research_cache':str(cache),'research_overrides':overrides})
     plans=json.loads((tmp_path/'run/plans.json').read_text())
     assert plans and all(p['research']['offline_required'] for p in plans)
-    assert any(set(p['research']['timings_ms'])=={'knowledge','projection','adjustment','areas','corridors','dp','merging','sqp'} for p in plans)
+    assert any({'knowledge','projection','adjustment','areas','corridors','dp','merging','sqp'}<=set(p['research']['timings_ms']) for p in plans)
     assert result['collision_events']==0 and result['planner_feasible_fraction']>0
     assert result['arrived']==result['success']==result['compliant_success']==0
     assert result['exact_paper_reproduction'] is False
@@ -32,3 +36,12 @@ def test_arrival_collision_avoidance_and_compliance_are_distinct_outcomes():
     assert outcome_flags(False,0,0)['compliant_success']==0
     assert outcome_flags(True,1,0)['compliant_success']==0
     assert outcome_flags(True,0,0)['compliant_success']==1
+
+
+def test_measured_marking_and_between_frame_stop_line_crossing_are_counted():
+    current=PointState(10,8,-4.8,0,1)
+    marking=Restriction('spatial',box(5,-5,20,-4.9),'solid',category='LaneMarking')
+    assert supported_rule_violation(current,5,1.8,[marking])
+    previous=PointState(9,8,-4.8,0,.9)
+    signal=Restriction('spatial_temporal_speed',box(9.4,-9.6,9.5,0),'red',(0,float('inf')),(0,2),category='TrafficLightStopArea')
+    assert supported_rule_violation(current,5,1.8,[],previous,[signal])
