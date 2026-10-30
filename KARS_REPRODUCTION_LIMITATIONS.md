@@ -1,5 +1,14 @@
 # Reproduction limits and continuation checkpoint
 
+Latest formula correction: KARS_FORMULA_USAGE.md documents all 31 equations
+and fixes to ontology instances, exact source speed-limit units, bounded-box
+initial sets, explicit Eq. 29 readings and aggregate metrics. Current testing:
+217 Python / 90 JavaScript passes. General OWL-DL inference, arbitrary
+nonconvex initial sets and uncertain-root native control remain unsupported.
+The current map has no known walkways or stop/yield signs; APIs are tested
+without fabricating those observations. Earlier timing and audit tables are
+snapshots, not new measurements of this subsequent semantic correction.
+
 Latest follow-up: KARS_RESEARCH_FOLLOWUP.md records fixed-scene median solves
 of .433 s (30 steps) and 4.392 s (60 steps), exact plan comparisons, all four
 graph mutation probes, 201 passing Python tests and the 96-case sensitivity

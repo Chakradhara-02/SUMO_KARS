@@ -1,0 +1,928 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix k: <https://sumo-kars.local/research#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sf: <http://www.opengis.net/ont/sf#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+k:frame_3 {
+    k:center_stop_0 a k:TrafficLightStopArea ;
+        k:begin 4e-01 ;
+        k:controlledBy k:center ;
+        k:finish 4.2e+01 ;
+        k:hasBoundary k:center_stop_0_geometry ;
+        k:hasPhase k:center_phase_0 ;
+        k:hasShape k:center_stop_0_geometry .
+
+    k:ego a k:Vehicle ;
+        k:hasSpeed k:ego_speed ;
+        k:isEgo true ;
+        k:locatedAt k:ego_position ;
+        k:velocityX 7.335198e+00 ;
+        k:velocityY 0e+00 .
+
+    k:ngsim_17 a k:Vehicle ;
+        k:hasSpeed k:ngsim_17_speed ;
+        k:locatedAt k:ngsim_17_position ;
+        k:predictionModel "constant velocity" ;
+        k:velocityX 5.529728e-01 ;
+        k:velocityY 0e+00 .
+
+    k:ngsim_17_occupancy_0 a k:VehicleOccupancy ;
+        k:begin 3e-01 ;
+        k:finish 5e-01 ;
+        k:hasBoundary k:ngsim_17_occupancy_0_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_0_geometry .
+
+    k:ngsim_17_occupancy_1 a k:VehicleOccupancy ;
+        k:begin 5e-01 ;
+        k:finish 7e-01 ;
+        k:hasBoundary k:ngsim_17_occupancy_1_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_1_geometry .
+
+    k:ngsim_17_occupancy_2 a k:VehicleOccupancy ;
+        k:begin 7e-01 ;
+        k:finish 9e-01 ;
+        k:hasBoundary k:ngsim_17_occupancy_2_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_2_geometry .
+
+    k:ngsim_17_occupancy_3 a k:VehicleOccupancy ;
+        k:begin 9e-01 ;
+        k:finish 1.1e+00 ;
+        k:hasBoundary k:ngsim_17_occupancy_3_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_3_geometry .
+
+    k:ngsim_17_occupancy_4 a k:VehicleOccupancy ;
+        k:begin 1.1e+00 ;
+        k:finish 1.3e+00 ;
+        k:hasBoundary k:ngsim_17_occupancy_4_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_4_geometry .
+
+    k:ngsim_17_occupancy_5 a k:VehicleOccupancy ;
+        k:begin 1.3e+00 ;
+        k:finish 1.5e+00 ;
+        k:hasBoundary k:ngsim_17_occupancy_5_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_5_geometry .
+
+    k:ngsim_17_occupancy_6 a k:VehicleOccupancy ;
+        k:begin 1.5e+00 ;
+        k:finish 1.7e+00 ;
+        k:hasBoundary k:ngsim_17_occupancy_6_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_6_geometry .
+
+    k:sequence k:hasFrame k:frame_3 .
+
+    k:center a k:TrafficLight ;
+        k:hasCurrentColor k:center_current_color ;
+        k:hasFutureColor k:center_phase_0 .
+
+    k:center_current_color a k:TrafficLightColor ;
+        k:value "r" .
+
+    k:ego_position a k:Position ;
+        k:hasBoundary k:ego_position_geometry ;
+        k:hasShape k:ego_position_geometry .
+
+    k:ego_speed a k:Speed ;
+        k:value 7.335198e+00 .
+
+    k:frame_3 a k:FrameScene ;
+        k:previousFrame k:frame_2 ;
+        k:timestamp 4e-01 .
+
+    k:ngsim_17_position a k:Position ;
+        k:hasBoundary k:ngsim_17_position_geometry ;
+        k:hasShape k:ngsim_17_position_geometry .
+
+    k:ngsim_17_speed a k:Speed ;
+        k:value 5.529728e-01 .
+
+    k:center_phase_0 a k:TrafficLightColor ;
+        k:begin 4e-01 ;
+        k:finish 4.2e+01 ;
+        k:value "r" .
+
+    k:center_stop_0_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((495.1 -10, 495.1 1, 495 1, 495 -10, 495.1 -10))"^^geo:wktLiteral .
+
+    k:ego_position_geometry a sf:Geometry ;
+        geo:asWKT "POINT (101.46703965907393 -4.800000000000006)"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_0_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((103.93318168417571 -2.7882166781759765, 103.93318168417571 -0.6546166781759766, 99.2087816841757 -0.6546166781759766, 99.2087816841757 -2.7882166781759765, 103.93318168417571 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_1_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.0437762372314 -2.7882166781759765, 104.0437762372314 -0.6546166781759766, 99.3193762372314 -0.6546166781759766, 99.3193762372314 -2.7882166781759765, 104.0437762372314 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_2_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.15437079028708 -2.7882166781759765, 104.15437079028708 -0.6546166781759766, 99.42997079028707 -0.6546166781759766, 99.42997079028707 -2.7882166781759765, 104.15437079028708 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_3_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.26496534334277 -2.7882166781759765, 104.26496534334277 -0.6546166781759766, 99.54056534334276 -0.6546166781759766, 99.54056534334276 -2.7882166781759765, 104.26496534334277 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_4_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.37555989639846 -2.7882166781759765, 104.37555989639846 -0.6546166781759766, 99.65115989639845 -0.6546166781759766, 99.65115989639845 -2.7882166781759765, 104.37555989639846 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_5_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.48615444945413 -2.7882166781759765, 104.48615444945413 -0.6546166781759766, 99.76175444945413 -0.6546166781759766, 99.76175444945413 -2.7882166781759765, 104.48615444945413 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_6_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.59674900250982 -2.7882166781759765, 104.59674900250982 -0.6546166781759766, 99.87234900250982 -0.6546166781759766, 99.87234900250982 -2.7882166781759765, 104.59674900250982 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_position_geometry a sf:Geometry ;
+        geo:asWKT "POINT (103.93318168417571 -1.7214166781759765)"^^geo:wktLiteral .
+}
+
+k:frame_2 {
+    k:center_stop_0 a k:TrafficLightStopArea ;
+        k:begin 2e-01 ;
+        k:controlledBy k:center ;
+        k:finish 4.2e+01 ;
+        k:hasBoundary k:center_stop_0_geometry ;
+        k:hasPhase k:center_phase_0 ;
+        k:hasShape k:center_stop_0_geometry .
+
+    k:ego a k:Vehicle ;
+        k:hasSpeed k:ego_speed ;
+        k:isEgo true ;
+        k:locatedAt k:ego_position ;
+        k:velocityX 7.263384e+00 ;
+        k:velocityY 0e+00 .
+
+    k:ngsim_17 a k:Vehicle ;
+        k:hasSpeed k:ngsim_17_speed ;
+        k:locatedAt k:ngsim_17_position ;
+        k:predictionModel "constant velocity" ;
+        k:velocityX 2.52984e-01 ;
+        k:velocityY 0e+00 .
+
+    k:ngsim_17_occupancy_0 a k:VehicleOccupancy ;
+        k:begin 1e-01 ;
+        k:finish 3e-01 ;
+        k:hasBoundary k:ngsim_17_occupancy_0_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_0_geometry .
+
+    k:ngsim_17_occupancy_1 a k:VehicleOccupancy ;
+        k:begin 3e-01 ;
+        k:finish 5e-01 ;
+        k:hasBoundary k:ngsim_17_occupancy_1_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_1_geometry .
+
+    k:ngsim_17_occupancy_2 a k:VehicleOccupancy ;
+        k:begin 5e-01 ;
+        k:finish 7e-01 ;
+        k:hasBoundary k:ngsim_17_occupancy_2_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_2_geometry .
+
+    k:ngsim_17_occupancy_3 a k:VehicleOccupancy ;
+        k:begin 7e-01 ;
+        k:finish 9e-01 ;
+        k:hasBoundary k:ngsim_17_occupancy_3_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_3_geometry .
+
+    k:ngsim_17_occupancy_4 a k:VehicleOccupancy ;
+        k:begin 9e-01 ;
+        k:finish 1.1e+00 ;
+        k:hasBoundary k:ngsim_17_occupancy_4_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_4_geometry .
+
+    k:ngsim_17_occupancy_5 a k:VehicleOccupancy ;
+        k:begin 1.1e+00 ;
+        k:finish 1.3e+00 ;
+        k:hasBoundary k:ngsim_17_occupancy_5_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_5_geometry .
+
+    k:ngsim_17_occupancy_6 a k:VehicleOccupancy ;
+        k:begin 1.3e+00 ;
+        k:finish 1.5e+00 ;
+        k:hasBoundary k:ngsim_17_occupancy_6_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_6_geometry .
+
+    k:sequence k:hasFrame k:frame_2 .
+
+    k:frame_2 a k:FrameScene ;
+        k:previousFrame k:frame_1 ;
+        k:timestamp 2e-01 .
+
+    k:center a k:TrafficLight ;
+        k:hasCurrentColor k:center_current_color ;
+        k:hasFutureColor k:center_phase_0 .
+
+    k:center_current_color a k:TrafficLightColor ;
+        k:value "r" .
+
+    k:ego_position a k:Position ;
+        k:hasBoundary k:ego_position_geometry ;
+        k:hasShape k:ego_position_geometry .
+
+    k:ego_speed a k:Speed ;
+        k:value 7.263384e+00 .
+
+    k:ngsim_17_position a k:Position ;
+        k:hasBoundary k:ngsim_17_position_geometry ;
+        k:hasShape k:ngsim_17_position_geometry .
+
+    k:ngsim_17_speed a k:Speed ;
+        k:value 2.52984e-01 .
+
+    k:center_phase_0 a k:TrafficLightColor ;
+        k:begin 2e-01 ;
+        k:finish 4.2e+01 ;
+        k:value "r" .
+
+    k:center_stop_0_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((495.1 -10, 495.1 1, 495 1, 495 -10, 495.1 -10))"^^geo:wktLiteral .
+
+    k:ego_position_geometry a sf:Geometry ;
+        geo:asWKT "POINT (100 -4.800000000000006)"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_0_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((103.82258713112002 -2.7882166781759765, 103.82258713112002 -0.6546166781759766, 99.09818713112001 -0.6546166781759766, 99.09818713112001 -2.7882166781759765, 103.82258713112002 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_1_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((103.87318393112001 -2.7882166781759765, 103.87318393112001 -0.6546166781759766, 99.14878393112001 -0.6546166781759766, 99.14878393112001 -2.7882166781759765, 103.87318393112001 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_2_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((103.92378073112002 -2.7882166781759765, 103.92378073112002 -0.6546166781759766, 99.19938073112002 -0.6546166781759766, 99.19938073112002 -2.7882166781759765, 103.92378073112002 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_3_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((103.97437753112001 -2.7882166781759765, 103.97437753112001 -0.6546166781759766, 99.24997753112001 -0.6546166781759766, 99.24997753112001 -2.7882166781759765, 103.97437753112001 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_4_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.02497433112002 -2.7882166781759765, 104.02497433112002 -0.6546166781759766, 99.30057433112002 -0.6546166781759766, 99.30057433112002 -2.7882166781759765, 104.02497433112002 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_5_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.07557113112001 -2.7882166781759765, 104.07557113112001 -0.6546166781759766, 99.35117113112001 -0.6546166781759766, 99.35117113112001 -2.7882166781759765, 104.07557113112001 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_6_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.12616793112002 -2.7882166781759765, 104.12616793112002 -0.6546166781759766, 99.40176793112002 -0.6546166781759766, 99.40176793112002 -2.7882166781759765, 104.12616793112002 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_position_geometry a sf:Geometry ;
+        geo:asWKT "POINT (103.82258713112002 -1.7214166781759765)"^^geo:wktLiteral .
+}
+
+k:static {
+    geo:asWKT a owl:DatatypeProperty .
+
+    k:Ontology a owl:Ontology .
+
+    k:PassengerVehicle a owl:Class ;
+        rdfs:subClassOf k:Vehicle .
+
+    k:PassengerVehicleOccupancy a owl:Class ;
+        rdfs:subClassOf k:VehicleOccupancy .
+
+    k:Pedestrian a owl:Class .
+
+    k:RoadBlock a owl:Class ;
+        owl:equivalentClass _:n89d492005443455c90f3c09c1f7e0ed1b40 .
+
+    k:hasBoundary a owl:ObjectProperty ;
+        rdfs:range sf:Geometry .
+
+    k:hasCategory a owl:DatatypeProperty .
+
+    k:hasEgoClearance a owl:DatatypeProperty .
+
+    k:hasPhase a owl:ObjectProperty .
+
+    k:hasShape a owl:ObjectProperty ;
+        rdfs:range sf:Geometry .
+
+    k:laneHasSlice a owl:ObjectProperty ;
+        owl:inverseOf k:sliceOfLane .
+
+    k:pedestrian_crossing a k:PedCrossing ;
+        k:hasBoundary k:pedestrian_crossing_geometry ;
+        k:hasShape k:pedestrian_crossing_geometry ;
+        k:hasSpeedLimitZone k:crossing_advisory .
+
+    k:prohibitsCrossing a owl:DatatypeProperty .
+
+    k:road_limit a k:SpeedLimitZone ;
+        k:hasBoundary k:road_limit_geometry ;
+        k:hasShape k:road_limit_geometry ;
+        k:hasSpeedLimit k:road_limit_speed_limit ;
+        k:hasSpeedLimitValue 16 ;
+        k:speedLimitUnit "m/s" .
+
+    k:solid_marking_0 a k:LaneMarking ;
+        k:hasBoundary k:solid_marking_0_geometry ;
+        k:hasCategory "marking" ;
+        k:hasShape k:solid_marking_0_geometry ;
+        k:prohibitsCrossing true .
+
+    k:solid_marking_1 a k:LaneMarking ;
+        k:hasBoundary k:solid_marking_1_geometry ;
+        k:hasCategory "marking" ;
+        k:hasShape k:solid_marking_1_geometry ;
+        k:prohibitsCrossing true .
+
+    k:speedLimitUnit a owl:DatatypeProperty .
+
+    k:speed_zone a k:SpeedLimitZone ;
+        k:hasBoundary k:speed_zone_geometry ;
+        k:hasShape k:speed_zone_geometry ;
+        k:hasSpeedLimit k:speed_zone_speed_limit ;
+        k:hasSpeedLimitValue 8 ;
+        k:speedLimitUnit "m/s" .
+
+    k:Accident a owl:NamedIndividual .
+
+    k:Construction a owl:NamedIndividual .
+
+    k:PedCrossing a owl:Class ;
+        owl:equivalentClass _:n89d492005443455c90f3c09c1f7e0ed1b27 .
+
+    k:SequentialScene a owl:Class .
+
+    k:StopSignArea a owl:Class ;
+        rdfs:subClassOf k:StopArea .
+
+    k:Walkway a owl:Class ;
+        owl:equivalentClass _:n89d492005443455c90f3c09c1f7e0ed1b26 .
+
+    k:YieldStopArea a owl:Class ;
+        rdfs:subClassOf k:StopArea .
+
+    k:connectsWalkways a owl:ObjectProperty .
+
+    k:controlledBy a owl:ObjectProperty .
+
+    k:controls a owl:ObjectProperty .
+
+    k:crossing_advisory a k:SpeedLimitZone ;
+        k:hasBoundary k:crossing_advisory_geometry ;
+        k:hasShape k:crossing_advisory_geometry ;
+        k:hasSpeedLimit k:crossing_advisory_speed_limit ;
+        k:hasSpeedLimitValue 5 ;
+        k:speedLimitUnit "m/s" .
+
+    k:crossing_advisory_speed_limit a k:SpeedLimit ;
+        k:value 5e+00 .
+
+    k:hasCurrentColor a owl:ObjectProperty .
+
+    k:hasFutureColor a owl:ObjectProperty .
+
+    k:hasLane a owl:ObjectProperty .
+
+    k:hasLaneMarking a owl:ObjectProperty .
+
+    k:hasLeftLane a owl:ObjectProperty .
+
+    k:hasNextLane a owl:ObjectProperty .
+
+    k:hasPreviousLane a owl:ObjectProperty .
+
+    k:hasRightLane a owl:ObjectProperty .
+
+    k:hasSpeed a owl:ObjectProperty .
+
+    k:hasSpeedLimit a owl:ObjectProperty .
+
+    k:hasSpeedLimitValue a owl:DatatypeProperty .
+
+    k:hasType a owl:ObjectProperty .
+
+    k:in_0_mapped_boundary a k:LaneMarking ;
+        k:geometryInferredFromMap true ;
+        k:hasBoundary k:in_0_mapped_boundary_geometry ;
+        k:hasShape k:in_0_mapped_boundary_geometry ;
+        k:prohibitsCrossing false .
+
+    k:in_1_mapped_boundary a k:LaneMarking ;
+        k:geometryInferredFromMap true ;
+        k:hasBoundary k:in_1_mapped_boundary_geometry ;
+        k:hasShape k:in_1_mapped_boundary_geometry ;
+        k:prohibitsCrossing false .
+
+    k:in_2_mapped_boundary a k:LaneMarking ;
+        k:geometryInferredFromMap true ;
+        k:hasBoundary k:in_2_mapped_boundary_geometry ;
+        k:hasShape k:in_2_mapped_boundary_geometry ;
+        k:prohibitsCrossing false .
+
+    k:intersection_center a k:Intersection ;
+        k:controlledBy k:center ;
+        k:hasLane k:in_0,
+            k:in_1,
+            k:in_2 .
+
+    k:laneSliceHasWidth a owl:DatatypeProperty .
+
+    k:locatedAt a owl:ObjectProperty .
+
+    k:out_0_mapped_boundary a k:LaneMarking ;
+        k:geometryInferredFromMap true ;
+        k:hasBoundary k:out_0_mapped_boundary_geometry ;
+        k:hasShape k:out_0_mapped_boundary_geometry ;
+        k:prohibitsCrossing false .
+
+    k:out_1_mapped_boundary a k:LaneMarking ;
+        k:geometryInferredFromMap true ;
+        k:hasBoundary k:out_1_mapped_boundary_geometry ;
+        k:hasShape k:out_1_mapped_boundary_geometry ;
+        k:prohibitsCrossing false .
+
+    k:out_2_mapped_boundary a k:LaneMarking ;
+        k:geometryInferredFromMap true ;
+        k:hasBoundary k:out_2_mapped_boundary_geometry ;
+        k:hasShape k:out_2_mapped_boundary_geometry ;
+        k:prohibitsCrossing false .
+
+    k:road_limit_speed_limit a k:SpeedLimit ;
+        k:value 1.6e+01 .
+
+    k:speed_zone_speed_limit a k:SpeedLimit ;
+        k:value 8e+00 .
+
+    k:walkwayIsNextTo a owl:ObjectProperty .
+
+    k:FrameScene a owl:Class .
+
+    k:Intersection a owl:Class ;
+        owl:equivalentClass _:n89d492005443455c90f3c09c1f7e0ed1b28 .
+
+    k:crossing_advisory_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((450 -10, 450 1, 420 1, 420 -10, 450 -10))"^^geo:wktLiteral .
+
+    k:in_0_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((496 -9.6, 496 -6.4, 0 -6.4, 0 -9.6, 496 -9.6))"^^geo:wktLiteral .
+
+    k:in_0_mapped_boundary_geometry a sf:Geometry ;
+        geo:asWKT "LINESTRING (0 -9.6, 496 -9.6)"^^geo:wktLiteral .
+
+    k:in_1_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((496 -6.4, 496 -3.1999999999999997, 0 -3.1999999999999997, 0 -6.4, 496 -6.4))"^^geo:wktLiteral .
+
+    k:in_1_mapped_boundary_geometry a sf:Geometry ;
+        geo:asWKT "LINESTRING (0 -6.4, 496 -6.4)"^^geo:wktLiteral .
+
+    k:in_2_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((496 -3.2, 496 0, 0 0, 0 -3.2, 496 -3.2))"^^geo:wktLiteral .
+
+    k:in_2_mapped_boundary_geometry a sf:Geometry ;
+        geo:asWKT "LINESTRING (0 -3.2, 496 -3.2)"^^geo:wktLiteral .
+
+    k:out_0_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((1000 -9.6, 1000 -6.4, 507.2 -6.4, 507.2 -9.6, 1000 -9.6))"^^geo:wktLiteral .
+
+    k:out_0_mapped_boundary_geometry a sf:Geometry ;
+        geo:asWKT "LINESTRING (507.2 -9.6, 1000 -9.6)"^^geo:wktLiteral .
+
+    k:out_1_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((1000 -6.4, 1000 -3.1999999999999997, 507.2 -3.1999999999999997, 507.2 -6.4, 1000 -6.4))"^^geo:wktLiteral .
+
+    k:out_1_mapped_boundary_geometry a sf:Geometry ;
+        geo:asWKT "LINESTRING (507.2 -6.4, 1000 -6.4)"^^geo:wktLiteral .
+
+    k:out_2_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((1000 -3.2, 1000 0, 507.2 0, 507.2 -3.2, 1000 -3.2))"^^geo:wktLiteral .
+
+    k:out_2_mapped_boundary_geometry a sf:Geometry ;
+        geo:asWKT "LINESTRING (507.2 -3.2, 1000 -3.2)"^^geo:wktLiteral .
+
+    k:pedestrian_crossing_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((450 -10, 450 1, 420 1, 420 -10, 450 -10))"^^geo:wktLiteral .
+
+    k:road_limit_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((1000 -10, 1000 1, 0 1, 0 -10, 1000 -10))"^^geo:wktLiteral .
+
+    k:sequence a k:SequentialScene .
+
+    k:sliceOfLane a owl:ObjectProperty .
+
+    k:solid_marking_0_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((140 -6.401000000000001, 140 -6.399, 80 -6.399, 80 -6.401000000000001, 140 -6.401000000000001))"^^geo:wktLiteral .
+
+    k:solid_marking_1_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((140 -3.201, 140 -3.1990000000000003, 80 -3.1990000000000003, 80 -3.201, 140 -3.201))"^^geo:wktLiteral .
+
+    k:speed_zone_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((800 -10, 800 1, 650 1, 650 -10, 800 -10))"^^geo:wktLiteral .
+
+    k:SpeedLimitZone a owl:Class ;
+        owl:equivalentClass _:n89d492005443455c90f3c09c1f7e0ed1b44 .
+
+    k:StopArea a owl:Class ;
+        owl:equivalentClass _:n89d492005443455c90f3c09c1f7e0ed1b22 .
+
+    k:TrafficLight a owl:Class ;
+        owl:equivalentClass _:n89d492005443455c90f3c09c1f7e0ed1b33 .
+
+    k:TrafficLightStopArea a owl:Class ;
+        rdfs:subClassOf k:StopArea .
+
+    k:SpeedLimit a owl:Class .
+
+    k:out_0 a k:Lane,
+            k:LaneSlice ;
+        k:hasBoundary k:out_0_geometry ;
+        k:hasLaneMarking k:out_0_mapped_boundary ;
+        k:hasLeftLane k:out_1 ;
+        k:hasPreviousLane k:in_0 ;
+        k:hasShape k:out_0_geometry ;
+        k:laneHasSlice k:out_0 ;
+        k:laneSliceHasWidth 3.2e+00 ;
+        k:sliceOfLane k:out_0 .
+
+    k:out_2 a k:Lane,
+            k:LaneSlice ;
+        k:hasBoundary k:out_2_geometry ;
+        k:hasLaneMarking k:out_2_mapped_boundary ;
+        k:hasPreviousLane k:in_2 ;
+        k:hasRightLane k:out_1 ;
+        k:hasShape k:out_2_geometry ;
+        k:laneHasSlice k:out_2 ;
+        k:laneSliceHasWidth 3.2e+00 ;
+        k:sliceOfLane k:out_2 .
+
+    k:Position a owl:Class .
+
+    k:Speed a owl:Class .
+
+    k:Vehicle a owl:Class ;
+        owl:equivalentClass _:n89d492005443455c90f3c09c1f7e0ed1b1 .
+
+    k:center k:controls k:intersection_center .
+
+    k:in_0 a k:Lane,
+            k:LaneSlice ;
+        k:hasBoundary k:in_0_geometry ;
+        k:hasLaneMarking k:in_0_mapped_boundary ;
+        k:hasLeftLane k:in_1 ;
+        k:hasNextLane k:out_0 ;
+        k:hasShape k:in_0_geometry ;
+        k:laneHasSlice k:in_0 ;
+        k:laneSliceHasWidth 3.2e+00 ;
+        k:sliceOfLane k:in_0 .
+
+    k:in_2 a k:Lane,
+            k:LaneSlice ;
+        k:hasBoundary k:in_2_geometry ;
+        k:hasLaneMarking k:in_2_mapped_boundary ;
+        k:hasNextLane k:out_2 ;
+        k:hasRightLane k:in_1 ;
+        k:hasShape k:in_2_geometry ;
+        k:laneHasSlice k:in_2 ;
+        k:laneSliceHasWidth 3.2e+00 ;
+        k:sliceOfLane k:in_2 .
+
+    k:out_1 a k:Lane,
+            k:LaneSlice ;
+        k:hasBoundary k:out_1_geometry ;
+        k:hasLaneMarking k:out_1_mapped_boundary ;
+        k:hasLeftLane k:out_2 ;
+        k:hasPreviousLane k:in_1 ;
+        k:hasRightLane k:out_0 ;
+        k:hasShape k:out_1_geometry ;
+        k:laneHasSlice k:out_1 ;
+        k:laneSliceHasWidth 3.2e+00 ;
+        k:sliceOfLane k:out_1 .
+
+    k:LaneSlice a owl:Class ;
+        owl:equivalentClass _:n89d492005443455c90f3c09c1f7e0ed1b15 .
+
+    k:TrafficLightColor a owl:Class .
+
+    k:in_1 a k:Lane,
+            k:LaneSlice ;
+        k:hasBoundary k:in_1_geometry ;
+        k:hasLaneMarking k:in_1_mapped_boundary ;
+        k:hasLeftLane k:in_2 ;
+        k:hasNextLane k:out_1 ;
+        k:hasRightLane k:in_0 ;
+        k:hasShape k:in_1_geometry ;
+        k:laneHasSlice k:in_1 ;
+        k:laneSliceHasWidth 3.2e+00 ;
+        k:sliceOfLane k:in_1 .
+
+    k:LaneMarking a owl:Class .
+
+    k:Lane a owl:Class ;
+        owl:equivalentClass _:n89d492005443455c90f3c09c1f7e0ed1b6 .
+
+    k:VehicleOccupancy a owl:Class .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b1 a owl:Class ;
+        owl:intersectionOf _:n89d492005443455c90f3c09c1f7e0ed1b4 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b10 a owl:Restriction ;
+        owl:onProperty k:hasRightLane ;
+        owl:someValuesFrom k:Lane .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b11 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b7 ;
+        rdf:rest _:n89d492005443455c90f3c09c1f7e0ed1b12 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b12 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b8 ;
+        rdf:rest _:n89d492005443455c90f3c09c1f7e0ed1b13 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b13 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b9 ;
+        rdf:rest _:n89d492005443455c90f3c09c1f7e0ed1b14 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b14 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b10 ;
+        rdf:rest () .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b15 a owl:Class ;
+        owl:intersectionOf _:n89d492005443455c90f3c09c1f7e0ed1b19 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b16 a owl:Restriction ;
+        owl:onProperty k:sliceOfLane ;
+        owl:someValuesFrom k:Lane .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b17 a owl:Restriction ;
+        owl:onProperty k:laneSliceHasWidth ;
+        owl:someValuesFrom xsd:double .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b18 a owl:Restriction ;
+        owl:onProperty k:hasLaneMarking ;
+        owl:someValuesFrom k:LaneMarking .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b19 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b16 ;
+        rdf:rest _:n89d492005443455c90f3c09c1f7e0ed1b20 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b2 a owl:Restriction ;
+        owl:onProperty k:locatedAt ;
+        owl:someValuesFrom k:Position .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b20 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b17 ;
+        rdf:rest _:n89d492005443455c90f3c09c1f7e0ed1b21 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b21 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b18 ;
+        rdf:rest () .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b22 a owl:Class ;
+        owl:unionOf _:n89d492005443455c90f3c09c1f7e0ed1b23 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b23 rdf:first k:TrafficLightStopArea ;
+        rdf:rest _:n89d492005443455c90f3c09c1f7e0ed1b24 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b24 rdf:first k:YieldStopArea ;
+        rdf:rest _:n89d492005443455c90f3c09c1f7e0ed1b25 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b25 rdf:first k:StopSignArea ;
+        rdf:rest () .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b26 a owl:Restriction ;
+        owl:onProperty k:walkwayIsNextTo ;
+        owl:someValuesFrom k:Lane .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b27 a owl:Restriction ;
+        owl:maxQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+        owl:onClass k:Walkway ;
+        owl:onProperty k:connectsWalkways .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b28 a owl:Class ;
+        owl:intersectionOf _:n89d492005443455c90f3c09c1f7e0ed1b31 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b29 a owl:Restriction ;
+        owl:onProperty k:hasLane ;
+        owl:someValuesFrom k:Lane .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b3 a owl:Restriction ;
+        owl:onProperty k:hasSpeed ;
+        owl:someValuesFrom k:Speed .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b30 a owl:Restriction ;
+        owl:onProperty k:controlledBy ;
+        owl:someValuesFrom k:TrafficLight .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b31 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b29 ;
+        rdf:rest _:n89d492005443455c90f3c09c1f7e0ed1b32 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b32 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b30 ;
+        rdf:rest () .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b33 a owl:Class ;
+        owl:intersectionOf _:n89d492005443455c90f3c09c1f7e0ed1b37 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b34 a owl:Restriction ;
+        owl:onProperty k:controls ;
+        owl:someValuesFrom k:Intersection .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b35 a owl:Restriction ;
+        owl:onProperty k:hasCurrentColor ;
+        owl:someValuesFrom k:TrafficLightColor .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b36 a owl:Restriction ;
+        owl:onProperty k:hasFutureColor ;
+        owl:someValuesFrom k:TrafficLightColor .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b37 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b34 ;
+        rdf:rest _:n89d492005443455c90f3c09c1f7e0ed1b38 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b38 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b35 ;
+        rdf:rest _:n89d492005443455c90f3c09c1f7e0ed1b39 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b39 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b36 ;
+        rdf:rest () .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b4 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b2 ;
+        rdf:rest _:n89d492005443455c90f3c09c1f7e0ed1b5 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b40 a owl:Restriction ;
+        owl:onProperty k:hasType ;
+        owl:someValuesFrom _:n89d492005443455c90f3c09c1f7e0ed1b41 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b41 a owl:Class ;
+        owl:oneOf _:n89d492005443455c90f3c09c1f7e0ed1b42 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b42 rdf:first k:Construction ;
+        rdf:rest _:n89d492005443455c90f3c09c1f7e0ed1b43 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b43 rdf:first k:Accident ;
+        rdf:rest () .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b44 a owl:Class ;
+        owl:intersectionOf _:n89d492005443455c90f3c09c1f7e0ed1b47 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b45 a owl:Restriction ;
+        owl:onProperty k:hasSpeedLimit ;
+        owl:someValuesFrom k:SpeedLimit .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b46 a owl:Restriction ;
+        owl:onProperty k:hasSpeedLimitValue ;
+        owl:someValuesFrom xsd:integer .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b47 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b45 ;
+        rdf:rest _:n89d492005443455c90f3c09c1f7e0ed1b48 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b48 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b46 ;
+        rdf:rest () .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b5 rdf:first _:n89d492005443455c90f3c09c1f7e0ed1b3 ;
+        rdf:rest () .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b6 a owl:Class ;
+        owl:unionOf _:n89d492005443455c90f3c09c1f7e0ed1b11 .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b7 a owl:Restriction ;
+        owl:onProperty k:hasNextLane ;
+        owl:someValuesFrom k:Lane .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b8 a owl:Restriction ;
+        owl:onProperty k:hasPreviousLane ;
+        owl:someValuesFrom k:Lane .
+
+    _:n89d492005443455c90f3c09c1f7e0ed1b9 a owl:Restriction ;
+        owl:onProperty k:hasLeftLane ;
+        owl:someValuesFrom k:Lane .
+}
+
+k:frame_1 {
+    k:frame_1 a k:FrameScene ;
+        k:timestamp 0e+00 .
+
+    k:sequence k:hasFrame k:frame_1 .
+}
+
+k:frame_4 {
+    k:frame_4 a k:FrameScene ;
+        k:previousFrame k:frame_3 ;
+        k:timestamp 6e-01 .
+
+    k:center_stop_0 a k:TrafficLightStopArea ;
+        k:begin 6e-01 ;
+        k:controlledBy k:center ;
+        k:finish 4.2e+01 ;
+        k:hasBoundary k:center_stop_0_geometry ;
+        k:hasPhase k:center_phase_0 ;
+        k:hasShape k:center_stop_0_geometry .
+
+    k:ego a k:Vehicle ;
+        k:hasSpeed k:ego_speed ;
+        k:isEgo true ;
+        k:locatedAt k:ego_position ;
+        k:velocityX 7.267738e+00 ;
+        k:velocityY 0e+00 .
+
+    k:ngsim_17 a k:Vehicle ;
+        k:hasSpeed k:ngsim_17_speed ;
+        k:locatedAt k:ngsim_17_position ;
+        k:predictionModel "constant velocity" ;
+        k:velocityX 8.529557e-01 ;
+        k:velocityY 0e+00 .
+
+    k:ngsim_17_occupancy_0 a k:VehicleOccupancy ;
+        k:begin 5e-01 ;
+        k:finish 7e-01 ;
+        k:hasBoundary k:ngsim_17_occupancy_0_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_0_geometry .
+
+    k:ngsim_17_occupancy_1 a k:VehicleOccupancy ;
+        k:begin 7e-01 ;
+        k:finish 9e-01 ;
+        k:hasBoundary k:ngsim_17_occupancy_1_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_1_geometry .
+
+    k:ngsim_17_occupancy_2 a k:VehicleOccupancy ;
+        k:begin 9e-01 ;
+        k:finish 1.1e+00 ;
+        k:hasBoundary k:ngsim_17_occupancy_2_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_2_geometry .
+
+    k:ngsim_17_occupancy_3 a k:VehicleOccupancy ;
+        k:begin 1.1e+00 ;
+        k:finish 1.3e+00 ;
+        k:hasBoundary k:ngsim_17_occupancy_3_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_3_geometry .
+
+    k:ngsim_17_occupancy_4 a k:VehicleOccupancy ;
+        k:begin 1.3e+00 ;
+        k:finish 1.5e+00 ;
+        k:hasBoundary k:ngsim_17_occupancy_4_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_4_geometry .
+
+    k:ngsim_17_occupancy_5 a k:VehicleOccupancy ;
+        k:begin 1.5e+00 ;
+        k:finish 1.7e+00 ;
+        k:hasBoundary k:ngsim_17_occupancy_5_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_5_geometry .
+
+    k:ngsim_17_occupancy_6 a k:VehicleOccupancy ;
+        k:begin 1.7e+00 ;
+        k:finish 1.9e+00 ;
+        k:hasBoundary k:ngsim_17_occupancy_6_geometry ;
+        k:hasCategory "vehicle" ;
+        k:hasShape k:ngsim_17_occupancy_6_geometry .
+
+    k:sequence k:hasFrame k:frame_4 .
+
+    k:center_current_color a k:TrafficLightColor ;
+        k:value "r" .
+
+    k:ego_position a k:Position ;
+        k:hasBoundary k:ego_position_geometry ;
+        k:hasShape k:ego_position_geometry .
+
+    k:ego_speed a k:Speed ;
+        k:value 7.267738e+00 .
+
+    k:ngsim_17_position a k:Position ;
+        k:hasBoundary k:ngsim_17_position_geometry ;
+        k:hasShape k:ngsim_17_position_geometry .
+
+    k:ngsim_17_speed a k:Speed ;
+        k:value 8.529557e-01 .
+
+    k:center a k:TrafficLight ;
+        k:hasCurrentColor k:center_current_color ;
+        k:hasFutureColor k:center_phase_0 .
+
+    k:center_phase_0 a k:TrafficLightColor ;
+        k:begin 6e-01 ;
+        k:finish 4.2e+01 ;
+        k:value "r" .
+
+    k:center_stop_0_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((495.1 -10, 495.1 1, 495 1, 495 -10, 495.1 -10))"^^geo:wktLiteral .
+
+    k:ego_position_geometry a sf:Geometry ;
+        geo:asWKT "POINT (102.92058734412946 -4.800000000000006)"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_0_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.10377282869851 -2.7882166781759765, 104.10377282869851 -0.6546166781759766, 99.37937282869851 -0.6546166781759766, 99.37937282869851 -2.7882166781759765, 104.10377282869851 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_1_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.27436397322131 -2.7882166781759765, 104.27436397322131 -0.6546166781759766, 99.54996397322131 -0.6546166781759766, 99.54996397322131 -2.7882166781759765, 104.27436397322131 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_2_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.4449551177441 -2.7882166781759765, 104.4449551177441 -0.6546166781759766, 99.7205551177441 -0.6546166781759766, 99.7205551177441 -2.7882166781759765, 104.4449551177441 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_3_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.6155462622669 -2.7882166781759765, 104.6155462622669 -0.6546166781759766, 99.8911462622669 -0.6546166781759766, 99.8911462622669 -2.7882166781759765, 104.6155462622669 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_4_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.78613740678969 -2.7882166781759765, 104.78613740678969 -0.6546166781759766, 100.06173740678969 -0.6546166781759766, 100.06173740678969 -2.7882166781759765, 104.78613740678969 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_5_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((104.9567285513125 -2.7882166781759765, 104.9567285513125 -0.6546166781759766, 100.23232855131249 -0.6546166781759766, 100.23232855131249 -2.7882166781759765, 104.9567285513125 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_occupancy_6_geometry a sf:Geometry ;
+        geo:asWKT "POLYGON ((105.1273196958353 -2.7882166781759765, 105.1273196958353 -0.6546166781759766, 100.4029196958353 -0.6546166781759766, 100.4029196958353 -2.7882166781759765, 105.1273196958353 -2.7882166781759765))"^^geo:wktLiteral .
+
+    k:ngsim_17_position_geometry a sf:Geometry ;
+        geo:asWKT "POINT (104.10377282869851 -1.7214166781759765)"^^geo:wktLiteral .
+}

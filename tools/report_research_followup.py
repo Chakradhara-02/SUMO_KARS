@@ -42,6 +42,7 @@ def run():
         'exact_paper_reproduction':False}
     (folder/'comparison.json').write_text(json.dumps(evidence,indent=2))
     lines=['# KARS performance, verification probes and sensitivity follow-up',
+        '', 'Saved measurement snapshot: timings and equivalence refer to captured source hashes. Later formula/semantic corrections are documented in KARS_FORMULA_USAGE.md.',
         '', 'Measured on branch research-reproduction, baseline commit 313704b, 30 October 2026.',
         'Reference remains NGSIM-derived initial scenes with IDM/MOBIL background vehicles. No trajectory replay was added. This is not exact paper reproduction.',
         '', '## Task 1: fixed-scene performance', '',

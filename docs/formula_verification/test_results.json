@@ -1,0 +1,13 @@
+{
+  "python_command": "python -u -m pytest -q --junitxml=docs/formula_verification/pytest.xml",
+  "python_tests": 217,
+  "python_failures": 0,
+  "python_errors": 0,
+  "python_warnings": 24,
+  "python_elapsed_seconds_cli": 74.66,
+  "javascript_command": "node --test tests/*.test.mjs",
+  "javascript_passed": 90,
+  "javascript_failed": 0,
+  "javascript_elapsed_seconds": 0.5629346,
+  "exact_paper_reproduction": false
+}

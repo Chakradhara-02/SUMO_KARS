@@ -1,5 +1,18 @@
 # Mathematical validation ledger
 
+## Latest formula-use correction checkpoint
+
+All **217 Python tests pass** (24 RDFLib deprecation warnings, 74.66 s), and
+all **90 JavaScript tests pass**. The 16 new formula tests cover explicit
+instances for Eq. 1-10, source units, stop/yield behavior, exact box-P support,
+both Eq. 29 readings and native execution, and measured/aggregate metrics.
+See KARS_FORMULA_USAGE.md and docs/formula_verification/pytest.xml.
+The 256-corner initial-box oracle has maximum support error
+2.6645352591003757e-15 over 40 seeded directions. The two NGSIM-derived .6 s
+native checks have feasible fraction 1.0 and no reported instance issues;
+no arrival or full paper campaign is claimed. Earlier checkpoints below are
+historical; the continuous-state viability counterexample is still present.
+
 ## Performance/probe follow-up: 30 October 2026
 
 Latest suite: **201 Python tests passed, 18 RDFLib deprecation warnings,

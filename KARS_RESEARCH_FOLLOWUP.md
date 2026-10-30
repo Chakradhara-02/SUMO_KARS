@@ -1,5 +1,9 @@
 # KARS performance, verification probes and sensitivity follow-up
 
+Historical measurement snapshot at e1de06f. Subsequent formula and semantic
+corrections are described in KARS_FORMULA_USAGE.md; the timings and equivalence
+claims below refer to their captured source hashes, not the later code.
+
 Measured on branch research-reproduction, baseline commit 313704b, 30 October 2026.
 Reference remains NGSIM-derived initial scenes with IDM/MOBIL background vehicles. No trajectory replay was added. This is not exact paper reproduction.
 

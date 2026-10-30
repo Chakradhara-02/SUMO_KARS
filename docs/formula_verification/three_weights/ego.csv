@@ -1,0 +1,4 @@
+vehicle_id,timestamp,x,y,lane_id,lane,speed,acceleration,heading,road_id,traffic_light,traffic_light_state,speed_limit,obstacle_information,length,width,lateral_position,z,signals,indicator_reason,distance,rule_violation,planner_feasible,controller_fallback,planned,command_speed,command_lateral_offset,execution_deviation,cycle_seconds
+ego,0.2,100.0,-4.8,in_1,1,7.263384,0.0,90.0,in,center,r,16.0,,5.486400000000001,2.1336,0.0,0.0,0,,0.0,0,1,0,1,7.31754144281541,-2.721132030814033e-08,0,0.14580890000070212
+ego,0.4,101.46350828856308,-4.8,in_1,1,7.31754144281541,0.27078721407705064,90.0,in,center,r,16.0,,5.486400000000001,2.1336,0.0,0.0,0,,1.4635082885630766,0,1,0,0,7.276882170884735,3.5438443291013755e-09,0,0.026302500002202578
+ego,0.6,102.91888472274002,-4.8,in_1,1,7.276882170884735,-0.20329635965337545,90.0,in,center,r,16.0,,5.486400000000001,2.1336,0.0,0.0,0,,2.9188847227400174,0,1,0,0,7.331099797706733,2.210518701417641e-08,0,0.026661099996999837

@@ -1,0 +1,5 @@
+<routes>
+  <vType id="ngsim_type_21" length="5.486400000000001" width="2.1336" carFollowModel="IDM" laneChangeModel="SL2015" accel="1.5" decel="2.0" emergencyDecel="8" tau="1.5" minGap="2.0" maxSpeed="16.0" sigma="0" /><vType id="ngsim_type_17" length="4.7244" width="2.1336" carFollowModel="IDM" laneChangeModel="SL2015" accel="1.5" decel="2.0" emergencyDecel="8" tau="1.5" minGap="2.0" maxSpeed="16.0" sigma="0" /><vType id="car" accel="1.5" decel="2.0" emergencyDecel="8" sigma="0" length="5" minGap="2.0" maxSpeed="16" speedFactor="1" laneChangeModel="SL2015" carFollowModel="IDM" tau="1.5" />
+  <vType id="barrier" accel="1" decel="4" length="5" width="2.6" maxSpeed="1" guiShape="truck" color="1,0.48,0.12" sigma="0" /><route id="main" edges="in out" />
+  <route id="cross" edges="cross_in cross_out" />
+  <vehicle id="ngsim_17" type="ngsim_type_17" route="main" depart="0" departLane="2" departPos="103.82258713112002" departPosLat="-0.12141667817597002" departSpeed="0.252984" /><vehicle id="ego" type="ngsim_type_21" route="main" depart="0" departLane="1" departPos="100.0" departPosLat="0.0" departSpeed="7.263384" /></routes>

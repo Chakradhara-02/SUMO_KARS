@@ -1,0 +1,4 @@
+time,vehicle,model_acceleration,command_speed,target_lane,acceleration_saturated
+0.2,ngsim_17,1.4999438263921518,0.5529727652784304,2,False
+0.4,ngsim_17,1.499914786677763,0.852955722613983,2,False
+0.6,ngsim_17,1.499868962638562,1.1529295151416954,2,False

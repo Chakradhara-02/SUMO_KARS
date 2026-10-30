@@ -1,5 +1,10 @@
 # Research reconstruction (30 October 2026)
 
+Latest formula audit: [KARS_FORMULA_USAGE.md](KARS_FORMULA_USAGE.md) maps all
+31 numbered equations to code, tests, runtime/API use and remaining limits.
+This applies to `--algorithm research`; city/legacy planners are different.
+Eq. 29 has explicit `three_weights` and `printed_beta2` configuration readings.
+
 Latest measurements, exact before/after comparisons, graph mutation probes,
 the continuous-state counterexample and the 96-case parameter sweep are in
 [KARS_RESEARCH_FOLLOWUP.md](KARS_RESEARCH_FOLLOWUP.md). The reference remains
