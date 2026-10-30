@@ -38,3 +38,15 @@ def test_protected_vehicle_geometry_blocks_and_cannot_silently_disappear(tmp_pat
     kg.add_obstacle('pedestrian',box(0,-3,50,3),category='pedestrian')
     result=planner.plan(state,kg,allowed,center)
     assert not result.feasible and any(r.protected for r in result.restrictions)
+
+
+def test_explicit_emergency_policy_relaxes_only_infrastructure_not_protected_participants(tmp_path):
+    planner,kg,state,allowed,center=fixture(tmp_path)
+    kg.add_obstacle('construction',box(-1,-3,50,3),category='construction')
+    assert not planner.plan(state,kg,allowed,center).feasible
+    planner.emergency_relax_infrastructure=True
+    relaxed=planner.plan(state,kg,allowed,center)
+    assert relaxed.feasible and relaxed.relaxed_sources
+    kg.add_obstacle('pedestrian',box(-1,-3,50,3),category='pedestrian')
+    protected=planner.plan(state,kg,allowed,center)
+    assert not protected.feasible and any(r.protected for r in protected.restrictions)

@@ -55,3 +55,16 @@ research/planner.py and research/sumo.py connect semantic scene updates, extract
 Observed first default 30x0.1 s native static run (seed 101, duration 2 s): feasible fraction 1.0, zero recorded collisions/rule samples, zero fallback/deviation samples, average speed 8.313709 m/s, acceleration RMS 1.642650, max jerk 35.24114 m/s^3, no arrival (duration cutoff). Initial stage times were slow (adjustment 7.7-8.2 s, SQP 4.4 s per plan); predicate ordering and immutable geometric caching were subsequently optimized without reducing samples. This is not a real-time or comfort superiority claim.
 
 SUMO still enforces independent safeguards. Execution-deviation samples are measured mismatches, not a causal attribution to a particular SUMO safety rule. Crossing advisory remains synthetic; no NGSIM or Frenetix comparison is claimed.
+
+## Continuous-history repair and conditional experiments
+
+research/search.py:witness_dynamic_programming retains exact reachable prefix polygons per axis; only lower-cost covering labels dominate. The first feasible minimum-cost final label is selected using an admissible reverse Bellman bound. Six search tests pass, including exhaustive joint-control LP enumeration and a spurious pairwise-transition counterexample. Search is explicitly budgeted (50,000 labels / 20 s); resource exhaustion is a recorded failure/fallback, not a completeness claim.
+
+The repaired 30-step synthetic 30 km/h condition (2 s duration, seed 1) had feasible fraction 1.0, zero collisions/violation/fallback samples, mean speed 12.928019 m/s and peak measured jerk 59.908862 m/s^3. These results show functionality, not comfort superiority or arrival success. The initial failing campaign and interrupted exhaustive-history attempt remain separate output folders; they are not substituted for successful experiments.
+
+Native signal verification exposed an incorrect hardcoded controlled-link order; the adapter now derives main-road link indices from SUMO. No failing test was removed or weakened. Red-to-green state at the actual switch time is verified from measured traffic-light records. A separate lead-braking fixture keeps the main signal green to avoid confounding the onset event with red-signal braking.
+
+
+Trajectory performance repair: the larger 60-step experiment exposed excessive dense-SQP time. State equalities are now eliminated algebraically, leaving control variables only; z_k=A^k z0+sum A^(k-1-j)Bu_j is enforced exactly by construction. The same position-difference objective and physical/region bounds remain. All six trajectory tests and four end-to-end planner tests passed after this reformulation. Thread counts affect timing and are recorded separately; no real-time guarantee is claimed.
+
+Priority-policy reconstruction: protected participant restrictions can never be relaxed. An explicitly disabled-by-default situational policy can relax only construction/marking restrictions after strict infeasibility; road boundary, speed and signal constraints remain hard. A test verifies that adding a pedestrian still blocks the relaxed plan. This conditional assessment is a declared interpretation because the paper does not specify an executable ethical decision procedure.

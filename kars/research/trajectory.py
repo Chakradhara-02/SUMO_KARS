@@ -94,43 +94,53 @@ def optimize_trajectory(initial,regions,model,weights,restrictions=(),allowed=No
     count=len(regions)
     if count<2:return TrajectoryResult(False,[],np.empty((0,2)),None,None,'No temporal corridor')
     if not model.states.contains(initial):return TrajectoryResult(False,[],np.empty((0,2)),None,None,'Initial state outside speed bounds')
-    nvars=4*count+2*(count-1);lower=np.empty(nvars);upper=np.empty(nvars)
+    # Eliminate equality-constrained state variables exactly. Controls are the
+    # only decision variables, z_k = A^k z0 + sum A^(k-1-j) B u_j.
+    # This is the same joint-dynamics QP with a much smaller dense SQP system.
+    nvars=2*(count-1);effect=np.zeros((4*count,nvars));free=np.empty(4*count)
+    lower=np.empty(4*count);upper=np.empty(4*count)
     for k,region in enumerate(regions):
         a,b,c,d=region.bounds
         lower[4*k:4*k+4]=[a,model.states.velocity_lower[0],b,model.states.velocity_lower[1]]
         upper[4*k:4*k+4]=[c,model.states.velocity_upper[0],d,model.states.velocity_upper[1]]
+        free[4*k:4*k+4]=np.linalg.matrix_power(model.A,k)@initial.vector()
+        for j in range(k):effect[4*k:4*k+4,2*j:2*j+2]=np.linalg.matrix_power(model.A,k-j-1)@model.B
     if not regions[0].covers(Point(initial.x,initial.y)):
         return TrajectoryResult(False,[],np.empty((0,2)),None,None,'Initial state outside corridor')
-    lower[:4]=upper[:4]=initial.vector()
     if terminal is not None:
         if not regions[-1].covers(Point(terminal.x,terminal.y)) or not model.states.contains(terminal):
             return TrajectoryResult(False,[],np.empty((0,2)),None,None,'Terminal state outside corridor/bounds')
-        lower[4*(count-1):4*count]=upper[4*(count-1):4*count]=terminal.vector()
-    for k in range(count-1):
-        lower[4*count+2*k:4*count+2*k+2]=model.inputs.lower
-        upper[4*count+2*k:4*count+2*k+2]=model.inputs.upper
-    equal=np.zeros((4*(count-1),nvars))
-    for k in range(count-1):
-        equal[4*k:4*k+4,4*k:4*k+4]=-model.A
-        equal[4*k:4*k+4,4*(k+1):4*(k+1)+4]=np.eye(4)
-        equal[4*k:4*k+4,4*count+2*k:4*count+2*k+2]=-model.B
-    feasible=linprog(np.zeros(nvars),A_eq=equal,b_eq=np.zeros(len(equal)),bounds=list(zip(lower,upper)),method='highs')
+        lower[-4:]=upper[-4:]=terminal.vector()
+    lo=lower[4:]-free[4:];hi=upper[4:]-free[4:];constraints=effect[4:]
+    fixed=np.abs(hi-lo)<1e-12
+    bounds=list(zip(model.inputs.lower,model.inputs.upper))*(count-1)
+    feasible=linprog(np.zeros(nvars),A_ub=np.vstack([constraints[~fixed],-constraints[~fixed]]),
+        b_ub=np.r_[hi[~fixed],-lo[~fixed]],A_eq=constraints[fixed] if fixed.any() else None,
+        b_eq=lo[fixed] if fixed.any() else None,bounds=bounds,method='highs')
     if not feasible.success:return TrajectoryResult(False,[],np.empty((0,2)),None,None,'No common continuous dynamics witness: '+feasible.message)
-    selector=np.zeros((count,nvars));selector[np.arange(count),4*np.arange(count)]=1
-    D2=np.diff(selector,n=2,axis=0)/model.dt**2;D3=np.diff(selector,n=3,axis=0)/model.dt**3
-    reference=np.array([r.centroid.x for r in regions])
-    H=weights.acceleration*(D2.T@D2)+weights.jerk*(D3.T@D3)+weights.reference*(selector.T@selector)
-    linear=weights.reference*selector.T@reference
+    X=effect[::4];free_x=free[::4]
+    D2=np.diff(X,n=2,axis=0)/model.dt**2;D3=np.diff(X,n=3,axis=0)/model.dt**3
+    c2=np.diff(free_x,n=2)/model.dt**2;c3=np.diff(free_x,n=3)/model.dt**3
+    reference=np.array([r.centroid.x for r in regions]);deviation=free_x-reference
+    H=weights.acceleration*(D2.T@D2)+weights.jerk*(D3.T@D3)+weights.reference*(X.T@X)
+    linear=weights.acceleration*D2.T@c2+weights.jerk*D3.T@c3+weights.reference*X.T@deviation
     scale=max(1.,float(np.max(np.abs(H)))/1000.)
-    objective=lambda z:float(weights.acceleration*np.sum((D2@z)**2)+weights.jerk*np.sum((D3@z)**2)+weights.reference*np.sum((selector@z-reference)**2))
-    result=minimize(lambda z:objective(z)/scale,feasible.x,jac=lambda z:2*(H@z-linear)/scale,
-        method='SLSQP',bounds=Bounds(lower,upper),constraints=[LinearConstraint(equal,0,0)],
+    objective=lambda u:float(weights.acceleration*np.sum((D2@u+c2)**2)+weights.jerk*np.sum((D3@u+c3)**2)+weights.reference*np.sum((X@u+deviation)**2))
+    solver_constraints=[]
+    if fixed.any():solver_constraints.append(LinearConstraint(constraints[fixed],lo[fixed],hi[fixed]))
+    if (~fixed).any():solver_constraints.append(LinearConstraint(constraints[~fixed],lo[~fixed],hi[~fixed]))
+    result=minimize(lambda u:objective(u)/scale,feasible.x,jac=lambda u:2*(H@u+linear)/scale,
+        method='SLSQP',bounds=bounds,constraints=solver_constraints,
         options={'maxiter':1000,'ftol':1e-13})
-    z=result.x;residual=max(float(np.max(np.abs(equal@z))),float(np.max(lower-z)),float(np.max(z-upper)),0.)
+    u=result.x;z=free+effect@u
+    residual=max(float(np.max(lower[4:]-z[4:])),float(np.max(z[4:]-upper[4:])),0.)
     states=[PointState.from_vector(z[k*4:k*4+4],initial.time+k*model.dt) for k in range(count)]
-    controls=z[count*4:].reshape(-1,2)
+    controls=u.reshape(-1,2)
+    for a,b,control in zip(states,states[1:],controls):
+        residual=max(residual,float(np.max(np.abs(b.vector()-model.A@a.vector()-model.B@control))))
     valid=bool(result.success and residual<1e-7)
+    valid &= all(model.inputs.contains(control) for control in controls)
     valid &= all(r.buffer(1e-8).covers(Point(s.x,s.y)) for r,s in zip(regions,states))
-    valid &= all(segment_valid(s,u,model.dt,restrictions,allowed) for s,u in zip(states,controls))
+    valid &= all(segment_valid(s,control,model.dt,restrictions,allowed) for s,control in zip(states,controls))
     return TrajectoryResult(valid,states if valid else [],controls if valid else np.empty((0,2)),
-                            objective(z) if valid else None,residual,str(result.message) if valid else 'SQP/geometry validation failed: '+str(result.message))
+                            objective(u) if valid else None,residual,str(result.message) if valid else 'SQP/geometry validation failed: '+str(result.message))

@@ -144,15 +144,17 @@ class ResearchKnowledge:
             result.append(Restriction('spatial_temporal_speed' if active else 'spatial_speed',
                 from_wkt(str(wkt)),str(source),(float(cap),math.inf),active))
         query=prefixes+'''
-        SELECT DISTINCT ?entity ?type ?shape ?begin ?finish WHERE {
+        SELECT DISTINCT ?entity ?type ?shape ?begin ?finish ?role WHERE {
           VALUES ?type { k:RoadBlock k:Vehicle k:PassengerVehicle k:Pedestrian k:LaneMarking k:TrafficLightStopArea }
           ?entity a ?type; k:hasBoundary/geo:asWKT ?shape .
           OPTIONAL { ?entity k:begin ?begin; k:finish ?finish }
+          OPTIONAL { ?entity k:hasType ?role }
         }'''
-        for source,kind,wkt,begin,finish in self.query(query):
+        for source,kind,wkt,begin,finish,role in self.query(query):
             active=(float(begin),float(finish)) if begin is not None else None
             stop=kind==K.TrafficLightStopArea
             result.append(Restriction('spatial_temporal_speed' if stop else 'spatial_temporal' if active else 'spatial',
                 from_wkt(str(wkt)),str(source),(0.,math.inf) if stop else None,active,
-                kind in (K.Vehicle,K.PassengerVehicle,K.Pedestrian),str(kind).split('#')[-1]))
+                kind in (K.Vehicle,K.PassengerVehicle,K.Pedestrian),
+                str(role) if kind==K.RoadBlock and role is not None else str(kind).split('#')[-1]))
         return result
