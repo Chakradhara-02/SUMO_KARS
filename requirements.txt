@@ -10,3 +10,5 @@ traci==1.27.1
 sumolib==1.27.1
 eclipse-sumo==1.27.1
 pytest>=8,<10
+
+shapely>=2.1,<3

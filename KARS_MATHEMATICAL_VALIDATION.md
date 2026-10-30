@@ -9,3 +9,11 @@ State z=(x,vx,y,vy). Continuous derivative=(vx,ax,vy,ay). Exact discrete zero-or
 Observed: `python -m pytest -q tests/test_research_dynamics.py`: 21 passed in 1.66 s. Independent scipy solve_ivp calculations cover 60 random transitions at three dt values, with absolute tolerance 1e-10. Other checks cover independent lateral motion, every input boundary, invalid state/control/time values, velocity bound rejection, free evolution and SUMO heading/frame round trips.
 
 Not yet verified: full research planner/control integration, offline sub-RS geometry, knowledge-derived constraints and paper experiments. Legacy simulation and browser previews remain separate.
+
+## Phase 2: Eq. 14-19
+
+Implementation: research/reachability.py. InputEffectSet gives c+G[-1,1]^m; input_effect constructs the exact ZOH linear convolution. Two independent axis polygons represent the exact product state set for interval ax/ay. One-metre position strips partition each polygon; SubReachableSet is their four-dimensional Cartesian product. Stored axial adjacency factors the full T as a Boolean Kronecker product. This is a computational factorization, not sampled control rays. Bounds are applied after free-evolution translation.
+
+28 cumulative tests passed in 1.78 s. Independent brute-force control-corner support tests establish small-case superposition; independent LP convex-combination feasibility agrees with every stored transition in the small fixture. Cell unions equal reference control-corner hulls. A missing file or edited transition data raises OfflineDataUnavailable; no silent online graph rebuild.
+
+Limit: pairwise region transition feasibility does not guarantee a common continuous state witness along an arbitrary multi-edge graph path. The later trajectory solve must enforce dynamics jointly. The paper itself does not specify all discretization/abstraction details; this exact axial geometric realization is a declared reconstruction, not claimed author source code.
