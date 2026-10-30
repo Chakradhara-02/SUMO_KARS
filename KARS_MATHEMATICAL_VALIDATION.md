@@ -29,3 +29,7 @@ research/restrictions.py checks geometric position intersection, active prohibit
 ## Phase 5: Eq. 24-25 and backward viability
 
 research/adjustment.py uses explicit per-layer/per-category boolean masks and sparse Boolean transition multiplication. Backward terminal viability intersects the forward masks; failure retains no false viable prefix. Independent graph reachability, a targeted dead-end graph and static/semi-dynamic/dynamic restriction fixtures pass. This establishes graph path membership, not compatible continuous state witnesses; the trajectory solver must still check dynamics. 45 cumulative tests passed before splitting four direct predicate tests into a standalone Phase 4 module.
+
+## Phase 6: Section IV-A / Eq. 26
+
+research/corridors.py unions spatial sub-RS projections into topological connected components, preserves disjoint regions and builds a temporal area DAG from valid cell transitions. Corridor selection maximizes the actual physical-area sum. Four tests passed: 6 to 60 square metres area scaling, partition-invariance, disconnected/corner-touching components, component membership and exhaustive temporal-area path comparison. The area abstraction still requires the later cell-chain solve and dynamics validation.

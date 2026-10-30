@@ -50,3 +50,5 @@ Phase 2 checkpoint: exact control-effect zonotopes and independent axial polygon
 Phase 3 checkpoint: separate research ontology contains all ten requested classes and formal Eq. 1-10 declarations. Named frame graphs retain sequence links. Operational restrictions are derived from semantic speed zones, geometries, participants and signal phase entities with geometry-aware SPARQL, never Constraint row round trips. Six extraction/schema tests pass (34 cumulative); graph-only cap and geometry mutations alter retrieved restrictions. Full plan-response acceptance remains pending the research planner integration. General OWL-DL inference is not claimed.
 
 Phases 4-5 checkpoint: four geometric prohibited-set predicates, explicit boolean masks and sparse T propagation implemented. Every retained node is forward-reachable and has terminal continuation in tested fixtures; no horizon path yields an explicit failure and empty viable graph. This corrects the research branch rather than changing legacy historical results.
+
+Phase 6 checkpoint: physical geometry unions/components, temporal area graph and Eq. 26 maximum-area corridor implemented; four targeted tests pass.
