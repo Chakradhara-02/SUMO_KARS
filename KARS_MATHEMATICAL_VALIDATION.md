@@ -41,3 +41,9 @@ research/costs.py implements road-center distance, longitudinal extent ratio and
 ## Phase 8: Eq. 28
 
 research/search.py performs exact DAG dynamic programming over geometric sub-RS transitions, using Phase 7 declared cost interpretation. Four tests pass: three distinct weight settings match exhaustive enumeration of every feasible small-graph chain; disconnected terminals and layer-skipping transitions are rejected. Exact author numerical results remain dependent on unavailable cost parameters.
+
+## Phase 9: Eq. 29-31 (explicit typo interpretation)
+
+research/trajectory.py uses geometric corridor x/y bounds, joint four-state A/B equality constraints, speed/acceleration bounds, optional fixed terminal state, and SLSQP. Objective uses position second/third differences and three explicit coefficients; Eq. 31 is interpreted as the conventional third difference and Eq. 29 as independent weights. A feasibility LP rejects abstract graph chains without a common dynamics witness. Polygon/time/speed crossing breakpoints validate each quadratic segment instead of relying on point samples. Obstacles must be provided in ego-reference configuration space by the integration layer.
+
+Six tests pass: analytic cubic-position stencils, known global zero objective, exact joint dynamics, impossible-chain rejection, thin obstacle between time samples, timed red, interior quadratic road-boundary excursion, and fixed terminal conditions. Initial normalization gave a false numerical-convergence result in the known-zero test (objective 0.21009); revised scaling/tolerance repaired it without weakening/removing the test. Solver coefficients are not author-provided values; exact author numerical fidelity remains partial.

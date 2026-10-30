@@ -56,3 +56,5 @@ Phase 6 checkpoint: physical geometry unions/components, temporal area graph and
 Phase 7 checkpoint: three numerical/geometry tests pass. Exact author weights, threshold and velocity-norm convention remain unspecified; the implementation requires explicit values and labels its interpretation. Downstream reconstruction uses these declared inputs and cannot claim exact numerical paper reproduction.
 
 Phase 8 checkpoint: geometric-chain DP optimum and path reconstruction verified against exhaustive enumeration; four targeted tests pass.
+
+Phase 9 checkpoint: constrained research trajectory solve and analytic segment validation implemented; six targeted tests pass after repairing an objective-scaling convergence failure. Full SUMO integration and experiment matrices remain next.
