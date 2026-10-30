@@ -1,5 +1,13 @@
 # Reproduction limits and continuation checkpoint
 
+Latest follow-up: KARS_RESEARCH_FOLLOWUP.md records fixed-scene median solves
+of .433 s (30 steps) and 4.392 s (60 steps), exact plan comparisons, all four
+graph mutation probes, 201 passing Python tests and the 96-case sensitivity
+sweep. It confirms a root-reachable continuous state inside a retained cell
+with no legal terminal continuation, and nine construction SQP failures.
+These limits remain unresolved; neither real-time nor global continuous
+viability nor exact reproduction is established.
+
 Status on 30 October 2026: functional, numerically tested research reconstruction; **not a complete reproduction of the paper's experiments**. The city/legacy planners and browser bicycle previews are separate implementations. Selecting `research` runs the new native geometric pipeline.
 
 1. The paper does not supply numerical alpha/beta values, merge threshold, or an unambiguous velocity-difference norm. `research_config.yaml` contains declared reconstruction values. Eq. 29's repeated beta2 is interpreted as three independent weights; Eq. 31 uses the conventional third difference. Independent lateral centre tracking breaks longitudinal-objective ties without changing longitudinal controls. These are explicit choices, not recovered author settings.

@@ -1,5 +1,10 @@
 # Fresh evidence-based alignment audit
 
+Snapshot of commit 313704b; its line references and test counts describe that
+checkpoint. Subsequent performance work and actual continuous-state and
+graph-only mutation probes are recorded in KARS_RESEARCH_FOLLOWUP.md.
+The confirmed continuous-state counterexample keeps C3 partially verified.
+
 Audit date: 30 October 2026. Scope: executable `research` branch, not inherited legacy claims. The framework now contains a working mathematical reconstruction, but **complete paper reproduction is not established**. Exact author parameters, author scene selection, independent baselines and full experimental comparisons remain unresolved. A weighted checklist coverage estimate is about **63%**: 10 fully verified items at 1, 20 partial at .5, two external blocks at 0, divided by 32. This is an explicit engineering heuristic, not a scientific fidelity probability; it does not reuse the old audit score.
 
 References below use `file:function:line`, relative to this project directory. Line references identify executable entry points; tests are evidence only for what their assertions actually check. FULLY VERIFIED is scoped to the stated formulation/check, never a claim about original-paper numerical results. Partial rows state the remaining difference.

@@ -120,7 +120,9 @@ class SubReachableSet:
     @cached_property
     def position_bounds(self):
         a,b=geometry_bounds(self.longitudinal),geometry_bounds(self.lateral)
-        return a[0],b[0],a[2],b[2]
+        # Match position's existing degeneracy convention exactly: a strip
+        # narrower than 1e-12 is represented at its lower coordinate.
+        return a[0],b[0],a[0] if abs(a[2]-a[0])<1e-12 else a[2],b[0] if abs(b[2]-b[0])<1e-12 else b[2]
 
     @cached_property
     def position(self):

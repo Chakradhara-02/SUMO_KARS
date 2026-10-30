@@ -83,7 +83,7 @@ def run(output,label,repeats=3,horizons=(30,60)):
         plan=planner.plan(state,kg,allowed,center,length=ego['length_m'],width=ego['width_m'])
         profiler.disable();profiler.dump_stats(str(output/f'{label}_{steps}.prof'))
         stream=io.StringIO();pstats.Stats(profiler,stream=stream).strip_dirs().sort_stats('cumulative').print_stats(35)
-        (output/f'{label}_{steps}_cprofile.txt').write_text(stream.getvalue())
+        (output/f'{label}_{steps}_cprofile.txt').write_text(stream.getvalue().rstrip()+'\n')
         signature=fingerprint(plan);runs=[]
         for _ in range(repeats):
             current,total,_=solve(steps)

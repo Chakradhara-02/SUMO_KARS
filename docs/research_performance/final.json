@@ -1,0 +1,178 @@
+{
+  "label": "final",
+  "scope": "fixed NGSIM-derived initial scene snapshot from IDM/MOBIL run; no replay",
+  "offline_preparation_excluded": true,
+  "rows": [
+    {
+      "steps": 30,
+      "dt": 0.1,
+      "seed": 1211,
+      "feasible": true,
+      "fingerprint": "00c16313b024454175c8640e8dba35360bcf396acde1a6ee7a5c31635ab5335e",
+      "raw_nodes": 3260,
+      "raw_edges": 17528,
+      "retained_nodes": 302,
+      "runs": [
+        {
+          "total_ms": 368.56169999919075,
+          "graph_generation_ms": 51.64119999972172,
+          "adjustment_ms": 93.2955000007496,
+          "corridor_search_ms": 15.894799998932285,
+          "DP_ms": 15.428200000314973,
+          "smoothing_ms": 166.77270000036515,
+          "SPARQL_and_configuration_space_ms": 21.106000000145286,
+          "merging_ms": 2.203600000939332
+        },
+        {
+          "total_ms": 446.77279999996244,
+          "graph_generation_ms": 53.54310000075202,
+          "adjustment_ms": 101.12200000003213,
+          "corridor_search_ms": 18.23040000090259,
+          "DP_ms": 16.486999998960528,
+          "smoothing_ms": 186.2225999993825,
+          "SPARQL_and_configuration_space_ms": 65.98650000159978,
+          "merging_ms": 2.5792000014916994
+        },
+        {
+          "total_ms": 432.82490000092366,
+          "graph_generation_ms": 107.7263999995921,
+          "adjustment_ms": 95.40749999905529,
+          "corridor_search_ms": 15.362899999672663,
+          "DP_ms": 14.999499999248656,
+          "smoothing_ms": 167.20700000041688,
+          "SPARQL_and_configuration_space_ms": 27.064800000516698,
+          "merging_ms": 2.6450999994267477
+        }
+      ],
+      "median_ms": {
+        "total_ms": 432.82490000092366,
+        "graph_generation_ms": 53.54310000075202,
+        "adjustment_ms": 95.40749999905529,
+        "corridor_search_ms": 15.894799998932285,
+        "DP_ms": 15.428200000314973,
+        "smoothing_ms": 167.20700000041688,
+        "SPARQL_and_configuration_space_ms": 27.064800000516698,
+        "merging_ms": 2.5792000014916994
+      },
+      "profiled_stage_ms": {
+        "graph_generation_ms": 134.25749999987602,
+        "adjustment_ms": 157.28409999974247,
+        "corridor_search_ms": 27.554399999644374,
+        "DP_ms": 24.272700000437908,
+        "smoothing_ms": 236.60089999975753,
+        "SPARQL_and_configuration_space_ms": 153.49570000034873,
+        "merging_ms": 4.430899998624227
+      },
+      "source_sha256": "ce01bce677c20500ce1303b74bb9f8171c2bf33683e836bc5bbdae2940cdbcc0",
+      "profiled_SPARQL_query_ms": 151.3092,
+      "profiled_Graph_query_construction_ms": 0.2584,
+      "reference_mode": "NGSIM-derived initial conditions; reconstructed three-lane road; IDM/MOBIL evolution, not replay",
+      "selection": {
+        "location": "peachtree",
+        "frame_time_origin_ms": 1163030300,
+        "vehicle_id": 21,
+        "start_frame": 88,
+        "frames": 31,
+        "section": 1,
+        "direction": 2
+      }
+    },
+    {
+      "steps": 60,
+      "dt": 0.1,
+      "seed": 1211,
+      "feasible": true,
+      "fingerprint": "a87f7cbff1bced31ea4187af5d4bb1d32e6fb8977f95579aa7aa8acff882f71e",
+      "raw_nodes": 64017,
+      "raw_edges": 478223,
+      "retained_nodes": 2787,
+      "runs": [
+        {
+          "total_ms": 4554.050099999586,
+          "graph_generation_ms": 1268.481500001144,
+          "adjustment_ms": 1889.0857999995205,
+          "corridor_search_ms": 166.02969999985362,
+          "DP_ms": 171.5386000014405,
+          "smoothing_ms": 947.8905999985727,
+          "SPARQL_and_configuration_space_ms": 35.67789999942761,
+          "merging_ms": 38.32270000020799
+        },
+        {
+          "total_ms": 4392.024800001309,
+          "graph_generation_ms": 1248.4205999990081,
+          "adjustment_ms": 1750.4166999988229,
+          "corridor_search_ms": 161.38599999976577,
+          "DP_ms": 174.1130999998859,
+          "smoothing_ms": 950.3104000013991,
+          "SPARQL_and_configuration_space_ms": 35.045299999183044,
+          "merging_ms": 38.07440000127826
+        },
+        {
+          "total_ms": 4371.478400000342,
+          "graph_generation_ms": 1244.120199999088,
+          "adjustment_ms": 1696.7053000007581,
+          "corridor_search_ms": 173.76920000242535,
+          "DP_ms": 185.24930000057793,
+          "smoothing_ms": 959.8857000000862,
+          "SPARQL_and_configuration_space_ms": 37.326600000596954,
+          "merging_ms": 37.8681999991386
+        }
+      ],
+      "median_ms": {
+        "total_ms": 4392.024800001309,
+        "graph_generation_ms": 1248.4205999990081,
+        "adjustment_ms": 1750.4166999988229,
+        "corridor_search_ms": 166.02969999985362,
+        "DP_ms": 174.1130999998859,
+        "smoothing_ms": 950.3104000013991,
+        "SPARQL_and_configuration_space_ms": 35.67789999942761,
+        "merging_ms": 38.07440000127826
+      },
+      "profiled_stage_ms": {
+        "graph_generation_ms": 1826.2080999993486,
+        "adjustment_ms": 2527.522100001079,
+        "corridor_search_ms": 260.01240000005055,
+        "DP_ms": 286.4916999988054,
+        "smoothing_ms": 1196.4349999998376,
+        "SPARQL_and_configuration_space_ms": 84.19130000038422,
+        "merging_ms": 72.46739999936835
+      },
+      "source_sha256": "ce01bce677c20500ce1303b74bb9f8171c2bf33683e836bc5bbdae2940cdbcc0",
+      "profiled_SPARQL_query_ms": 80.3974,
+      "profiled_Graph_query_construction_ms": 0.2453,
+      "reference_mode": "NGSIM-derived initial conditions; reconstructed three-lane road; IDM/MOBIL evolution, not replay",
+      "selection": {
+        "location": "peachtree",
+        "frame_time_origin_ms": 1163030300,
+        "vehicle_id": 21,
+        "start_frame": 88,
+        "frames": 31,
+        "section": 1,
+        "direction": 2
+      }
+    }
+  ],
+  "canonical_format": "v2: unordered constraint rows sorted; all other values, graphs, DP and floating-point trajectories exact",
+  "thread_environment": {
+    "PYTHONHASHSEED": "0",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "source_hashes": {
+    "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+    "kars\\research\\adjustment.py": "62b4a55ddf6bcd2c097b72ac828693739682a22fa39078887c6930c2119b3037",
+    "kars\\research\\corridors.py": "d8bb508ab2759865c42b4939363560411e9821f8bc0f928e7fb454c67fc77bec",
+    "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+    "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+    "kars\\research\\experiments.py": "4e3f64c0dae79b561abb865bb95fe9bc3fadea443a9f082cce19c2e36bafcafb",
+    "kars\\research\\knowledge.py": "af3b1773305d5e6ef0427eea6c7d7eb56f82081777f2b1e45efb406b9e75f7a9",
+    "kars\\research\\ngsim.py": "f0a77408a5540a6e5cdeb22bc23e8d32b6338d6b6f3b8a5a86ff124d2c3880c0",
+    "kars\\research\\planner.py": "fb3e7b7b263c8fcaac3cfb3b33904330679b01858e69e7ddbf7cfe66227d7173",
+    "kars\\research\\reachability.py": "48f766ef5e36d7c848272320014e136dddedc9d18df17a9e8c6bde1b2695b432",
+    "kars\\research\\restrictions.py": "08cadbb98f15053d3ff0d3f92b181d3be1cf5e71cf5ef7194ba6b354344433f9",
+    "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+    "kars\\research\\sumo.py": "654eccfaa99ad65e520cc7008e18fa289181ba19315eeb538977461eff0068d7",
+    "kars\\research\\traffic_models.py": "4d96c25d1dc4d27176836d93303b41d0e9bbdb527ef7bf3f74d23fed6e7125d4",
+    "kars\\research\\trajectory.py": "fd4d23f5c8e496160683dbe64337a01880126e73f2be88858bd176f6a827e29c"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "differing_fields_before_normalization": [
+    "constraints"
+  ],
+  "normalized_constraint_sets_equal": true,
+  "all_other_fields_exactly_equal": true,
+  "max_state_difference": 0.0,
+  "max_control_difference": 0.0,
+  "normalized_fingerprints_equal": true,
+  "explanation": "SPARQL unordered result row permutation only; no numerical tolerance or rounding used"
+}

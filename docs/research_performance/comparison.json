@@ -1,0 +1,84 @@
+{
+  "baseline_commit": "313704b",
+  "comparisons": [
+    {
+      "steps": 30,
+      "identical_all_graphs_DP_geometry_states_controls_objective": true,
+      "constraint_row_order_only_is_unordered": true,
+      "fingerprint": "00c16313b024454175c8640e8dba35360bcf396acde1a6ee7a5c31635ab5335e",
+      "max_state_difference": 0.0,
+      "max_control_difference": 0.0,
+      "before_median_ms": {
+        "total_ms": 590.1036000013846,
+        "graph_generation_ms": 54.85179999959655,
+        "adjustment_ms": 199.85540000016044,
+        "corridor_search_ms": 10.398399999758112,
+        "DP_ms": 15.126299998883042,
+        "smoothing_ms": 231.79099999833852,
+        "SPARQL_and_configuration_space_ms": 31.99780000068131,
+        "merging_ms": 2.3692000013397774
+      },
+      "after_median_ms": {
+        "total_ms": 432.82490000092366,
+        "graph_generation_ms": 53.54310000075202,
+        "adjustment_ms": 95.40749999905529,
+        "corridor_search_ms": 15.894799998932285,
+        "DP_ms": 15.428200000314973,
+        "smoothing_ms": 167.20700000041688,
+        "SPARQL_and_configuration_space_ms": 27.064800000516698,
+        "merging_ms": 2.5792000014916994
+      },
+      "time_reduction_percent": 26.65272674155723
+    },
+    {
+      "steps": 60,
+      "identical_all_graphs_DP_geometry_states_controls_objective": true,
+      "constraint_row_order_only_is_unordered": true,
+      "fingerprint": "a87f7cbff1bced31ea4187af5d4bb1d32e6fb8977f95579aa7aa8acff882f71e",
+      "max_state_difference": 0.0,
+      "max_control_difference": 0.0,
+      "before_median_ms": {
+        "total_ms": 7753.400899999178,
+        "graph_generation_ms": 1271.2747000005038,
+        "adjustment_ms": 4862.22860000089,
+        "corridor_search_ms": 113.9182000006258,
+        "DP_ms": 174.61250000087603,
+        "smoothing_ms": 1179.0637000012794,
+        "SPARQL_and_configuration_space_ms": 41.662300000098185,
+        "merging_ms": 36.21469999961846
+      },
+      "after_median_ms": {
+        "total_ms": 4392.024800001309,
+        "graph_generation_ms": 1248.4205999990081,
+        "adjustment_ms": 1750.4166999988229,
+        "corridor_search_ms": 166.02969999985362,
+        "DP_ms": 174.1130999998859,
+        "smoothing_ms": 950.3104000013991,
+        "SPARQL_and_configuration_space_ms": 35.67789999942761,
+        "merging_ms": 38.07440000127826
+      },
+      "time_reduction_percent": 43.35357017329293
+    }
+  ],
+  "native_exact_equality": {
+    "seeds": [
+      1211,
+      2026
+    ],
+    "duration_seconds": 1.2,
+    "horizon_steps": 6,
+    "dt": 0.2,
+    "all_saved_plans_and_metrics_equal": true
+  },
+  "tests": {
+    "python_tests": 201,
+    "python_failures": 0,
+    "python_errors": 0,
+    "python_elapsed_seconds": 71.511,
+    "javascript_tests": 90,
+    "javascript_failures": 0,
+    "javascript_log": "outputs/research_performance_js.log"
+  },
+  "reference_mode": "NGSIM-derived initial scenes with IDM/MOBIL background; no replay",
+  "exact_paper_reproduction": false
+}

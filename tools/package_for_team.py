@@ -13,7 +13,7 @@ files = [root / name for name in top if (root / name).is_file()]
 files.extend(root.glob('KARS_*.md'))
 files.extend(p for p in [root/'KARS_VALIDATION.json', root/'research_config.yaml'] if p.is_file())
 extensions = {'.py', '.js', '.mjs', '.css', '.html', '.txt', '.md', '.xml',
-              '.sumocfg', '.json', '.rq', '.ttl', '.glb', '.png', '.jpg', '.jpeg', '.ipynb', '.csv'}
+              '.sumocfg', '.json', '.rq', '.ttl', '.glb', '.png', '.jpg', '.jpeg', '.ipynb', '.csv', '.prof'}
 for directory in ['kars', 'simulation_ui', 'sumo', 'tests', 'knowledge_graph', 'docs', 'tools', 'datasets', 'notebooks']:
     files.extend(p for p in (root / directory).rglob('*') if p.is_file()
                  and not any(part in {'__pycache__', '.pytest_cache', 'node_modules',

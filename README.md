@@ -1,5 +1,10 @@
 # Research reconstruction (30 October 2026)
 
+Latest measurements, exact before/after comparisons, graph mutation probes,
+the continuous-state counterexample and the 96-case parameter sweep are in
+[KARS_RESEARCH_FOLLOWUP.md](KARS_RESEARCH_FOLLOWUP.md). The reference remains
+NGSIM-derived initial scenes with IDM/MOBIL background traffic; no replay.
+
 The experimental `research` algorithm runs four-state dynamics, required offline
 geometric reachable sets, semantic RDF/SPARQL restrictions, backward graph
 viability, physical-area corridors, geometric DP and constrained SQP in native

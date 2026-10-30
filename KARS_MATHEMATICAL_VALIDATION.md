@@ -1,6 +1,18 @@
 # Mathematical validation ledger
 
-## Current verification checkpoint: 30 October 2026
+## Performance/probe follow-up: 30 October 2026
+
+Latest suite: **201 Python tests passed, 18 RDFLib deprecation warnings,
+71.58 s; 90 JavaScript tests passed**. Exact comparison at 30/60 steps and
+native seeds 1211/2026 passed. All four graph-only mutation probes passed
+after repairing phase-linked signal extraction. A generated 12-cell graph
+has no graph dead ends but contains the root-reachable continuous state
+(5,6,0,0) with no legal terminal continuation; independent LP is infeasible.
+This is an exposed limitation, not a repaired global viability guarantee.
+See KARS_RESEARCH_FOLLOWUP.md and docs/research_performance/pytest.xml for
+current evidence. The earlier measurements below remain historical.
+
+## Earlier verification checkpoint: 30 October 2026
 
 Full current suite: `python -u -m pytest -q --junitxml=docs/research_evidence/pytest.xml`: **190 passed, 18 warnings, 71.81 s**, exit 0. Warnings are RDFLib TriG serializer deprecations. `node --test tests/*.test.mjs`: **90 passed, 0 failed, 6.020 s**, exit 0. An earlier buffered full invocation was interrupted after excessive elapsed time without useful progress output; the unbuffered verbose rerun above completed. No failure was deleted to obtain these counts.
 

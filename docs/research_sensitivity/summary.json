@@ -1,0 +1,31 @@
+{
+  "cases": 96,
+  "seed": 1211,
+  "horizon_steps": 30,
+  "dt": 0.1,
+  "baseline_id": "alpha_(1.0, 1.0, 1.0)_merge_0.25",
+  "families": {
+    "alpha_merge": {
+      "cases": 81,
+      "feasible": 81,
+      "distinct_chains": 5,
+      "distinct_trajectories": 13
+    },
+    "beta": {
+      "cases": 6,
+      "feasible": 6,
+      "distinct_chains": 1,
+      "distinct_trajectories": 6
+    },
+    "construction_geometry": {
+      "cases": 9,
+      "feasible": 0,
+      "distinct_chains": 0,
+      "distinct_trajectories": 0
+    }
+  },
+  "reference_mode": "NGSIM-derived initial conditions; reconstructed three-lane road; IDM/MOBIL evolution, not replay",
+  "source_sha256": "ce01bce677c20500ce1303b74bb9f8171c2bf33683e836bc5bbdae2940cdbcc0",
+  "scope": "Open-loop planned states/controls on one fixed source-derived initial scene. No replay, native closed-loop campaign, author calibration or statistical generalization.",
+  "exact_paper_reproduction": false
+}

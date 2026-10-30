@@ -1,0 +1,2456 @@
+[
+  {
+    "id": "alpha_(0.25, 0.25, 0.25)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 444.6070999983931,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 0.25, 0.25)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 411.53830000075686,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "24352c185135d6bb286b26bfe31926fdb0b93e74cab608e9ca708728deedea95",
+    "objective": 1.4514266881197206,
+    "terminal_vx": 7.238801868376889,
+    "mean_planned_vx": 7.126414163736224,
+    "longitudinal_control_rms": 1.9843879861164408,
+    "max_control_jerk": 39.9894874727082,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 0.25, 0.25)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 435.7752999985678,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a0abc0f1e09bfdcad28bb819de21b31bea728841ddb5fe639d96c2d33d0c8d5e",
+    "objective": 1.7602432269287507,
+    "terminal_vx": 6.320813259156838,
+    "mean_planned_vx": 6.579556898930546,
+    "longitudinal_control_rms": 2.255415292305592,
+    "max_control_jerk": 45.54707266981563,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 0.25, 1.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        0.25,
+        1.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 407.9197999999451,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 0.25, 1.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        0.25,
+        1.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 423.5606000002008,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 0.25, 1.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        0.25,
+        1.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 374.95470000067144,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "b622fa68315c15a3484449bb1d4d6840ec72c993537cc7ba962cf6e2d97ae5c3",
+    "objective": 1.1522818592167903,
+    "terminal_vx": 7.604875164026717,
+    "mean_planned_vx": 7.326644477656913,
+    "longitudinal_control_rms": 1.8769773329513364,
+    "max_control_jerk": 37.770099092817496,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 0.25, 4.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        0.25,
+        4.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 365.9986000002391,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 0.25, 4.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        0.25,
+        4.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 427.0525000010821,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 0.25, 4.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        0.25,
+        4.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 424.6031000002404,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 1.0, 0.25)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        1.0,
+        0.25
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 421.50129999936325,
+    "retained_nodes": 302,
+    "chain_hash": "3a48def23118767e86b46093a904a28864f02184285cc942f35097a614ee9844",
+    "trajectory_hash": "7292ea978b13b05a124963136575cbe4d45af910cc31b554fb3ea484c5c49ed0",
+    "objective": 73.68263615160654,
+    "terminal_vx": 8.594321170071732,
+    "mean_planned_vx": 7.051486503227466,
+    "longitudinal_control_rms": 1.6301699724636645,
+    "max_control_jerk": 21.452049970903214,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 1.0, 0.25)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        1.0,
+        0.25
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 454.0345999994315,
+    "retained_nodes": 302,
+    "chain_hash": "c291399ca21f2d4cfb1794c251ad05f24be2737fd6347558e622a83231413a15",
+    "trajectory_hash": "03810c2501f0d341c635dd8fc1c12f065e850c013df2dac19fac046c4ccdc6c8",
+    "objective": 51.862267808543706,
+    "terminal_vx": 7.680731727905546,
+    "mean_planned_vx": 6.460670188273445,
+    "longitudinal_control_rms": 1.6793585302209533,
+    "max_control_jerk": 24.752387703398895,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 1.0, 0.25)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        1.0,
+        0.25
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 472.2853999992367,
+    "retained_nodes": 302,
+    "chain_hash": "c291399ca21f2d4cfb1794c251ad05f24be2737fd6347558e622a83231413a15",
+    "trajectory_hash": "b5004371df80592b26a7f1f948881928f653474d72ae9b2358596f06be9f26de",
+    "objective": 2.708737046194239,
+    "terminal_vx": 4.791937279292577,
+    "mean_planned_vx": 5.857613755662942,
+    "longitudinal_control_rms": 2.8864565512861518,
+    "max_control_jerk": 55.60647572521781,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 1.0, 1.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        1.0,
+        1.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 434.4089999995049,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 1.0, 1.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        1.0,
+        1.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 382.5423000016599,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "5b4c3a4ef1696393b46d886515271fa5a841ed9c595b779aa135e170ac3dcb22",
+    "objective": 1.2224893386791245,
+    "terminal_vx": 7.107601960816874,
+    "mean_planned_vx": 7.088432415341879,
+    "longitudinal_control_rms": 2.0436069866136672,
+    "max_control_jerk": 40.95422963212073,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": true
+  },
+  {
+    "id": "alpha_(0.25, 1.0, 1.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        1.0,
+        1.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 382.1833999991213,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "24352c185135d6bb286b26bfe31926fdb0b93e74cab608e9ca708728deedea95",
+    "objective": 1.4514266881197206,
+    "terminal_vx": 7.238801868376889,
+    "mean_planned_vx": 7.126414163736224,
+    "longitudinal_control_rms": 1.9843879861164408,
+    "max_control_jerk": 39.9894874727082,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 1.0, 4.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        1.0,
+        4.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 433.58749999970314,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 1.0, 4.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        1.0,
+        4.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 439.6489000009751,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 1.0, 4.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        1.0,
+        4.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 449.29550000051677,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 4.0, 0.25)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        4.0,
+        0.25
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 532.2297000002436,
+    "retained_nodes": 302,
+    "chain_hash": "ad1d3e04548fdec5e3c599a681024843c98cfa72995ea57df5bdd64cd286e2bd",
+    "trajectory_hash": "9199a87742b422fc36eee22559919538861cf5ee1588deaf8209d28ac5e9961d",
+    "objective": 98.09443254405943,
+    "terminal_vx": 0.0015284747154566958,
+    "mean_planned_vx": 2.265180499328401,
+    "longitudinal_control_rms": 3.0236195189778288,
+    "max_control_jerk": 7.765521328353248,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 4.0, 0.25)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        4.0,
+        0.25
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 404.1244000000006,
+    "retained_nodes": 302,
+    "chain_hash": "ad1d3e04548fdec5e3c599a681024843c98cfa72995ea57df5bdd64cd286e2bd",
+    "trajectory_hash": "dc24a327e0a7c604e7b9160874d3ca043ff602b94e8df63a5f51dd36d75a38ff",
+    "objective": 74.88913830223501,
+    "terminal_vx": 0.00018120483879435767,
+    "mean_planned_vx": 2.299362604865408,
+    "longitudinal_control_rms": 2.965664696842018,
+    "max_control_jerk": 4.716035180895992,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 4.0, 0.25)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        4.0,
+        0.25
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 439.82689999938884,
+    "retained_nodes": 302,
+    "chain_hash": "e02cf13a529ee1d6bb009f3e1ccf6d88fd74ca94f591b6395c4bed030ff2ab59",
+    "trajectory_hash": "5fa1e5975dbed9c1a3b001828b7f2abfe132b3de474cf6793b3e8a1917c13823",
+    "objective": 63.029621414506394,
+    "terminal_vx": 1.2533685115685849,
+    "mean_planned_vx": 3.535816858429318,
+    "longitudinal_control_rms": 2.228464688421063,
+    "max_control_jerk": 3.241620431776564,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 4.0, 1.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        4.0,
+        1.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 490.8660000000964,
+    "retained_nodes": 302,
+    "chain_hash": "3a48def23118767e86b46093a904a28864f02184285cc942f35097a614ee9844",
+    "trajectory_hash": "7292ea978b13b05a124963136575cbe4d45af910cc31b554fb3ea484c5c49ed0",
+    "objective": 73.68263615160654,
+    "terminal_vx": 8.594321170071732,
+    "mean_planned_vx": 7.051486503227466,
+    "longitudinal_control_rms": 1.6301699724636645,
+    "max_control_jerk": 21.452049970903214,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 4.0, 1.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        4.0,
+        1.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 596.1439000002429,
+    "retained_nodes": 302,
+    "chain_hash": "3a48def23118767e86b46093a904a28864f02184285cc942f35097a614ee9844",
+    "trajectory_hash": "c0f64e423197836edd16c47f2d070a4d8fb23faa3ec595b9fab5f0dd844fe970",
+    "objective": 73.69910850194489,
+    "terminal_vx": 8.594412739642214,
+    "mean_planned_vx": 7.051516792337673,
+    "longitudinal_control_rms": 1.6301800393900692,
+    "max_control_jerk": 21.451684124209656,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 4.0, 1.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        4.0,
+        1.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 488.50190000121074,
+    "retained_nodes": 302,
+    "chain_hash": "c291399ca21f2d4cfb1794c251ad05f24be2737fd6347558e622a83231413a15",
+    "trajectory_hash": "03810c2501f0d341c635dd8fc1c12f065e850c013df2dac19fac046c4ccdc6c8",
+    "objective": 51.862267808543706,
+    "terminal_vx": 7.680731727905546,
+    "mean_planned_vx": 6.460670188273445,
+    "longitudinal_control_rms": 1.6793585302209533,
+    "max_control_jerk": 24.752387703398895,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 4.0, 4.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        4.0,
+        4.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 454.33020000018587,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 4.0, 4.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        4.0,
+        4.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 453.6951999998564,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "be30f32e74b46a142b3738788e3d2eae7c285dbc69081da2fc8fdd8c5b950a4f",
+    "objective": 0.7945451225261323,
+    "terminal_vx": 7.20632025457772,
+    "mean_planned_vx": 7.212542458479427,
+    "longitudinal_control_rms": 1.131085928959723,
+    "max_control_jerk": 22.71021611238048,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(0.25, 4.0, 4.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        0.25,
+        4.0,
+        4.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 384.5372000014322,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "5b4c3a4ef1696393b46d886515271fa5a841ed9c595b779aa135e170ac3dcb22",
+    "objective": 1.2224893386791245,
+    "terminal_vx": 7.107601960816874,
+    "mean_planned_vx": 7.088432415341879,
+    "longitudinal_control_rms": 2.0436069866136672,
+    "max_control_jerk": 40.95422963212073,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": true
+  },
+  {
+    "id": "alpha_(1.0, 0.25, 0.25)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        0.25,
+        0.25
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 371.7880000003788,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 0.25, 0.25)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        0.25,
+        0.25
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 426.78300000079616,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "24352c185135d6bb286b26bfe31926fdb0b93e74cab608e9ca708728deedea95",
+    "objective": 1.4514266881197206,
+    "terminal_vx": 7.238801868376889,
+    "mean_planned_vx": 7.126414163736224,
+    "longitudinal_control_rms": 1.9843879861164408,
+    "max_control_jerk": 39.9894874727082,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 0.25, 0.25)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        0.25,
+        0.25
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 464.9093999996694,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a0abc0f1e09bfdcad28bb819de21b31bea728841ddb5fe639d96c2d33d0c8d5e",
+    "objective": 1.7602432269287507,
+    "terminal_vx": 6.320813259156838,
+    "mean_planned_vx": 6.579556898930546,
+    "longitudinal_control_rms": 2.255415292305592,
+    "max_control_jerk": 45.54707266981563,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 0.25, 1.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        0.25,
+        1.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 439.83420000040496,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 0.25, 1.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        0.25,
+        1.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 369.4152000007307,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 0.25, 1.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        0.25,
+        1.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 387.47909999983676,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "b622fa68315c15a3484449bb1d4d6840ec72c993537cc7ba962cf6e2d97ae5c3",
+    "objective": 1.1522818592167903,
+    "terminal_vx": 7.604875164026717,
+    "mean_planned_vx": 7.326644477656913,
+    "longitudinal_control_rms": 1.8769773329513364,
+    "max_control_jerk": 37.770099092817496,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 0.25, 4.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        0.25,
+        4.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 450.45759999993606,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 0.25, 4.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        0.25,
+        4.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 421.2575999990804,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 0.25, 4.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        0.25,
+        4.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 435.25880000015604,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 1.0, 0.25)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        1.0,
+        0.25
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 474.7893000003387,
+    "retained_nodes": 302,
+    "chain_hash": "3a48def23118767e86b46093a904a28864f02184285cc942f35097a614ee9844",
+    "trajectory_hash": "7292ea978b13b05a124963136575cbe4d45af910cc31b554fb3ea484c5c49ed0",
+    "objective": 73.68263615160654,
+    "terminal_vx": 8.594321170071732,
+    "mean_planned_vx": 7.051486503227466,
+    "longitudinal_control_rms": 1.6301699724636645,
+    "max_control_jerk": 21.452049970903214,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 1.0, 0.25)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        1.0,
+        0.25
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 391.2849999996979,
+    "retained_nodes": 302,
+    "chain_hash": "c291399ca21f2d4cfb1794c251ad05f24be2737fd6347558e622a83231413a15",
+    "trajectory_hash": "03810c2501f0d341c635dd8fc1c12f065e850c013df2dac19fac046c4ccdc6c8",
+    "objective": 51.862267808543706,
+    "terminal_vx": 7.680731727905546,
+    "mean_planned_vx": 6.460670188273445,
+    "longitudinal_control_rms": 1.6793585302209533,
+    "max_control_jerk": 24.752387703398895,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 1.0, 0.25)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        1.0,
+        0.25
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 458.6478999990504,
+    "retained_nodes": 302,
+    "chain_hash": "c291399ca21f2d4cfb1794c251ad05f24be2737fd6347558e622a83231413a15",
+    "trajectory_hash": "b5004371df80592b26a7f1f948881928f653474d72ae9b2358596f06be9f26de",
+    "objective": 2.708737046194239,
+    "terminal_vx": 4.791937279292577,
+    "mean_planned_vx": 5.857613755662942,
+    "longitudinal_control_rms": 2.8864565512861518,
+    "max_control_jerk": 55.60647572521781,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 1.0, 1.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 428.66419999882055,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 1.0, 1.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 434.1204000011203,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "5b4c3a4ef1696393b46d886515271fa5a841ed9c595b779aa135e170ac3dcb22",
+    "objective": 1.2224893386791245,
+    "terminal_vx": 7.107601960816874,
+    "mean_planned_vx": 7.088432415341879,
+    "longitudinal_control_rms": 2.0436069866136672,
+    "max_control_jerk": 40.95422963212073,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": true
+  },
+  {
+    "id": "alpha_(1.0, 1.0, 1.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 386.3850999987335,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "24352c185135d6bb286b26bfe31926fdb0b93e74cab608e9ca708728deedea95",
+    "objective": 1.4514266881197206,
+    "terminal_vx": 7.238801868376889,
+    "mean_planned_vx": 7.126414163736224,
+    "longitudinal_control_rms": 1.9843879861164408,
+    "max_control_jerk": 39.9894874727082,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 1.0, 4.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        1.0,
+        4.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 447.4081999996997,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 1.0, 4.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        1.0,
+        4.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 438.8896000000386,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 1.0, 4.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        1.0,
+        4.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 433.5043000010046,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 4.0, 0.25)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        4.0,
+        0.25
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 402.0995999999286,
+    "retained_nodes": 302,
+    "chain_hash": "ad1d3e04548fdec5e3c599a681024843c98cfa72995ea57df5bdd64cd286e2bd",
+    "trajectory_hash": "9199a87742b422fc36eee22559919538861cf5ee1588deaf8209d28ac5e9961d",
+    "objective": 98.09443254405943,
+    "terminal_vx": 0.0015284747154566958,
+    "mean_planned_vx": 2.265180499328401,
+    "longitudinal_control_rms": 3.0236195189778288,
+    "max_control_jerk": 7.765521328353248,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 4.0, 0.25)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        4.0,
+        0.25
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 405.88540000135254,
+    "retained_nodes": 302,
+    "chain_hash": "ad1d3e04548fdec5e3c599a681024843c98cfa72995ea57df5bdd64cd286e2bd",
+    "trajectory_hash": "dc24a327e0a7c604e7b9160874d3ca043ff602b94e8df63a5f51dd36d75a38ff",
+    "objective": 74.88913830223501,
+    "terminal_vx": 0.00018120483879435767,
+    "mean_planned_vx": 2.299362604865408,
+    "longitudinal_control_rms": 2.965664696842018,
+    "max_control_jerk": 4.716035180895992,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 4.0, 0.25)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        4.0,
+        0.25
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 455.6118000000424,
+    "retained_nodes": 302,
+    "chain_hash": "e02cf13a529ee1d6bb009f3e1ccf6d88fd74ca94f591b6395c4bed030ff2ab59",
+    "trajectory_hash": "5fa1e5975dbed9c1a3b001828b7f2abfe132b3de474cf6793b3e8a1917c13823",
+    "objective": 63.029621414506394,
+    "terminal_vx": 1.2533685115685849,
+    "mean_planned_vx": 3.535816858429318,
+    "longitudinal_control_rms": 2.228464688421063,
+    "max_control_jerk": 3.241620431776564,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 4.0, 1.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        4.0,
+        1.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 472.2107999987202,
+    "retained_nodes": 302,
+    "chain_hash": "3a48def23118767e86b46093a904a28864f02184285cc942f35097a614ee9844",
+    "trajectory_hash": "7292ea978b13b05a124963136575cbe4d45af910cc31b554fb3ea484c5c49ed0",
+    "objective": 73.68263615160654,
+    "terminal_vx": 8.594321170071732,
+    "mean_planned_vx": 7.051486503227466,
+    "longitudinal_control_rms": 1.6301699724636645,
+    "max_control_jerk": 21.452049970903214,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 4.0, 1.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        4.0,
+        1.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 653.2466999997268,
+    "retained_nodes": 302,
+    "chain_hash": "3a48def23118767e86b46093a904a28864f02184285cc942f35097a614ee9844",
+    "trajectory_hash": "c0f64e423197836edd16c47f2d070a4d8fb23faa3ec595b9fab5f0dd844fe970",
+    "objective": 73.69910850194489,
+    "terminal_vx": 8.594412739642214,
+    "mean_planned_vx": 7.051516792337673,
+    "longitudinal_control_rms": 1.6301800393900692,
+    "max_control_jerk": 21.451684124209656,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 4.0, 1.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        4.0,
+        1.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 393.6376999990898,
+    "retained_nodes": 302,
+    "chain_hash": "c291399ca21f2d4cfb1794c251ad05f24be2737fd6347558e622a83231413a15",
+    "trajectory_hash": "03810c2501f0d341c635dd8fc1c12f065e850c013df2dac19fac046c4ccdc6c8",
+    "objective": 51.862267808543706,
+    "terminal_vx": 7.680731727905546,
+    "mean_planned_vx": 6.460670188273445,
+    "longitudinal_control_rms": 1.6793585302209533,
+    "max_control_jerk": 24.752387703398895,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 4.0, 4.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        4.0,
+        4.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 376.52000000161934,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 4.0, 4.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        4.0,
+        4.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 377.75220000003173,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "be30f32e74b46a142b3738788e3d2eae7c285dbc69081da2fc8fdd8c5b950a4f",
+    "objective": 0.7945451225261323,
+    "terminal_vx": 7.20632025457772,
+    "mean_planned_vx": 7.212542458479427,
+    "longitudinal_control_rms": 1.131085928959723,
+    "max_control_jerk": 22.71021611238048,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(1.0, 4.0, 4.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        1.0,
+        4.0,
+        4.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 416.05279999930644,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "5b4c3a4ef1696393b46d886515271fa5a841ed9c595b779aa135e170ac3dcb22",
+    "objective": 1.2224893386791245,
+    "terminal_vx": 7.107601960816874,
+    "mean_planned_vx": 7.088432415341879,
+    "longitudinal_control_rms": 2.0436069866136672,
+    "max_control_jerk": 40.95422963212073,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": true
+  },
+  {
+    "id": "alpha_(4.0, 0.25, 0.25)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        0.25,
+        0.25
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 428.93240000012156,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 0.25, 0.25)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        0.25,
+        0.25
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 442.42339999982505,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "24352c185135d6bb286b26bfe31926fdb0b93e74cab608e9ca708728deedea95",
+    "objective": 1.4514266881197206,
+    "terminal_vx": 7.238801868376889,
+    "mean_planned_vx": 7.126414163736224,
+    "longitudinal_control_rms": 1.9843879861164408,
+    "max_control_jerk": 39.9894874727082,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 0.25, 0.25)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        0.25,
+        0.25
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 382.1688999996695,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a0abc0f1e09bfdcad28bb819de21b31bea728841ddb5fe639d96c2d33d0c8d5e",
+    "objective": 1.7602432269287507,
+    "terminal_vx": 6.320813259156838,
+    "mean_planned_vx": 6.579556898930546,
+    "longitudinal_control_rms": 2.255415292305592,
+    "max_control_jerk": 45.54707266981563,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 0.25, 1.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        0.25,
+        1.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 376.42589999995835,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 0.25, 1.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        0.25,
+        1.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 384.27360000059707,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 0.25, 1.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        0.25,
+        1.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 443.18380000004254,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "b622fa68315c15a3484449bb1d4d6840ec72c993537cc7ba962cf6e2d97ae5c3",
+    "objective": 1.1522818592167903,
+    "terminal_vx": 7.604875164026717,
+    "mean_planned_vx": 7.326644477656913,
+    "longitudinal_control_rms": 1.8769773329513364,
+    "max_control_jerk": 37.770099092817496,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 0.25, 4.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        0.25,
+        4.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 423.3788999990793,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 0.25, 4.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        0.25,
+        4.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 433.26689999958035,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 0.25, 4.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        0.25,
+        4.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 379.1770000007091,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 1.0, 0.25)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        1.0,
+        0.25
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 422.89269999855605,
+    "retained_nodes": 302,
+    "chain_hash": "3a48def23118767e86b46093a904a28864f02184285cc942f35097a614ee9844",
+    "trajectory_hash": "7292ea978b13b05a124963136575cbe4d45af910cc31b554fb3ea484c5c49ed0",
+    "objective": 73.68263615160654,
+    "terminal_vx": 8.594321170071732,
+    "mean_planned_vx": 7.051486503227466,
+    "longitudinal_control_rms": 1.6301699724636645,
+    "max_control_jerk": 21.452049970903214,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 1.0, 0.25)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        1.0,
+        0.25
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 398.3485999997356,
+    "retained_nodes": 302,
+    "chain_hash": "c291399ca21f2d4cfb1794c251ad05f24be2737fd6347558e622a83231413a15",
+    "trajectory_hash": "03810c2501f0d341c635dd8fc1c12f065e850c013df2dac19fac046c4ccdc6c8",
+    "objective": 51.862267808543706,
+    "terminal_vx": 7.680731727905546,
+    "mean_planned_vx": 6.460670188273445,
+    "longitudinal_control_rms": 1.6793585302209533,
+    "max_control_jerk": 24.752387703398895,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 1.0, 0.25)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        1.0,
+        0.25
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 436.5118999994593,
+    "retained_nodes": 302,
+    "chain_hash": "c291399ca21f2d4cfb1794c251ad05f24be2737fd6347558e622a83231413a15",
+    "trajectory_hash": "b5004371df80592b26a7f1f948881928f653474d72ae9b2358596f06be9f26de",
+    "objective": 2.708737046194239,
+    "terminal_vx": 4.791937279292577,
+    "mean_planned_vx": 5.857613755662942,
+    "longitudinal_control_rms": 2.8864565512861518,
+    "max_control_jerk": 55.60647572521781,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 1.0, 1.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        1.0,
+        1.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 423.2608000002074,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 1.0, 1.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        1.0,
+        1.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 446.17899999866495,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "5b4c3a4ef1696393b46d886515271fa5a841ed9c595b779aa135e170ac3dcb22",
+    "objective": 1.2224893386791245,
+    "terminal_vx": 7.107601960816874,
+    "mean_planned_vx": 7.088432415341879,
+    "longitudinal_control_rms": 2.0436069866136672,
+    "max_control_jerk": 40.95422963212073,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": true
+  },
+  {
+    "id": "alpha_(4.0, 1.0, 1.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        1.0,
+        1.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 376.86699999903794,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "24352c185135d6bb286b26bfe31926fdb0b93e74cab608e9ca708728deedea95",
+    "objective": 1.4514266881197206,
+    "terminal_vx": 7.238801868376889,
+    "mean_planned_vx": 7.126414163736224,
+    "longitudinal_control_rms": 1.9843879861164408,
+    "max_control_jerk": 39.9894874727082,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 1.0, 4.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        1.0,
+        4.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 373.4585000001971,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 1.0, 4.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        1.0,
+        4.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 394.6016999998392,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 1.0, 4.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        1.0,
+        4.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 429.87360000006447,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 4.0, 0.25)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        4.0,
+        0.25
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 453.09719999931986,
+    "retained_nodes": 302,
+    "chain_hash": "ad1d3e04548fdec5e3c599a681024843c98cfa72995ea57df5bdd64cd286e2bd",
+    "trajectory_hash": "9199a87742b422fc36eee22559919538861cf5ee1588deaf8209d28ac5e9961d",
+    "objective": 98.09443254405943,
+    "terminal_vx": 0.0015284747154566958,
+    "mean_planned_vx": 2.265180499328401,
+    "longitudinal_control_rms": 3.0236195189778288,
+    "max_control_jerk": 7.765521328353248,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 4.0, 0.25)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        4.0,
+        0.25
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 461.0826000007364,
+    "retained_nodes": 302,
+    "chain_hash": "ad1d3e04548fdec5e3c599a681024843c98cfa72995ea57df5bdd64cd286e2bd",
+    "trajectory_hash": "dc24a327e0a7c604e7b9160874d3ca043ff602b94e8df63a5f51dd36d75a38ff",
+    "objective": 74.88913830223501,
+    "terminal_vx": 0.00018120483879435767,
+    "mean_planned_vx": 2.299362604865408,
+    "longitudinal_control_rms": 2.965664696842018,
+    "max_control_jerk": 4.716035180895992,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 4.0, 0.25)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        4.0,
+        0.25
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 392.4306000008073,
+    "retained_nodes": 302,
+    "chain_hash": "e02cf13a529ee1d6bb009f3e1ccf6d88fd74ca94f591b6395c4bed030ff2ab59",
+    "trajectory_hash": "5fa1e5975dbed9c1a3b001828b7f2abfe132b3de474cf6793b3e8a1917c13823",
+    "objective": 63.029621414506394,
+    "terminal_vx": 1.2533685115685849,
+    "mean_planned_vx": 3.535816858429318,
+    "longitudinal_control_rms": 2.228464688421063,
+    "max_control_jerk": 3.241620431776564,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 4.0, 1.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        4.0,
+        1.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 446.18369999989227,
+    "retained_nodes": 302,
+    "chain_hash": "3a48def23118767e86b46093a904a28864f02184285cc942f35097a614ee9844",
+    "trajectory_hash": "7292ea978b13b05a124963136575cbe4d45af910cc31b554fb3ea484c5c49ed0",
+    "objective": 73.68263615160654,
+    "terminal_vx": 8.594321170071732,
+    "mean_planned_vx": 7.051486503227466,
+    "longitudinal_control_rms": 1.6301699724636645,
+    "max_control_jerk": 21.452049970903214,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 4.0, 1.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        4.0,
+        1.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 607.0906999993895,
+    "retained_nodes": 302,
+    "chain_hash": "3a48def23118767e86b46093a904a28864f02184285cc942f35097a614ee9844",
+    "trajectory_hash": "c0f64e423197836edd16c47f2d070a4d8fb23faa3ec595b9fab5f0dd844fe970",
+    "objective": 73.69910850194489,
+    "terminal_vx": 8.594412739642214,
+    "mean_planned_vx": 7.051516792337673,
+    "longitudinal_control_rms": 1.6301800393900692,
+    "max_control_jerk": 21.451684124209656,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 4.0, 1.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        4.0,
+        1.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 502.0994000005885,
+    "retained_nodes": 302,
+    "chain_hash": "c291399ca21f2d4cfb1794c251ad05f24be2737fd6347558e622a83231413a15",
+    "trajectory_hash": "03810c2501f0d341c635dd8fc1c12f065e850c013df2dac19fac046c4ccdc6c8",
+    "objective": 51.862267808543706,
+    "terminal_vx": 7.680731727905546,
+    "mean_planned_vx": 6.460670188273445,
+    "longitudinal_control_rms": 1.6793585302209533,
+    "max_control_jerk": 24.752387703398895,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 4.0, 4.0)_merge_0.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "merge_threshold": 0.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 463.104000000385,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "a16a389642c6eb1de29e98f4e2820c5861d3fbdd49fccd86260784aa675f7bd7",
+    "objective": 0.026905427556712942,
+    "terminal_vx": 7.300466861888537,
+    "mean_planned_vx": 7.266294263471478,
+    "longitudinal_control_rms": 0.41348549592293,
+    "max_control_jerk": 8.279656701101992,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 4.0, 4.0)_merge_0.25",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "merge_threshold": 0.25
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 439.136500001041,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "be30f32e74b46a142b3738788e3d2eae7c285dbc69081da2fc8fdd8c5b950a4f",
+    "objective": 0.7945451225261323,
+    "terminal_vx": 7.20632025457772,
+    "mean_planned_vx": 7.212542458479427,
+    "longitudinal_control_rms": 1.131085928959723,
+    "max_control_jerk": 22.71021611238048,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "alpha_(4.0, 4.0, 4.0)_merge_1.0",
+    "family": "alpha_merge",
+    "overrides": {
+      "alpha": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "merge_threshold": 1.0
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 397.0931000003475,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "5b4c3a4ef1696393b46d886515271fa5a841ed9c595b779aa135e170ac3dcb22",
+    "objective": 1.2224893386791245,
+    "terminal_vx": 7.107601960816874,
+    "mean_planned_vx": 7.088432415341879,
+    "longitudinal_control_rms": 2.0436069866136672,
+    "max_control_jerk": 40.95422963212073,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": true
+  },
+  {
+    "id": "beta_1_factor_0.25",
+    "family": "beta",
+    "overrides": {
+      "beta": [
+        0.025,
+        0.3,
+        1.0
+      ]
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 398.5181999996712,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "e2ebca7ccedefefc3988dbbf01e8baaa51dd9caee6f5ae3ba3ae7fa2dcb5a989",
+    "objective": 1.2159427321302765,
+    "terminal_vx": 7.091283855283679,
+    "mean_planned_vx": 7.085422230416712,
+    "longitudinal_control_rms": 2.0432946164903183,
+    "max_control_jerk": 40.927280803566575,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "beta_1_factor_4.0",
+    "family": "beta",
+    "overrides": {
+      "beta": [
+        0.4,
+        0.3,
+        1.0
+      ]
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 377.3375999990094,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "e6aa62f0399e9d4a21b9683eb88e2761b4d96e4e9e7e77eaa502f5b3354e7458",
+    "objective": 1.241166540505164,
+    "terminal_vx": 7.136604717292073,
+    "mean_planned_vx": 7.095111633112308,
+    "longitudinal_control_rms": 2.0386543339631706,
+    "max_control_jerk": 40.98664564622441,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "beta_2_factor_0.25",
+    "family": "beta",
+    "overrides": {
+      "beta": [
+        0.1,
+        0.075,
+        1.0
+      ]
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 445.7724000003509,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "ed85a199175b432adfd2a664cd1d7fd3f779a5912ee5888fc9f9173e118498aa",
+    "objective": 1.2163024014490116,
+    "terminal_vx": 7.103370091309999,
+    "mean_planned_vx": 7.087806017598349,
+    "longitudinal_control_rms": 2.026070139046796,
+    "max_control_jerk": 40.884817925752564,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "beta_2_factor_4.0",
+    "family": "beta",
+    "overrides": {
+      "beta": [
+        0.1,
+        1.2,
+        1.0
+      ]
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 445.0249999990774,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "f10102946a7eca126c25b2f5e0f4a9ae7366ba0a09f75b2ac8a7a73da90f942d",
+    "objective": 1.2242784219325595,
+    "terminal_vx": 7.111231218102882,
+    "mean_planned_vx": 7.08891127122162,
+    "longitudinal_control_rms": 2.048771203719143,
+    "max_control_jerk": 40.98614701364313,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "beta_3_factor_0.25",
+    "family": "beta",
+    "overrides": {
+      "beta": [
+        0.1,
+        0.3,
+        0.25
+      ]
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 437.65130000065255,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "d54f5b20250b8c13ecea77ddf7b59dcc1ba150a24427168ebc6976472ffd021a",
+    "objective": 0.3109876986187842,
+    "terminal_vx": 7.128285812498332,
+    "mean_planned_vx": 7.0942576573841505,
+    "longitudinal_control_rms": 2.044314003907626,
+    "max_control_jerk": 40.95100888108053,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "beta_3_factor_4.0",
+    "family": "beta",
+    "overrides": {
+      "beta": [
+        0.1,
+        0.3,
+        4.0
+      ]
+    },
+    "dimensions": null,
+    "feasible": true,
+    "reason": "validated joint dynamics trajectory",
+    "elapsed_ms": 387.0809999989433,
+    "retained_nodes": 302,
+    "chain_hash": "eb1f173dcc653af3d8b3ca8fc57c2627a94a5fe64297e65641740e5b1aad2a04",
+    "trajectory_hash": "5a4e935794096899bb320556a7e1aa89e14248e0db851280ccd51112b156fec5",
+    "objective": 4.831968294928969,
+    "terminal_vx": 7.067903876477571,
+    "mean_planned_vx": 7.082499009837477,
+    "longitudinal_control_rms": 2.0217738184200313,
+    "max_control_jerk": 40.7632095295519,
+    "same_chain_as_baseline": true,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "hypothetical_geometry_6.0_3.0",
+    "family": "construction_geometry",
+    "overrides": {},
+    "dimensions": [
+      6.0,
+      3.0
+    ],
+    "feasible": false,
+    "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+    "elapsed_ms": 423.09729999942647,
+    "retained_nodes": 192,
+    "chain_hash": "b0b2761e5fc477709ef33c3af6e12cb57946955ca7fa8ca6e743f401accdf682",
+    "trajectory_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "objective": null,
+    "terminal_vx": null,
+    "mean_planned_vx": null,
+    "longitudinal_control_rms": null,
+    "max_control_jerk": null,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "hypothetical_geometry_6.0_4.5",
+    "family": "construction_geometry",
+    "overrides": {},
+    "dimensions": [
+      6.0,
+      4.5
+    ],
+    "feasible": false,
+    "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+    "elapsed_ms": 425.0380000012228,
+    "retained_nodes": 192,
+    "chain_hash": "b0b2761e5fc477709ef33c3af6e12cb57946955ca7fa8ca6e743f401accdf682",
+    "trajectory_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "objective": null,
+    "terminal_vx": null,
+    "mean_planned_vx": null,
+    "longitudinal_control_rms": null,
+    "max_control_jerk": null,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "hypothetical_geometry_6.0_6.0",
+    "family": "construction_geometry",
+    "overrides": {},
+    "dimensions": [
+      6.0,
+      6.0
+    ],
+    "feasible": false,
+    "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+    "elapsed_ms": 488.0085999993753,
+    "retained_nodes": 192,
+    "chain_hash": "b0b2761e5fc477709ef33c3af6e12cb57946955ca7fa8ca6e743f401accdf682",
+    "trajectory_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "objective": null,
+    "terminal_vx": null,
+    "mean_planned_vx": null,
+    "longitudinal_control_rms": null,
+    "max_control_jerk": null,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "hypothetical_geometry_8.0_3.0",
+    "family": "construction_geometry",
+    "overrides": {},
+    "dimensions": [
+      8.0,
+      3.0
+    ],
+    "feasible": false,
+    "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+    "elapsed_ms": 481.06670000015583,
+    "retained_nodes": 192,
+    "chain_hash": "b0b2761e5fc477709ef33c3af6e12cb57946955ca7fa8ca6e743f401accdf682",
+    "trajectory_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "objective": null,
+    "terminal_vx": null,
+    "mean_planned_vx": null,
+    "longitudinal_control_rms": null,
+    "max_control_jerk": null,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "hypothetical_geometry_8.0_4.5",
+    "family": "construction_geometry",
+    "overrides": {},
+    "dimensions": [
+      8.0,
+      4.5
+    ],
+    "feasible": false,
+    "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+    "elapsed_ms": 547.7539000003162,
+    "retained_nodes": 192,
+    "chain_hash": "b0b2761e5fc477709ef33c3af6e12cb57946955ca7fa8ca6e743f401accdf682",
+    "trajectory_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "objective": null,
+    "terminal_vx": null,
+    "mean_planned_vx": null,
+    "longitudinal_control_rms": null,
+    "max_control_jerk": null,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "hypothetical_geometry_8.0_6.0",
+    "family": "construction_geometry",
+    "overrides": {},
+    "dimensions": [
+      8.0,
+      6.0
+    ],
+    "feasible": false,
+    "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+    "elapsed_ms": 432.8010000008362,
+    "retained_nodes": 192,
+    "chain_hash": "b0b2761e5fc477709ef33c3af6e12cb57946955ca7fa8ca6e743f401accdf682",
+    "trajectory_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "objective": null,
+    "terminal_vx": null,
+    "mean_planned_vx": null,
+    "longitudinal_control_rms": null,
+    "max_control_jerk": null,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "hypothetical_geometry_10.0_3.0",
+    "family": "construction_geometry",
+    "overrides": {},
+    "dimensions": [
+      10.0,
+      3.0
+    ],
+    "feasible": false,
+    "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+    "elapsed_ms": 503.7993000005372,
+    "retained_nodes": 192,
+    "chain_hash": "b0b2761e5fc477709ef33c3af6e12cb57946955ca7fa8ca6e743f401accdf682",
+    "trajectory_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "objective": null,
+    "terminal_vx": null,
+    "mean_planned_vx": null,
+    "longitudinal_control_rms": null,
+    "max_control_jerk": null,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "hypothetical_geometry_10.0_4.5",
+    "family": "construction_geometry",
+    "overrides": {},
+    "dimensions": [
+      10.0,
+      4.5
+    ],
+    "feasible": false,
+    "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+    "elapsed_ms": 494.89639999956125,
+    "retained_nodes": 192,
+    "chain_hash": "b0b2761e5fc477709ef33c3af6e12cb57946955ca7fa8ca6e743f401accdf682",
+    "trajectory_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "objective": null,
+    "terminal_vx": null,
+    "mean_planned_vx": null,
+    "longitudinal_control_rms": null,
+    "max_control_jerk": null,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  },
+  {
+    "id": "hypothetical_geometry_10.0_6.0",
+    "family": "construction_geometry",
+    "overrides": {},
+    "dimensions": [
+      10.0,
+      6.0
+    ],
+    "feasible": false,
+    "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+    "elapsed_ms": 482.9509999999573,
+    "retained_nodes": 192,
+    "chain_hash": "b0b2761e5fc477709ef33c3af6e12cb57946955ca7fa8ca6e743f401accdf682",
+    "trajectory_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "objective": null,
+    "terminal_vx": null,
+    "mean_planned_vx": null,
+    "longitudinal_control_rms": null,
+    "max_control_jerk": null,
+    "same_chain_as_baseline": false,
+    "same_trajectory_as_baseline": false
+  }
+]
