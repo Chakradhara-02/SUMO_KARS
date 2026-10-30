@@ -37,3 +37,7 @@ research/corridors.py unions spatial sub-RS projections into topological connect
 ## Phase 7: Eq. 27 and merges (declared reconstruction)
 
 research/costs.py implements road-center distance, longitudinal extent ratio and center-velocity difference. Numerical alpha values and merge threshold are mandatory caller inputs because they are absent from the paper. Velocity difference uses an explicitly declared Euclidean norm; extent ratio is the positive ratio described in the prose. Exact author weighting/norm fidelity remains unresolved. Three tests pass: independently hand-calculated cost 10, threshold/adjacency/rectangle-only merging, and rejection of missing/invalid parameters. This is verified implementation of a declared interpretation, not fully verified author equivalence.
+
+## Phase 8: Eq. 28
+
+research/search.py performs exact DAG dynamic programming over geometric sub-RS transitions, using Phase 7 declared cost interpretation. Four tests pass: three distinct weight settings match exhaustive enumeration of every feasible small-graph chain; disconnected terminals and layer-skipping transitions are rejected. Exact author numerical results remain dependent on unavailable cost parameters.

@@ -54,3 +54,5 @@ Phases 4-5 checkpoint: four geometric prohibited-set predicates, explicit boolea
 Phase 6 checkpoint: physical geometry unions/components, temporal area graph and Eq. 26 maximum-area corridor implemented; four targeted tests pass.
 
 Phase 7 checkpoint: three numerical/geometry tests pass. Exact author weights, threshold and velocity-norm convention remain unspecified; the implementation requires explicit values and labels its interpretation. Downstream reconstruction uses these declared inputs and cannot claim exact numerical paper reproduction.
+
+Phase 8 checkpoint: geometric-chain DP optimum and path reconstruction verified against exhaustive enumeration; four targeted tests pass.
