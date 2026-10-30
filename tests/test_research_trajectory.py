@@ -20,6 +20,9 @@ def test_known_global_zero_objective_and_exact_joint_dynamics():
     assert result.feasible,result.message
     assert result.objective<1e-7 # sum of nonnegative terms has known global lower bound zero.
     assert result.residual<1e-7
+    # The longitudinal objective has infinitely many lateral minimizers. The
+    # declared independent tie-break must avoid arbitrary lateral LP drift.
+    np.testing.assert_allclose([s.y for s in result.states],0,atol=1e-6)
     for a,b,u in zip(result.states,result.states[1:],result.controls):
         np.testing.assert_allclose(b.vector(),model.A@a.vector()+model.B@u,atol=1e-8)
 

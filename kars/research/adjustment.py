@@ -21,7 +21,9 @@ class Adjustment:
 
 def adjust_reachable_set(raw,restrictions,allowed_region=None):
     horizon=raw.graph['horizon'];root=raw.graph['root']
-    layers=[sorted(n for n in raw if raw.nodes[n]['layer']==k) for k in range(horizon+1)]
+    layers=[[] for _ in range(horizon+1)]
+    for node,data in raw.nodes(data=True):layers[data['layer']].append(node)
+    layers=[sorted(layer) for layer in layers]
     indices=[{n:i for i,n in enumerate(layer)} for layer in layers]
     prohibited=[];rejected={};transitions=[]
     for k,layer in enumerate(layers):
@@ -35,8 +37,13 @@ def adjust_reachable_set(raw,restrictions,allowed_region=None):
                 signals['spatial'][index]=True;reasons.append('road boundary')
             if reasons:rejected[node]=reasons
         prohibited.append(signals)
-    for k in range(horizon):
-        edges=[(indices[k+1][v],indices[k][u]) for u,v in raw.edges if raw.nodes[u]['layer']==k]
+    # Build all sparse transition coordinates in one edge pass. Re-scanning the
+    # full graph once per layer dominates large 60-step reachable sets.
+    layer_edges=[[] for _ in range(horizon)]
+    for u,v in raw.edges:
+        k=raw.nodes[u]['layer']
+        layer_edges[k].append((indices[k+1][v],indices[k][u]))
+    for k,edges in enumerate(layer_edges):
         rows,cols=zip(*edges) if edges else ([],[])
         transitions.append(csr_matrix((np.ones(len(edges),dtype=bool),(rows,cols)),
                                      shape=(len(layers[k+1]),len(layers[k])),dtype=bool))
@@ -60,6 +67,10 @@ def assert_terminal_viability(adjustment):
     if root not in graph:raise AssertionError('Retained graph has no initial state')
     reachable=nx.descendants(graph,root)|{root}
     terminals=[n for n in graph if graph.nodes[n]['layer']==horizon]
-    backward=set(terminals)
-    for terminal in terminals:backward.update(nx.ancestors(graph,terminal))
+    # One reverse traversal from all terminal nodes, rather than repeating a
+    # complete ancestor traversal for each terminal cell.
+    backward=set(terminals);pending=list(terminals)
+    while pending:
+        for parent in graph.predecessors(pending.pop()):
+            if parent not in backward:backward.add(parent);pending.append(parent)
     if set(graph)!=reachable or set(graph)!=backward:raise AssertionError('Retained dead end or disconnected state')

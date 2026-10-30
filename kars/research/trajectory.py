@@ -132,7 +132,34 @@ def optimize_trajectory(initial,regions,model,weights,restrictions=(),allowed=No
     result=minimize(lambda u:objective(u)/scale,feasible.x,jac=lambda u:2*(H@u+linear)/scale,
         method='SLSQP',bounds=bounds,constraints=solver_constraints,
         options={'maxiter':1000,'ftol':1e-13})
-    u=result.x;z=free+effect@u
+    u=result.x.copy()
+    # Eq. 29 constrains only longitudinal positions. Choose the closest lateral
+    # corridor centres among its nonunique minimizers in a separate QP. The
+    # separable point-mass dynamics let us keep every longitudinal control and
+    # the primary objective exactly unchanged. This tie-break is an explicit
+    # engineering choice, not a lateral objective specified by the paper.
+    lateral_rows=np.array([i for i in range(4,4*count) if i%4 in (2,3)])
+    lateral_matrix=effect[lateral_rows,1::2]
+    lateral_lo=lower[lateral_rows]-free[lateral_rows]
+    lateral_hi=upper[lateral_rows]-free[lateral_rows]
+    lateral_fixed=np.abs(lateral_hi-lateral_lo)<1e-12
+    lateral_constraints=[]
+    for mask in (lateral_fixed,~lateral_fixed):
+        if mask.any():lateral_constraints.append(LinearConstraint(lateral_matrix[mask],lateral_lo[mask],lateral_hi[mask]))
+    Y=effect[2::4,1::2]
+    offset=free[2::4]-np.array([r.centroid.y for r in regions])
+    lateral=minimize(lambda ay:float(np.sum((Y@ay+offset)**2)),u[1::2],
+        jac=lambda ay:2*Y.T@(Y@ay+offset),method='SLSQP',
+        bounds=[(model.inputs.lower[1],model.inputs.upper[1])]*(count-1),
+        constraints=lateral_constraints,options={'maxiter':500,'ftol':1e-13})
+    if lateral.success:
+        candidate=u.copy();candidate[1::2]=lateral.x
+        candidate_z=free+effect@candidate
+        candidate_states=[PointState.from_vector(candidate_z[k*4:k*4+4],initial.time+k*model.dt) for k in range(count)]
+        if (np.all(candidate_z[4:]>=lower[4:]-1e-8) and np.all(candidate_z[4:]<=upper[4:]+1e-8)
+            and all(segment_valid(s,c,model.dt,restrictions,allowed) for s,c in zip(candidate_states,candidate.reshape(-1,2)))):
+            u=candidate
+    z=free+effect@u
     residual=max(float(np.max(lower[4:]-z[4:])),float(np.max(z[4:]-upper[4:])),0.)
     states=[PointState.from_vector(z[k*4:k*4+4],initial.time+k*model.dt) for k in range(count)]
     controls=u.reshape(-1,2)
