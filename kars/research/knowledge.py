@@ -128,10 +128,12 @@ class ResearchKnowledge:
             phase=K[f'{name}_phase_{i}'];self.dynamic.add((light,K.hasFutureColor,phase))
             self.dynamic.add((phase,K.hasCurrentColor,Literal(color)))
             self._time(self.dynamic,phase,(begin,end))
-            if color.lower() in ('r','y'):
-                stop=K[f'{name}_stop_{i}'];self.dynamic.add((stop,RDF.type,K.TrafficLightStopArea))
-                self.dynamic.add((stop,K.controlledBy,light));self._time(self.dynamic,stop,(begin,end))
-                self._geometry(self.dynamic,stop,stop_region)
+            # Keep semantic stop geometry for every phase. Whether it prohibits
+            # motion is derived from the CURRENT graph phase facts in SPARQL,
+            # so editing a phase cannot leave a stale Python-derived red area.
+            stop=K[f'{name}_stop_{i}'];self.dynamic.add((stop,RDF.type,K.TrafficLightStopArea))
+            self.dynamic.add((stop,K.controlledBy,light));self.dynamic.add((stop,K.hasPhase,phase))
+            self._time(self.dynamic,stop,(begin,end));self._geometry(self.dynamic,stop,stop_region)
 
     def query(self,text):
         self.queries.append(text)
@@ -154,13 +156,17 @@ class ResearchKnowledge:
             result.append(Restriction('spatial_temporal_speed' if active else 'spatial_speed',
                 from_wkt(str(wkt)),str(source),(float(cap),math.inf),active))
         query=prefixes+'''
-        SELECT DISTINCT ?entity ?type ?shape ?begin ?finish ?role WHERE {
+        SELECT DISTINCT ?entity ?type ?shape ?begin ?finish ?role ?phaseBegin ?phaseFinish WHERE {
           VALUES ?type { k:RoadBlock k:Vehicle k:PassengerVehicle k:Pedestrian k:LaneMarking k:TrafficLightStopArea }
           ?entity a ?type; k:hasBoundary/geo:asWKT ?shape .
           OPTIONAL { ?entity k:begin ?begin; k:finish ?finish }
           OPTIONAL { ?entity k:hasType ?role }
+          OPTIONAL { ?entity k:hasPhase ?phase .
+                     ?phase k:hasCurrentColor ?phaseColor; k:begin ?phaseBegin; k:finish ?phaseFinish }
+          FILTER(?type != k:TrafficLightStopArea || !BOUND(?phaseColor) || LCASE(STR(?phaseColor)) IN ("r", "y"))
         }'''
-        for source,kind,wkt,begin,finish,role in self.query(query):
+        for source,kind,wkt,begin,finish,role,phase_begin,phase_finish in self.query(query):
+            if phase_begin is not None:begin,finish=phase_begin,phase_finish
             active=(float(begin),float(finish)) if begin is not None else None
             stop=kind==K.TrafficLightStopArea
             result.append(Restriction('spatial_temporal_speed' if stop else 'spatial_temporal' if active else 'spatial',

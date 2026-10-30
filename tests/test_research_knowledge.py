@@ -54,3 +54,14 @@ def test_semantic_geometry_and_time_validation():
     kg=scene()
     with pytest.raises(ValueError):kg.add_speed_zone('bad',box(0,0,1,1),-1)
     with pytest.raises(ValueError):kg.add_obstacle('bad',box(0,0,1,1),(2,1))
+
+
+def test_graph_phase_color_and_time_edits_never_reuse_stale_stop_restrictions():
+    kg=scene();kg.add_signal('light',box(10,-2,11,2),'G',[(0,2,'G')])
+    assert not kg.restrictions()
+    kg.dynamic.set((K.light_phase_0,K.hasCurrentColor,Literal('r')))
+    assert kg.restrictions()[0].active==(0,2)
+    kg.dynamic.set((K.light_phase_0,K.begin,Literal(1.)))
+    assert kg.restrictions()[0].active==(1,2)
+    kg.dynamic.set((K.light_phase_0,K.hasCurrentColor,Literal('G')))
+    assert not kg.restrictions()
