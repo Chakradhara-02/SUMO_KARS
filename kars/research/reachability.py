@@ -7,7 +7,7 @@ relations. This factorization is exact for the independent input intervals in
 Eq. 11, and avoids enumerating four-dimensional control corners offline.
 """
 from dataclasses import dataclass
-from functools import cached_property
+from functools import cached_property,lru_cache
 from pathlib import Path
 from itertools import product
 import hashlib
@@ -104,6 +104,12 @@ def _axis_offline(dt, steps, grid, lo, hi):
     return tuple(layers),tuple(transitions)
 
 
+@lru_cache(maxsize=8192)
+def geometry_bounds(geometry):
+    """Shapely geometries are immutable; axial polygons are shared by cells."""
+    return geometry.bounds
+
+
 @dataclass(frozen=True)
 class SubReachableSet:
     step: int
@@ -112,8 +118,13 @@ class SubReachableSet:
     lateral: object
 
     @cached_property
+    def position_bounds(self):
+        a,b=geometry_bounds(self.longitudinal),geometry_bounds(self.lateral)
+        return a[0],b[0],a[2],b[2]
+
+    @cached_property
     def position(self):
-        a,b = self.longitudinal.bounds,self.lateral.bounds
+        a,b = geometry_bounds(self.longitudinal),geometry_bounds(self.lateral)
         if abs(a[2]-a[0])<1e-12 and abs(b[2]-b[0])<1e-12:
             return Point(a[0],b[0])
         if abs(a[2]-a[0])<1e-12:
@@ -124,8 +135,8 @@ class SubReachableSet:
 
     @cached_property
     def velocity_intervals(self):
-        return ((self.longitudinal.bounds[1],self.longitudinal.bounds[3]),
-                (self.lateral.bounds[1],self.lateral.bounds[3]))
+        a,b=geometry_bounds(self.longitudinal),geometry_bounds(self.lateral)
+        return ((a[1],a[3]),(b[1],b[3]))
 
 
 class OfflineReachability:

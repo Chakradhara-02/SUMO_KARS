@@ -2,7 +2,7 @@
 KINDS=('spatial','spatial_speed','spatial_temporal','spatial_temporal_speed')
 
 
-def forbidden(cell,time,restriction):
+def forbidden(cell,time,restriction,region_bounds=None):
     if restriction.kind not in KINDS:raise ValueError('Unknown restriction category')
     if 'temporal' in restriction.kind:
         if restriction.active is None:raise ValueError('Temporal restriction lacks a prohibited time interval')
@@ -13,6 +13,10 @@ def forbidden(cell,time,restriction):
         a,b=cell.velocity_intervals[0]
         # Cap sets have an open lower endpoint: exactly at the cap is legal.
         if not (b>lower+1e-9 and a<upper):return False
+    a,b,c,d=cell.position_bounds
+    e,f,g,h=restriction.region.bounds if region_bounds is None else region_bounds
+    # Strict disjointness only; touching boxes still reach the exact predicate.
+    if c<e or g<a or d<f or h<b:return False
     if not cell.position.intersects(restriction.region):return False
     return True
 

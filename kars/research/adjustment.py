@@ -26,14 +26,30 @@ def adjust_reachable_set(raw,restrictions,allowed_region=None):
     layers=[sorted(layer) for layer in layers]
     indices=[{n:i for i,n in enumerate(layer)} for layer in layers]
     prohibited=[];rejected={};transitions=[]
+    bounded=[(r,r.region.bounds) for r in restrictions]
+    allowed_bounds=allowed_region.bounds if allowed_region is not None else None
+    rectangular=(allowed_region is not None and allowed_region.geom_type=='Polygon'
+                 and allowed_region.equals(allowed_region.envelope))
     for k,layer in enumerate(layers):
         signals={kind:np.zeros(len(layer),dtype=bool) for kind in KINDS}
+        # Forecast occupancy intervals are shared by every cell in this layer.
+        # Keep original restriction order so explanations/masks remain identical.
+        layer_time=raw.nodes[layer[0]]['time'] if layer else None
+        candidates=[(r,b) for r,b in bounded if r.kind not in KINDS or 'temporal' not in r.kind
+                    or r.active is None or layer_time is None or r.active[0]<=layer_time<r.active[1]]
         for index,node in enumerate(layer):
             cell=raw.nodes[node]['cell'];time=raw.nodes[node]['time'];reasons=[]
-            for restriction in restrictions:
-                if forbidden(cell,time,restriction):
+            for restriction,bounds in candidates:
+                if forbidden(cell,time,restriction,bounds):
                     signals[restriction.kind][index]=True;reasons.append(restriction.source)
-            if allowed_region is not None and not allowed_region.covers(cell.position):
+            if allowed_region is not None:
+                a,b,c,d=cell.position_bounds;e,f,g,h=allowed_bounds
+                inside=e<=a and f<=b and c<=g and d<=h
+                # An axis-aligned rectangle is covered by an axis-aligned
+                # rectangular allowed region iff its bounding box is covered.
+                outside=not inside or (not rectangular and not allowed_region.covers(cell.position))
+            else:outside=False
+            if outside:
                 signals['spatial'][index]=True;reasons.append('road boundary')
             if reasons:rejected[node]=reasons
         prohibited.append(signals)

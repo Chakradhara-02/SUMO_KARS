@@ -7,6 +7,7 @@ Four-state dynamics and input/state bounds are additionally enforced jointly.
 """
 from dataclasses import dataclass
 import math
+from functools import lru_cache
 import numpy as np
 from scipy.optimize import minimize,linprog,Bounds,LinearConstraint
 from shapely.geometry import Point
@@ -39,12 +40,13 @@ def finite_differences(positions,dt):
     return np.diff(values,n=2)/dt**2,np.diff(values,n=3)/dt**3
 
 
+@lru_cache(maxsize=2048)
 def _boundary_segments(geometry):
     if geometry.geom_type=='Polygon':
         rings=[geometry.exterior,*geometry.interiors]
-        return [(a,b) for ring in rings for a,b in zip(ring.coords,list(ring.coords)[1:])]
-    if hasattr(geometry,'geoms'):return [edge for g in geometry.geoms for edge in _boundary_segments(g)]
-    return []
+        return tuple((a,b) for ring in rings for a,b in zip(ring.coords,list(ring.coords)[1:]))
+    if hasattr(geometry,'geoms'):return tuple(edge for g in geometry.geoms for edge in _boundary_segments(g))
+    return ()
 
 
 def _roots(a,b,c,dt):

@@ -7,8 +7,10 @@ reasoner is claimed: the supported semantic rules are explicit SPARQL queries.
 from dataclasses import dataclass
 import math
 from pathlib import Path
+from functools import lru_cache
 from rdflib import Graph, Dataset, Namespace, Literal, RDF, XSD
 from rdflib.plugins.sparql.operators import register_custom_function
+from rdflib.plugins.sparql import prepareQuery
 from shapely import from_wkt
 
 K=Namespace('https://sumo-kars.local/research#')
@@ -18,12 +20,20 @@ SF=Namespace('http://www.opengis.net/ont/sf#')
 ROOT=Path(__file__).resolve().parents[2]
 
 
+@lru_cache(maxsize=2048)
+def _wkt_geometry(text):return from_wkt(text)
+
+
+@lru_cache(maxsize=32)
+def _prepared_query(text):return prepareQuery(text)
+
+
 def _within(a,b):
-    return Literal(from_wkt(str(a)).within(from_wkt(str(b))))
+    return Literal(_wkt_geometry(str(a)).within(_wkt_geometry(str(b))))
 
 
 register_custom_function(GEOF.sfWithin,_within,override=True)
-register_custom_function(GEOF.sfIntersects,lambda a,b:Literal(from_wkt(str(a)).intersects(from_wkt(str(b)))),override=True)
+register_custom_function(GEOF.sfIntersects,lambda a,b:Literal(_wkt_geometry(str(a)).intersects(_wkt_geometry(str(b)))),override=True)
 
 
 @dataclass(frozen=True)
@@ -127,7 +137,7 @@ class ResearchKnowledge:
         self.queries.append(text)
         # The active frame is joined with static facts; historical frame facts
         # remain in named graphs but cannot leak old obstacle positions.
-        return list((self.static+self.dynamic).query(text))
+        return list((self.static+self.dynamic).query(_prepared_query(text)))
 
     def restrictions(self):
         prefixes=f'PREFIX k: <{K}> PREFIX geo: <{GEO}> PREFIX geof: <{GEOF}>'
