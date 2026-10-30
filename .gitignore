@@ -1,0 +1,24 @@
+sumo_env/
+.venv/
+__pycache__/
+.pytest_cache/
+outputs/
+docs/.build/
+
+sumo_env/
+outputs/
+__pycache__/
+.pytest_cache/
+.chart-data-*/
+docs/.build/
+.env
+docs/.qa/
+.dist/
+
+# Generated/local-only material
+artifacts/
+archive/
+asset_sources/
+dist/
+*.log
+research_cache/
