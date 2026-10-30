@@ -22,7 +22,9 @@ def condition_manifest(trials=15):
         for delay in delays:add(f'{kind}_{delay}s','dynamic',60,{'kind':kind,'switch_seconds':delay})
     for delay in range(1,5):add(f'lead_braking_{delay}s','dynamic',60,{'kind':'lead_braking','onset_seconds':delay})
     for baseline in ['Frenetix','paper_A_star','Klischat_Althoff_RS']:
-        add('baseline_'+baseline,'dynamic',60,{},status='BLOCKED',blocker='Independent versioned reference implementation unavailable')
+        blocker=('Public Frenetix source found; compatible runtime, paper version and scenario adapter not validated'
+                 if baseline=='Frenetix' else 'Independent paper-version implementation and scenario adapter not supplied')
+        add('baseline_'+baseline,'dynamic',60,{},status='BLOCKED',blocker=blocker)
     return {'schema':1,'paper':'10.1109/JIOT.2025.3613790','dataset':'synthetic SUMO alternative; not NGSIM',
             'author_parameters_recovered':False,'conditions':rows}
 

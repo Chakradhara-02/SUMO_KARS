@@ -1,0 +1,210 @@
+{
+  "schema_version": 2,
+  "scenario": "static",
+  "algorithm": "research",
+  "seed": 1211,
+  "duration": 1.2,
+  "density_period": 9,
+  "delay": null,
+  "loss": null,
+  "config": {
+    "dt": 1.0,
+    "simulation_dt": 0.2,
+    "horizon": 5,
+    "max_acceleration": 2.0,
+    "min_acceleration": -4.0,
+    "max_speed": 16.0,
+    "min_speed": 0.0,
+    "position_grid": 2.0,
+    "velocity_grid": 1.0,
+    "max_states": 180,
+    "lanes": 3,
+    "lane_width": 3.2,
+    "safety_gap": 8.0,
+    "vehicle_length": 5.0,
+    "uncertainty_growth": 2.0,
+    "stale_timeout": 3.0,
+    "duration": 200,
+    "delay": 1.0,
+    "packet_loss": 0.15,
+    "delay_jitter": 0.0,
+    "sensor_range": 120.0,
+    "lane_change_duration": 2.5,
+    "realtime_factor": 0.0,
+    "outage_begin": 30.0,
+    "outage_end": 30.0,
+    "weights": {
+      "center": 0.1,
+      "efficiency": 1.0,
+      "stability": 0.2,
+      "lane_change": 2.0
+    },
+    "research_cache": "outputs\\ngsim_multi_tiebreak\\offline.json",
+    "research_overrides": {
+      "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\ngsim_multivehicle\\selected_window",
+      "steps": 6,
+      "dt": 0.2
+    }
+  },
+  "started_at": 1793348753.2700572,
+  "python": "3.10.11",
+  "sumo_binary": "C:\\Program Files (x86)\\SUMO\\bin\\sumo.exe",
+  "source_hashes": {
+    "main.py": "3db0f5d75ff956cd4cbadb1099d234ac0b198c81ca1590b0d45026e8a6936a42",
+    "kars\\__init__.py": "824e8e77a3c12a1b28ad000f398fefcccde2959cac33b190d02167b3abd07b10",
+    "kars\\city.py": "6c10f6ddef811eef60d463eacb97bb630d67fc94eb8c8922a08dee6de6a9fcf2",
+    "kars\\city_infrastructure.py": "e78e785d6ee7ed6ae24c889b30b39e000934ccc2bc992c3d6dbbd507ccc02789",
+    "kars\\city_reachability.py": "d238ffd033c49f21aaeacf373470e738cfe81ef35be4e46d88f1970bac905fcb",
+    "kars\\city_routing.py": "3571736b22a57482f838ad2da16025e1a9856c20ac4166f998678c5044d3b759",
+    "kars\\city_safety.py": "e45d7073fa5b8d7e2f17fa9f735adc1d2cf75d23280af4eea941c006cae145ba",
+    "kars\\communication.py": "7d9b564b741b0e4baafe892a247ec2dfd8f1824126a98b71d4b39875e3b2812f",
+    "kars\\console.py": "208ed8869dce37f3b8e28f4b97e31a82a17e445684b57aab51aa2c28b768666a",
+    "kars\\control.py": "0964fe1fd19f419e8db5fcfc0fdde11af318488e68a3e2562aacbee113cec9cb",
+    "kars\\experiments.py": "2cf93bd13476e0787e168148ed53ba1a4391a4f2cd50d3ffe2a7b130d5625ac3",
+    "kars\\knowledge.py": "8411c261e31c6c88790163a9c98b264a7dc5c3871cfac717784c4eaaebb3200d",
+    "kars\\models.py": "3ea2534a6c884a1c07f5428ed2cc1055ead5293cc59cbba44785326d70229818",
+    "kars\\parking.py": "17c8e0323781d35d28303d1c2028fe33f431a13b8299e1d0a3d0e267e10b4550",
+    "kars\\planning.py": "3ecf5592bda476e35aca7d784e77f840f7df889c71647bd240f0dcf0e5d2696d",
+    "kars\\reachable_set.py": "d67abc98ec4b97bd6571996946dd62df165a0e76e90291b5683859428d2962b5",
+    "kars\\replay.py": "33c7f311fb8fc6bbf73470150465659366d6115d47c051727329b229776d61e8",
+    "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+    "kars\\research\\adjustment.py": "f2287c440b78bbda1b1120a707aaf447f85115b6f37062b5792a14f73d07e2d1",
+    "kars\\research\\corridors.py": "d8bb508ab2759865c42b4939363560411e9821f8bc0f928e7fb454c67fc77bec",
+    "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+    "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+    "kars\\research\\experiments.py": "0ebc5fe215f4c31500ee5613ab8a03bc24e96733dd48db8625c10a1ffb88a278",
+    "kars\\research\\knowledge.py": "9f0f907610fffda94355c07ce9e0133c2e4e57f863f3a14edb1984cae9343179",
+    "kars\\research\\ngsim.py": "f0a77408a5540a6e5cdeb22bc23e8d32b6338d6b6f3b8a5a86ff124d2c3880c0",
+    "kars\\research\\planner.py": "fb3e7b7b263c8fcaac3cfb3b33904330679b01858e69e7ddbf7cfe66227d7173",
+    "kars\\research\\reachability.py": "dd08905fa5419445af032f7e5ed0df28a924a1bd818d5982f0b35586b78fc712",
+    "kars\\research\\restrictions.py": "4c4f4a6ade274e1df04eb656138291bfd360a1ca3086dc5bb67928da8e7324ff",
+    "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+    "kars\\research\\sumo.py": "654eccfaa99ad65e520cc7008e18fa289181ba19315eeb538977461eff0068d7",
+    "kars\\research\\traffic_models.py": "4d96c25d1dc4d27176836d93303b41d0e9bbdb527ef7bf3f74d23fed6e7125d4",
+    "kars\\research\\trajectory.py": "7a10f0655bd675a1345a6178b1f2697d6ba6250aae9f7e65ce78cf681dda3ce9",
+    "kars\\scenarios.py": "aab5aae8ee92c87ada2efc56d34453bb50676595592a1e8b862d20f289a51717",
+    "kars\\simulation.py": "0e999864fd9436317b0f054b86bd16c09481401db22c9ff743b2ae75251be0e9",
+    "kars\\storage.py": "33a8212217df024dcb1ea8176b4faf75ad95ad485a27f2c1249f3afca0c832b6",
+    "kars\\sumo_setup.py": "600beb1089d721fbfe78736fe3576aafd8f5f21380007a613ac9f302a3dd11f3",
+    "kars\\visualization.py": "4d2dc5f86fd89167fa5e992aa2919fc0f7c0e9d1fbc0a85f4db71099caa1d37f"
+  },
+  "config_sha256": "a5c89dede2772d1fcef05b7e45d3fdcc2bad09561539b8559744910cd03e5ff9",
+  "research_config": {
+    "dt": 0.2,
+    "steps": 6,
+    "grid": 1.0,
+    "acceleration_lower": [
+      -4.0,
+      -2.0
+    ],
+    "acceleration_upper": [
+      2.0,
+      2.0
+    ],
+    "velocity_lower": [
+      0.0,
+      -3.0
+    ],
+    "velocity_upper": [
+      22.2222222222,
+      3.0
+    ],
+    "alpha": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "beta": [
+      0.1,
+      0.3,
+      1.0
+    ],
+    "merge_threshold": 0.25,
+    "replan_seconds": 1.0,
+    "emergency_relax_infrastructure": false,
+    "background_model": "IDM_MOBIL",
+    "idm": {
+      "desired_speed": 16.0,
+      "time_headway": 1.5,
+      "minimum_gap": 2.0,
+      "acceleration": 1.5,
+      "comfortable_braking": 2.0,
+      "exponent": 4.0
+    },
+    "mobil": {
+      "politeness": 0.3,
+      "threshold": 0.2,
+      "safe_braking": 4.0,
+      "cooldown": 3.0
+    },
+    "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\ngsim_multivehicle\\selected_window"
+  },
+  "offline_sha256": "3d655a8c56fe06cb8775558dc7fac6a1f9834668142c1bfdd923ea1efe9c0b9c",
+  "actual_delay": 0.0,
+  "actual_loss": 0.0,
+  "observation_model": "perfect TraCI semantic observations",
+  "background_model": "Python IDM/full MOBIL decisions with SUMO SL2015 actuator",
+  "reconstruction_parameters": true,
+  "synthetic_alternative": true,
+  "sumo_version": "SUMO 1.28.0",
+  "dependencies": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "shapely": "2.1.2",
+    "rdflib": "7.6.0",
+    "traci": "1.28.0"
+  },
+  "input_hashes": {
+    "offline_cache": "3d655a8c56fe06cb8775558dc7fac6a1f9834668142c1bfdd923ea1efe9c0b9c",
+    "research_config": "5ec31b50a389ff2485d0e831bc5a3e0d51b59ccc83ca46740623e1ae7cee7f3c",
+    "routes": "3d693861e0ab1fd521512f150e1f280065a7d92b01bcea6d36097a946840abfa",
+    "environment": "02bb53fa9daf91f97475e25ebd6b511cbc3f2e02fb5c4476d5376578f40d4af0",
+    "network": "5534b3a9311ec7efad39213cf79977e2ebaf9d5e39611aa578cf8974eb5a3202",
+    "ontology": "b1a878de51f22949d43314fe83aa2f45ea5509649bcf81fc7000e6f591a28acf"
+  },
+  "ngsim": {
+    "source_sha256": "ce01bce677c20500ce1303b74bb9f8171c2bf33683e836bc5bbdae2940cdbcc0",
+    "selection": {
+      "location": "peachtree",
+      "frame_time_origin_ms": 1163030300,
+      "vehicle_id": 21,
+      "start_frame": 88,
+      "frames": 31,
+      "section": 1,
+      "direction": 2
+    },
+    "included": [
+      {
+        "source_vehicle": 17,
+        "sumo_vehicle": "ngsim_17",
+        "x_m": 103.82258713112002,
+        "y_m": -1.7214166781759697,
+        "speed_mps": 0.252984,
+        "length_m": 4.7244,
+        "width_m": 2.1336
+      },
+      {
+        "source_vehicle": 21,
+        "sumo_vehicle": "ego",
+        "x_m": 100.0,
+        "y_m": -4.8,
+        "speed_mps": 7.263384,
+        "length_m": 5.486400000000001,
+        "width_m": 2.1336
+      }
+    ],
+    "excluded": [
+      {
+        "vehicle_id": 15,
+        "reason": "source lateral position does not fit reconstructed lane"
+      }
+    ],
+    "initial_measured_vy": -0.2838463750531813,
+    "initial_sumo_vy": 0.0,
+    "raw_hash_verified": true,
+    "mode": "NGSIM-derived initial conditions; reconstructed three-lane road; IDM/MOBIL evolution, not replay",
+    "exact_author_subset": false
+  },
+  "finished_at": 1793348764.6973498,
+  "end_reason": "duration_limit"
+}

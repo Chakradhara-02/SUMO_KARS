@@ -1,3 +1,31 @@
+# Research reconstruction (30 October 2026)
+
+The experimental `research` algorithm runs four-state dynamics, required offline
+geometric reachable sets, semantic RDF/SPARQL restrictions, backward graph
+viability, physical-area corridors, geometric DP and constrained SQP in native
+SUMO. It is a tested reconstruction; original-paper experimental fidelity is
+incomplete. City and legacy planners remain separately available.
+
+Read [KARS_PAPER_ALIGNMENT.md](KARS_PAPER_ALIGNMENT.md),
+[KARS_EXPERIMENTAL_RESULTS.md](KARS_EXPERIMENTAL_RESULTS.md) and
+[KARS_REPRODUCTION_LIMITATIONS.md](KARS_REPRODUCTION_LIMITATIONS.md) before
+making research claims. [datasets/README.md](datasets/README.md) describes the
+source-hashed NGSIM importer. Raw data and generated runs are excluded from Git.
+
+```powershell
+python main.py setup --algorithm research
+python main.py run --scenario static --algorithm research --duration 2 --no-plots
+python tools/validate_reproduction.py
+python tools/research_experiments.py --manifest-only
+```
+
+Use the tested versions recorded in KARS_VALIDATION.json; the inherited lock
+file describes a different environment. Restart existing dashboard processes
+to load new Python code. Research planning can take seconds per replan;
+real-time performance is not established.
+
+The following sections describe the existing city and legacy workflows.
+
 # Roadster City V10 - start here
 
 Open [START_HERE.md](START_HERE.md) for the imported Tesla Roadster, updated motion and City Mall parking. Extract the full project ZIP and double-click **Start_City.cmd**. The dashboard opens directly in city mode on port **8784**. Use **Enable sound** for optional driver alerts.

@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-30",
+  "python_command": "python -u -m pytest -q --junitxml=docs/research_evidence/pytest.xml",
+  "python_passed": 190,
+  "python_failed": 0,
+  "python_warnings": 18,
+  "python_elapsed_seconds": 71.81,
+  "python_exit_code": 0,
+  "warning_scope": "RDFLib TriG serializer deprecations",
+  "javascript_command": "node --test tests/*.test.mjs",
+  "javascript_passed": 90,
+  "javascript_failed": 0,
+  "javascript_elapsed_seconds": 6.0195612,
+  "javascript_exit_code": 0,
+  "exact_paper_reproduction": false,
+  "scope": "Local regression and numerical/native integration checks; full paper campaigns and independent baseline comparisons remain incomplete"
+}

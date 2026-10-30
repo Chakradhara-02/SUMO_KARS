@@ -1,5 +1,21 @@
 # Mathematical validation ledger
 
+## Current verification checkpoint: 30 October 2026
+
+Full current suite: `python -u -m pytest -q --junitxml=docs/research_evidence/pytest.xml`: **190 passed, 18 warnings, 71.81 s**, exit 0. Warnings are RDFLib TriG serializer deprecations. `node --test tests/*.test.mjs`: **90 passed, 0 failed, 6.020 s**, exit 0. An earlier buffered full invocation was interrupted after excessive elapsed time without useful progress output; the unbuffered verbose rerun above completed. No failure was deleted to obtain these counts.
+
+Independent probe (`tools/validate_reproduction.py`): 16 direct control-corner trajectories / 40 seeded support directions, max superposition error 7.105427357601002e-15; missing cache fails; 133 retained graph nodes, zero terminal dead ends; graph-only cap 12 -> 6; physical area score 6 -> 60 m2. KARS_VALIDATION.json records source hashes, actual dependency metadata, thread settings and external SUMO executable version. Graph viability is not a global common-history certificate.
+
+New dataset checks validate feet-to-SI conversion, relative 100 ms timing, source/frame provenance, malformed row quarantine, exact-vs-conflicting duplicates, reused vehicle IDs across collection origins and SUMO initialization. IDM and full MOBIL are checked against independently hand-calculated equations, including both old/new follower incentive terms and the safety threshold. A native test checks actual background command records, beyond equation execution.
+
+Centred-grid schema 2 replaces zero-at-cell-edge partitioning. A 13 m long, 2.13 m wide vehicle now retains its centred safe lane with 1 m cells; a regression checks actual feasible planning. Offline artifacts are invalidated by schema checks, never silently substituted online.
+
+The longitudinal objective leaves lateral controls underdetermined. A separate constrained lateral least-squares tie-break holds longitudinal controls fixed, so the primary objective is unchanged. The known-zero global-optimum test now also asserts zero lateral drift in a symmetric straight corridor. Both primary and tie-break trajectories receive the same analytic segment validation; an invalid tie-break is discarded. This is declared reconstruction behavior, not an author-provided lateral formula.
+
+The RDF ablation test now verifies identical extracted direct constraints yield the same graph and trajectory (1e-7 tolerance), while removing an active graph-derived restriction changes the feasible graph. This distinguishes identical-constraint equivalence from the actual planning effect of semantic facts.
+
+The 1.2 s NGSIM initial-condition rerun measured feasible fraction 1.0, no fallback/collision/supported-rule samples, six background commands and no arrival. Complete paper trials, baseline agreement, arbitrary curved-road dynamics, IoT impairment and global continuous-survivor correctness remain unverified. See KARS_EXPERIMENTAL_RESULTS.md and KARS_REPRODUCTION_LIMITATIONS.md.
+
 ## Phase 1: Eq. 11-13
 
 Implementation: kars/research/dynamics.py, PointMassModel, PointState, InputBounds, StateBounds, RoadFrame.
@@ -68,3 +84,5 @@ Native signal verification exposed an incorrect hardcoded controlled-link order;
 Trajectory performance repair: the larger 60-step experiment exposed excessive dense-SQP time. State equalities are now eliminated algebraically, leaving control variables only; z_k=A^k z0+sum A^(k-1-j)Bu_j is enforced exactly by construction. The same position-difference objective and physical/region bounds remain. All six trajectory tests and four end-to-end planner tests passed after this reformulation. Thread counts affect timing and are recorded separately; no real-time guarantee is claimed.
 
 Priority-policy reconstruction: protected participant restrictions can never be relaxed. An explicitly disabled-by-default situational policy can relax only construction/marking restrictions after strict infeasibility; road boundary, speed and signal constraints remain hard. A test verifies that adding a pedestrian still blocks the relaxed plan. This conditional assessment is a declared interpretation because the paper does not specify an executable ethical decision procedure.
+
+Performance correction after timing review: adjustment now assembles all transition matrices in one edge pass and verifies terminal continuation with one reverse traversal from all terminals. Existing independent mask/matrix/dead-end tests and affected planner tests: 17 passed in 4.12 s. The same 60-step short condition remains feasible with zero fallback/rule/collision samples; current summed recorded stages are about 9.25 s, still far above the 0.1 s planning step. Timings and original source hashes are preserved; no sample or scientific transition was removed to obtain this improvement.

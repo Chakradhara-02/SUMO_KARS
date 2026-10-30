@@ -1,0 +1,15 @@
+# Observed research Python packages on Python 3.10.11; external SUMO 1.28.0.
+# This is a core environment specification, not an independently tested clean install.
+# Do not combine with the legacy lock's TraCI/sumolib 1.27.1 pins.
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+shapely==2.1.2
+rdflib==7.6.0
+networkx==3.4.2
+matplotlib==3.10.8
+PyYAML==6.0.3
+traci==1.28.0
+sumolib==1.28.0
+pytest==9.1.1
+streamlit==1.55.0

@@ -1,0 +1,62 @@
+{
+  "superposition_reference_terminal_states": 16,
+  "superposition_max_support_error": 7.105427357601002e-15,
+  "offline_missing_data_fails": true,
+  "retained_graph_nodes": 133,
+  "retained_graph_dead_ends": 0,
+  "semantic_only_speed_cap_before_after": [
+    12.0,
+    6.0
+  ],
+  "physical_corridor_areas_m2": [
+    6.0,
+    60.0
+  ],
+  "hardware": {
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16,
+    "platform": "Windows-10-10.0.26200-SP0"
+  },
+  "python": "3.10.11",
+  "dependencies": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "shapely": "2.1.2",
+    "pandas": "2.3.3",
+    "rdflib": "7.6.0",
+    "traci": "1.28.0",
+    "sumolib": "1.28.0",
+    "eclipse-sumo": "1.27.1",
+    "pytest": "9.1.1",
+    "PyYAML": "6.0.3"
+  },
+  "sumo_binary": {
+    "path": "C:\\Program Files (x86)\\SUMO\\bin\\sumo.EXE",
+    "version": "Eclipse SUMO sumo 1.28.0"
+  },
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "source_sha256": {
+    "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+    "kars\\research\\adjustment.py": "2c694d199ed4252dfb915a1bf7b5d33940ebb684014c3221ed3b68112081124d",
+    "kars\\research\\corridors.py": "d8bb508ab2759865c42b4939363560411e9821f8bc0f928e7fb454c67fc77bec",
+    "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+    "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+    "kars\\research\\experiments.py": "4e3f64c0dae79b561abb865bb95fe9bc3fadea443a9f082cce19c2e36bafcafb",
+    "kars\\research\\knowledge.py": "9f0f907610fffda94355c07ce9e0133c2e4e57f863f3a14edb1984cae9343179",
+    "kars\\research\\ngsim.py": "f0a77408a5540a6e5cdeb22bc23e8d32b6338d6b6f3b8a5a86ff124d2c3880c0",
+    "kars\\research\\planner.py": "fb3e7b7b263c8fcaac3cfb3b33904330679b01858e69e7ddbf7cfe66227d7173",
+    "kars\\research\\reachability.py": "dd08905fa5419445af032f7e5ed0df28a924a1bd818d5982f0b35586b78fc712",
+    "kars\\research\\restrictions.py": "4c4f4a6ade274e1df04eb656138291bfd360a1ca3086dc5bb67928da8e7324ff",
+    "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+    "kars\\research\\sumo.py": "654eccfaa99ad65e520cc7008e18fa289181ba19315eeb538977461eff0068d7",
+    "kars\\research\\traffic_models.py": "4d96c25d1dc4d27176836d93303b41d0e9bbdb527ef7bf3f74d23fed6e7125d4",
+    "kars\\research\\trajectory.py": "7a10f0655bd675a1345a6178b1f2697d6ba6250aae9f7e65ce78cf681dda3ce9",
+    "research_config.yaml": "5ec31b50a389ff2485d0e831bc5a3e0d51b59ccc83ca46740623e1ae7cee7f3c",
+    "knowledge_graph\\ontology\\research.ttl": "b1a878de51f22949d43314fe83aa2f45ea5509649bcf81fc7000e6f591a28acf"
+  },
+  "exact_paper_reproduction": false,
+  "scope": "Numerical and pipeline checks; no claim of original-data/baseline/parameter equivalence"
+}

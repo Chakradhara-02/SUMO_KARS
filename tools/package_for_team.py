@@ -7,12 +7,14 @@ root = Path(__file__).resolve().parents[1]
 archive_path = root / 'dist' / 'SUMO_KARS_Team_Project.zip'
 archive_path.parent.mkdir(parents=True, exist_ok=True)
 top = ['main.py', 'dashboard.py', 'config.yaml',
-       'requirements.txt', 'requirements-lock.txt', 'pytest.ini', 'README.md',
+       'requirements.txt', 'requirements-lock.txt', 'requirements-research.txt', 'pytest.ini', 'README.md',
        'START_HERE.md', 'Start_City.cmd', 'launch_city.py', 'tools/build_offline_reachability.py', 'tools/build_frontend.py']
 files = [root / name for name in top if (root / name).is_file()]
+files.extend(root.glob('KARS_*.md'))
+files.extend(p for p in [root/'KARS_VALIDATION.json', root/'research_config.yaml'] if p.is_file())
 extensions = {'.py', '.js', '.mjs', '.css', '.html', '.txt', '.md', '.xml',
-              '.sumocfg', '.json', '.rq', '.ttl', '.glb', '.png', '.jpg', '.jpeg'}
-for directory in ['kars', 'simulation_ui', 'sumo', 'tests', 'knowledge_graph', 'docs']:
+              '.sumocfg', '.json', '.rq', '.ttl', '.glb', '.png', '.jpg', '.jpeg', '.ipynb', '.csv'}
+for directory in ['kars', 'simulation_ui', 'sumo', 'tests', 'knowledge_graph', 'docs', 'tools', 'datasets', 'notebooks']:
     files.extend(p for p in (root / directory).rglob('*') if p.is_file()
                  and not any(part in {'__pycache__', '.pytest_cache', 'node_modules',
                                       '.git', 'outputs'} for part in p.relative_to(root).parts)
@@ -28,6 +30,13 @@ guide = r'''# SUMO KARS - Teammate setup
 
 This archive contains Roadster City V10 source, browser assets, SUMO networks,
 knowledge graph queries, tests and documentation. Extract the entire ZIP first.
+
+The experimental research branch is documented in KARS_PAPER_ALIGNMENT.md,
+KARS_EXPERIMENTAL_RESULTS.md and KARS_REPRODUCTION_LIMITATIONS.md. It is not
+an exact paper reproduction. Raw NGSIM data and generated runs are excluded;
+follow datasets/README.md and the source hashes to reproduce that adapter.
+For research, use the tested versions in KARS_VALIDATION.json; the legacy
+lock file and the city setup below are not the tested research environment.
 
 ## Windows PowerShell
 

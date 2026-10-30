@@ -1,0 +1,30 @@
+[
+  {
+    "time": 0.2,
+    "reason": "validated joint dynamics trajectory",
+    "timings_ms": {
+      "knowledge": 760.4707999998936,
+      "projection": 37.98300000016752,
+      "adjustment": 76.98049999999057,
+      "areas": 10.489199999938137,
+      "corridors": 2.943800000139163,
+      "dp": 17.89420000022801,
+      "merging": 0.4578000007313676,
+      "sqp": 428.6984000009397
+    }
+  },
+  {
+    "time": 1.2,
+    "reason": "validated joint dynamics trajectory",
+    "timings_ms": {
+      "knowledge": 380.2761000006285,
+      "projection": 31.32539999933215,
+      "adjustment": 51.81749999974272,
+      "areas": 14.366100000188453,
+      "corridors": 0.9101999985432485,
+      "dp": 12.768200000209617,
+      "merging": 0.36129999898548704,
+      "sqp": 375.3757000013138
+    }
+  }
+]

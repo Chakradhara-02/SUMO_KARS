@@ -1,5 +1,8 @@
 # Code relevance to the KARS paper
 
+Historical review of the legacy planners. The separately implemented research
+branch is assessed in ../KARS_PAPER_ALIGNMENT.md; this document is not its audit.
+
 Review date: 12 October 2026. Paper: Chen et al., *Traffic-Knowledge-Augmented Path Planning for Autonomous Vehicles in Internet of Things*, IEEE Internet of Things Journal 12(23), 2025, DOI 10.1109/JIOT.2025.3613790. Reviewed the supplied 15-page PDF, including the algorithm equations, corridor figures and evaluation tables.
 
 ## Verdict and processing order

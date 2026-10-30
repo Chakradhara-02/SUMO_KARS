@@ -1,0 +1,16 @@
+[
+  {
+    "time": 0.1,
+    "reason": "validated joint dynamics trajectory",
+    "timings_ms": {
+      "knowledge": 1147.6559000002453,
+      "projection": 17048.700699999245,
+      "adjustment": 211974.58129999903,
+      "areas": 7410.672899999554,
+      "corridors": 7.212200000140001,
+      "dp": 12120.632899999691,
+      "merging": 1707.430000000386,
+      "sqp": 9684.460800001034
+    }
+  }
+]

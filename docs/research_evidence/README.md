@@ -1,0 +1,1 @@
+Recorded local evidence, not paper-reproduction results. See ../../KARS_EXPERIMENTAL_RESULTS.md. Each manifest pins the actual source and inputs of its run; historical source hashes can differ from the current checkout. Raw NGSIM and full generated planning graphs are excluded from this compact snapshot. No arrival occurred in these short smoke tests.
