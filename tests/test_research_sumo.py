@@ -45,3 +45,12 @@ def test_measured_marking_and_between_frame_stop_line_crossing_are_counted():
     previous=PointState(9,8,-4.8,0,.9)
     signal=Restriction('spatial_temporal_speed',box(9.4,-9.6,9.5,0),'red',(0,float('inf')),(0,2),category='TrafficLightStopArea')
     assert supported_rule_violation(current,5,1.8,[],previous,[signal])
+
+
+def test_native_background_uses_actual_idm_mobil_commands(tmp_path):
+    overrides={'dt':.2,'steps':6,'grid':.25}
+    cache=prepare_offline(tmp_path/'cache.json',overrides)
+    result=run_simulation('static','research',duration=2.6,output=tmp_path/'run',make_plots=False,
+        config_overrides={'research_cache':str(cache),'research_overrides':overrides})
+    assert result['background_model_commands']>0
+    assert (tmp_path/'run/background_commands.csv').stat().st_size>0

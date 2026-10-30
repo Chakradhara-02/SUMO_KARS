@@ -33,8 +33,9 @@ def test_blocked_baselines_never_produce_fake_measurements(tmp_path):
 def test_native_signal_switch_matches_semantic_schedule(tmp_path):
     overrides={'dt':.2,'steps':6,'grid':.25,'experiment':{'kind':'red_to_green','switch_seconds':1}}
     cache=prepare_offline(tmp_path/'cache.json',overrides)
-    run_simulation('dynamic','research',duration=1.8,output=tmp_path/'run',make_plots=False,
+    metrics=run_simulation('dynamic','research',duration=1.8,output=tmp_path/'run',make_plots=False,
         config_overrides={'research_cache':str(cache),'research_overrides':overrides})
+    assert metrics['planner_feasible_fraction']>0
     data=pd.read_csv(tmp_path/'run/ego.csv')
     assert set(data.loc[data.timestamp<1,'traffic_light_state'])=={'r'}
     assert set(data.loc[data.timestamp>=1,'traffic_light_state'])=={'G'}
@@ -43,8 +44,9 @@ def test_native_signal_switch_matches_semantic_schedule(tmp_path):
 def test_native_lead_braking_occurs_at_declared_onset_with_green_main_movement(tmp_path):
     overrides={'dt':.2,'steps':6,'grid':.25,'experiment':{'kind':'lead_braking','onset_seconds':1}}
     cache=prepare_offline(tmp_path/'cache.json',overrides)
-    run_simulation('dynamic','research',duration=1.8,output=tmp_path/'run',make_plots=False,
+    metrics=run_simulation('dynamic','research',duration=1.8,output=tmp_path/'run',make_plots=False,
         config_overrides={'research_cache':str(cache),'research_overrides':overrides})
+    assert metrics['planner_feasible_fraction']>0
     events=json.loads((tmp_path/'run/timeline.json').read_text())
     assert next(e for e in events if e['kind']=='braking')['time']==pytest.approx(1)
     data=pd.read_csv(tmp_path/'run/traffic.csv');lead=data[data.vehicle_id=='lead']

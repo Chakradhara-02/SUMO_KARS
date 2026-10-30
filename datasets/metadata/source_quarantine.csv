@@ -1,0 +1,6 @@
+vehicle_id,frame_id,total_frames,global_time,local_x,local_y,global_x,global_y,v_length,v_width,v_class,v_vel,v_acc,lane_id,o_zone,d_zone,int_id,section_id,direction,movement,preceding,following,space_headway,time_headway,location,source_record,reason
+,,,,,,,,,,,,,,,,,,,,,,,,,1072894,Missing/nonfinite/invalid required trajectory values
+,,,,,,,,,,,,,,,,,,,,,,,,,1072895,Missing/nonfinite/invalid required trajectory values
+,,,,,,,,,,,,,,,,,,,,,,,,,1072896,Missing/nonfinite/invalid required trajectory values
+,,,,,,,,,,,,,,,,,,,,,,,,,1072897,Missing/nonfinite/invalid required trajectory values
+,,,,,,,,,,,,,,,,,,,,,,,,,1072898,Missing/nonfinite/invalid required trajectory values

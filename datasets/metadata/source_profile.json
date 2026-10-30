@@ -1,0 +1,77 @@
+{
+  "source": "C:\\Users\\srini\\Downloads\\export.csv",
+  "source_sha256": "ce01bce677c20500ce1303b74bb9f8171c2bf33683e836bc5bbdae2940cdbcc0",
+  "source_url": "https://catalog.data.gov/dataset/next-generation-simulation-ngsim-vehicle-trajectories-and-supporting-data",
+  "raw_rows": 1072897,
+  "valid_unique_rows": 1040452,
+  "quarantined_rows": 5,
+  "exact_duplicate_rows_removed": 32440,
+  "conflicting_key_rows": 0,
+  "key": [
+    "location",
+    "frame_time_origin_ms",
+    "vehicle_id",
+    "frame_id"
+  ],
+  "locations": {
+    "peachtree": 873887,
+    "us-101": 166565
+  },
+  "sessions": [
+    {
+      "location": "peachtree",
+      "frame_time_origin_ms": 1163018600,
+      "rows": 391646,
+      "vehicles": 1115,
+      "first_time": 1163019100,
+      "last_time": 1164039400
+    },
+    {
+      "location": "peachtree",
+      "frame_time_origin_ms": 1163030300,
+      "rows": 482241,
+      "vehicles": 1222,
+      "first_time": 1163030500,
+      "last_time": 1164063200
+    },
+    {
+      "location": "us-101",
+      "frame_time_origin_ms": 1118846978900,
+      "rows": 43884,
+      "vehicles": 2094,
+      "first_time": 1118847022000,
+      "last_time": 1118847932500
+    },
+    {
+      "location": "us-101",
+      "frame_time_origin_ms": 1118847842000,
+      "rows": 59682,
+      "vehicles": 1938,
+      "first_time": 1118847923100,
+      "last_time": 1118848842000
+    },
+    {
+      "location": "us-101",
+      "frame_time_origin_ms": 1118848757000,
+      "rows": 62999,
+      "vehicles": 1843,
+      "first_time": 1118848830200,
+      "last_time": 1118849752200
+    }
+  ],
+  "missing_optional_fields": {
+    "section_id": 166565,
+    "direction": 166565,
+    "movement": 166565
+  },
+  "invalid_lane_codes_for_straight_scene": 264515,
+  "peachtree_epoch_date_trusted": false,
+  "time_use": "relative milliseconds within explicit frame/time-origin group",
+  "units": {
+    "position": "feet",
+    "speed": "feet/second",
+    "acceleration": "feet/second^2",
+    "relative_time": "milliseconds"
+  },
+  "note": "Frame/time origins separate collection timelines; they are derived labels, not author subset identifiers."
+}

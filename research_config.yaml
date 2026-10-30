@@ -15,3 +15,16 @@ replan_seconds: 1.0
 # Disabled until the operator elects to relax unoccupied construction/markings;
 # road boundaries, signals and protected participants can never be relaxed.
 emergency_relax_infrastructure: false
+background_model: IDM_MOBIL
+idm:
+  desired_speed: 16.0
+  time_headway: 1.5
+  minimum_gap: 2.0
+  acceleration: 1.5
+  comfortable_braking: 2.0
+  exponent: 4.0
+mobil:
+  politeness: 0.3
+  threshold: 0.2
+  safe_braking: 4.0
+  cooldown: 3.0

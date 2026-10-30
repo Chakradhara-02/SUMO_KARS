@@ -74,12 +74,12 @@ def input_effect(model, steps):
 def _partition(geometry, grid):
     lo,_,hi,_ = geometry.bounds
     if hi-lo < 1e-12:
-        return {math.floor((lo+hi)/2/grid): geometry}
-    first,last = math.floor(lo/grid),math.ceil(hi/grid)-1
+        return {math.floor((lo+hi)/2/grid+.5): geometry}
+    first,last = math.floor(lo/grid+.5),math.ceil(hi/grid+.5)-1
     extent = max(abs(geometry.bounds[1]),abs(geometry.bounds[3]))+1
     cells = {}
     for index in range(first,last+1):
-        part = geometry.intersection(box(index*grid,-extent,(index+1)*grid,extent))
+        part = geometry.intersection(box((index-.5)*grid,-extent,(index+.5)*grid,extent))
         if not part.is_empty:
             cells[index] = part
     return cells
@@ -129,7 +129,7 @@ class SubReachableSet:
 
 
 class OfflineReachability:
-    schema = 1
+    schema = 2
 
     def __init__(self, dt, steps, grid, inputs, axes):
         self.dt,self.steps,self.grid,self.inputs,self.axes = dt,steps,grid,inputs,axes
@@ -145,7 +145,8 @@ class OfflineReachability:
         return cls(model.dt,steps,float(grid),model.inputs,axes)
 
     def _payload(self):
-        return {'schema':self.schema,'dt':self.dt,'steps':self.steps,'grid':self.grid,
+        return {'schema':self.schema,'position_grid':'cells centred on integer grid coordinates',
+                'dt':self.dt,'steps':self.steps,'grid':self.grid,
                 'inputs':{'lower':self.inputs.lower,'upper':self.inputs.upper},
                 'axes':[{'layers':[{str(k):mapping(v) for k,v in layer.items()} for layer in layers],
                          'transitions':links} for layers,links in self.axes]}
