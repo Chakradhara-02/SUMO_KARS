@@ -21,3 +21,7 @@ Limit: pairwise region transition feasibility does not guarantee a common contin
 ## Phase 3: semantic extraction
 
 research/knowledge.py implements explicit geometry-aware SPARQL rules on static + current named scene graphs. Six tests verify graph-only speed/shape changes, timed restrictions, phase schedules, protected participants, schema declarations and frame-history isolation. 34 cumulative tests passed in 1.77 s. No general OWL-DL classifier is run. Overlapping speed-zone extraction extends Algorithm 1 containment to partial overlap while preserving the zone shape for downstream intersection; this interpretation is explicit. End-to-end plan mutation acceptance is deferred until the research planner is connected.
+
+## Phase 4: Eq. 20-23
+
+research/restrictions.py checks geometric position intersection, active prohibited half-open time sets and prohibited velocity intervals (open lower endpoint for speed caps). Cells are rejected on any forbidden overlap, a conservative grid abstraction. Four direct category tests pass; combined boolean masks are verified in Phase 5. Endpoint/cap conventions are explicit reconstruction choices.
