@@ -25,3 +25,7 @@ research/knowledge.py implements explicit geometry-aware SPARQL rules on static 
 ## Phase 4: Eq. 20-23
 
 research/restrictions.py checks geometric position intersection, active prohibited half-open time sets and prohibited velocity intervals (open lower endpoint for speed caps). Cells are rejected on any forbidden overlap, a conservative grid abstraction. Four direct category tests pass; combined boolean masks are verified in Phase 5. Endpoint/cap conventions are explicit reconstruction choices.
+
+## Phase 5: Eq. 24-25 and backward viability
+
+research/adjustment.py uses explicit per-layer/per-category boolean masks and sparse Boolean transition multiplication. Backward terminal viability intersects the forward masks; failure retains no false viable prefix. Independent graph reachability, a targeted dead-end graph and static/semi-dynamic/dynamic restriction fixtures pass. This establishes graph path membership, not compatible continuous state witnesses; the trajectory solver must still check dynamics. 45 cumulative tests passed before splitting four direct predicate tests into a standalone Phase 4 module.

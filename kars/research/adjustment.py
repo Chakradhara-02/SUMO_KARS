@@ -1,0 +1,65 @@
+"""Eq. 20-25 with Boolean-semiring propagation and terminal viability."""
+from dataclasses import dataclass
+import networkx as nx
+import numpy as np
+from scipy.sparse import csr_matrix
+
+from .restrictions import KINDS, forbidden
+
+
+@dataclass
+class Adjustment:
+    graph: object
+    layers: list
+    prohibited: list
+    forward: list
+    viable: list
+    transitions: list
+    rejected: dict
+    failure: bool
+
+
+def adjust_reachable_set(raw,restrictions,allowed_region=None):
+    horizon=raw.graph['horizon'];root=raw.graph['root']
+    layers=[sorted(n for n in raw if raw.nodes[n]['layer']==k) for k in range(horizon+1)]
+    indices=[{n:i for i,n in enumerate(layer)} for layer in layers]
+    prohibited=[];rejected={};transitions=[]
+    for k,layer in enumerate(layers):
+        signals={kind:np.zeros(len(layer),dtype=bool) for kind in KINDS}
+        for index,node in enumerate(layer):
+            cell=raw.nodes[node]['cell'];time=raw.nodes[node]['time'];reasons=[]
+            for restriction in restrictions:
+                if forbidden(cell,time,restriction):
+                    signals[restriction.kind][index]=True;reasons.append(restriction.source)
+            if allowed_region is not None and not allowed_region.covers(cell.position):
+                signals['spatial'][index]=True;reasons.append('road boundary')
+            if reasons:rejected[node]=reasons
+        prohibited.append(signals)
+    for k in range(horizon):
+        edges=[(indices[k+1][v],indices[k][u]) for u,v in raw.edges if raw.nodes[u]['layer']==k]
+        rows,cols=zip(*edges) if edges else ([],[])
+        transitions.append(csr_matrix((np.ones(len(edges),dtype=bool),(rows,cols)),
+                                     shape=(len(layers[k+1]),len(layers[k])),dtype=bool))
+    forward=[]
+    for k,layer in enumerate(layers):
+        permitted=~np.logical_or.reduce(list(prohibited[k].values()))
+        r=np.array([n==root for n in layer]) if k==0 else np.asarray(transitions[k-1]@forward[k-1],dtype=bool)
+        forward.append(r & permitted)
+    viable=[v.copy() for v in forward]
+    for k in range(horizon-1,-1,-1):
+        viable[k] &= np.asarray(transitions[k].T@viable[k+1],dtype=bool)
+    keep={node for layer,mask in zip(layers,viable) for node,retained in zip(layer,mask) if retained}
+    graph=raw.subgraph(keep).copy()
+    return Adjustment(graph,layers,prohibited,forward,viable,transitions,rejected,
+                      root not in graph or not viable[-1].any())
+
+
+def assert_terminal_viability(adjustment):
+    graph=adjustment.graph;root=graph.graph['root'];horizon=graph.graph['horizon']
+    if not graph:return
+    if root not in graph:raise AssertionError('Retained graph has no initial state')
+    reachable=nx.descendants(graph,root)|{root}
+    terminals=[n for n in graph if graph.nodes[n]['layer']==horizon]
+    backward=set(terminals)
+    for terminal in terminals:backward.update(nx.ancestors(graph,terminal))
+    if set(graph)!=reachable or set(graph)!=backward:raise AssertionError('Retained dead end or disconnected state')
