@@ -52,3 +52,5 @@ Phase 3 checkpoint: separate research ontology contains all ten requested classe
 Phases 4-5 checkpoint: four geometric prohibited-set predicates, explicit boolean masks and sparse T propagation implemented. Every retained node is forward-reachable and has terminal continuation in tested fixtures; no horizon path yields an explicit failure and empty viable graph. This corrects the research branch rather than changing legacy historical results.
 
 Phase 6 checkpoint: physical geometry unions/components, temporal area graph and Eq. 26 maximum-area corridor implemented; four targeted tests pass.
+
+Phase 7 checkpoint: three numerical/geometry tests pass. Exact author weights, threshold and velocity-norm convention remain unspecified; the implementation requires explicit values and labels its interpretation. Downstream reconstruction uses these declared inputs and cannot claim exact numerical paper reproduction.

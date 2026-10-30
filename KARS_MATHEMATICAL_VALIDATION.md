@@ -33,3 +33,7 @@ research/adjustment.py uses explicit per-layer/per-category boolean masks and sp
 ## Phase 6: Section IV-A / Eq. 26
 
 research/corridors.py unions spatial sub-RS projections into topological connected components, preserves disjoint regions and builds a temporal area DAG from valid cell transitions. Corridor selection maximizes the actual physical-area sum. Four tests passed: 6 to 60 square metres area scaling, partition-invariance, disconnected/corner-touching components, component membership and exhaustive temporal-area path comparison. The area abstraction still requires the later cell-chain solve and dynamics validation.
+
+## Phase 7: Eq. 27 and merges (declared reconstruction)
+
+research/costs.py implements road-center distance, longitudinal extent ratio and center-velocity difference. Numerical alpha values and merge threshold are mandatory caller inputs because they are absent from the paper. Velocity difference uses an explicitly declared Euclidean norm; extent ratio is the positive ratio described in the prose. Exact author weighting/norm fidelity remains unresolved. Three tests pass: independently hand-calculated cost 10, threshold/adjacency/rectangle-only merging, and rejection of missing/invalid parameters. This is verified implementation of a declared interpretation, not fully verified author equivalence.
