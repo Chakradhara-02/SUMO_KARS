@@ -270,7 +270,12 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
             vehicles=collect(con,now);ego=next((v for v in vehicles if v.vehicle_id=='ego'),None)
             if ego is None:continue
             if not initialized:
-                con.vehicle.setSpeedMode('ego',31);con.vehicle.setLaneChangeMode('ego',512);initialized=True
+                con.vehicle.setSpeedMode('ego',31);con.vehicle.setLaneChangeMode('ego',512)
+                if gui:
+                    con.vehicle.setColor('ego',(0,200,255,255))
+                    for view in con.gui.getIDList():
+                        con.gui.trackVehicle(view,'ego');con.gui.setZoom(view,1200.)
+                initialized=True
             world.step(con,now,ego)
             if background:background.step(con,vehicles,now,dt)
             if profile.get('kind')=='lead_braking' and now>=profile['onset_seconds'] and 'research_brake' not in world.events:
