@@ -57,17 +57,30 @@ def drivable_areas(viable):
     return areas
 
 
+def ranked_corridors(areas):
+    """Maximal connected root-to-terminal area DAGs, retaining forks (Fig. 5).
+
+    Corridor candidates are weakly connected components after removing nodes
+    without an initial or terminal continuation. In a singleton-root scene this
+    usually yields one branching corridor. Choosing one chain belongs to the
+    subsequent Eq. 28 sub-corridor stage, not Eq. 26. This explicitly declares
+    the component interpretation where the paper supplies no grouping algorithm.
+    """
+    if not nx.is_directed_acyclic_graph(areas):raise ValueError('Temporal areas must be a DAG')
+    forward=set();backward=set()
+    ordered=list(nx.topological_sort(areas))
+    for n in ordered:
+        if areas.nodes[n]['layer']==0 or any(p in forward for p in areas.predecessors(n)):
+            forward.add(n)
+    for n in reversed(ordered):
+        if areas.nodes[n]['layer']==areas.graph['horizon'] or any(c in backward for c in areas.successors(n)):
+            backward.add(n)
+    viable=areas.subgraph(forward & backward)
+    candidates=[DrivingCorridor(tuple(areas.nodes[n]['area'] for n in ordered if n in component))
+                for component in nx.weakly_connected_components(viable)]
+    return sorted(candidates,key=lambda c:-c.score)
+
+
 def select_corridor(areas):
-    """Maximize the Eq. 26 area sum exactly on the temporal component DAG."""
-    score={};parent={}
-    for n in nx.topological_sort(areas):
-        area=areas.nodes[n]['area']
-        if area.step==0:score[n]=area.area
-        elif any(p in score for p in areas.predecessors(n)):
-            p=max((p for p in areas.predecessors(n) if p in score),key=lambda p:score[p])
-            score[n]=score[p]+area.area;parent[n]=p
-    terminal=[n for n in score if areas.nodes[n]['layer']==areas.graph['horizon']]
-    if not terminal:return None
-    n=max(terminal,key=lambda n:score[n]);chain=[n]
-    while chain[-1] in parent:chain.append(parent[chain[-1]])
-    return DrivingCorridor(tuple(areas.nodes[n]['area'] for n in reversed(chain)))
+    candidates=ranked_corridors(areas)
+    return candidates[0] if candidates else None

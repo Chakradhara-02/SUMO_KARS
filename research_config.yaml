@@ -14,6 +14,12 @@ trajectory_objective_reading: three_weights
 merge_threshold: 0.25
 replan_seconds: 1.0
 road_speed_limit: 16.0
+# Fig. 5b implementation details are not supplied by the authors.
+corridor_revision: true
+# Optional state-subset refinement; false preserves the Eq. 24-25 cell mode.
+continuous_viability: false
+continuous_viability_mode: bounds
+trajectory_solver: hybrid
 # Explicit engineering interpretation of the paper's situational assessment.
 # Disabled until the operator elects to relax unoccupied construction/markings;
 # road boundaries, signals and protected participants can never be relaxed.

@@ -167,12 +167,16 @@ def experiment_signal_state(profile,now,links,main_links=None):
 
 
 def _snapshot(plan,state,ego,kg):
-    nodes=list(plan.raw);identifier={n:i for i,n in enumerate(nodes)}
+    nodes=list(plan.raw)+[n for n in plan.adjustment.graph if n not in plan.raw]
+    identifier={n:i for i,n in enumerate(nodes)}
     def record(n):
-        data=plan.raw.nodes[n];cell=data['cell'];p=cell.position.centroid
-        return {'id':identifier[n],'x':p.x,'v':cell.longitudinal.centroid.y,'y':p.y,
-                'lane':max(0,min(2,int((p.y+9.6)/3.2))),'t':data['time'],'layer':data['layer'],
-                'valid':n in plan.adjustment.graph,'reasons':plan.adjustment.rejected.get(n,[])}
+        data=plan.adjustment.graph.nodes[n] if n in plan.adjustment.graph else plan.raw.nodes[n]
+        cell=data['cell'];x=cell.longitudinal.centroid;y=cell.lateral.centroid
+        return {'id':identifier[n],'x':x.x,'v':x.y,'y':y.x,'vy':y.y,
+                'lane':max(0,min(2,int((y.x+9.6)/3.2))),'t':data['time'],'layer':data['layer'],
+                'valid':n in plan.adjustment.graph,'reasons':plan.adjustment.rejected.get(n,[]),
+                'point_viability':('certified at planning instants' if plan.viability_diagnostics and plan.viability_diagnostics.get('all_states_certified')
+                                   else 'existential graph candidate; point continuation not certified')}
     raw=[record(n) for n in nodes];trajectory=None
     if plan.feasible:
         states=plan.trajectory.states
@@ -192,7 +196,10 @@ def _snapshot(plan,state,ego,kg):
         'triples':len(kg.static)+len(kg.dynamic),'research':{'method':'four-state geometric reconstruction',
         'timings_ms':plan.timings_ms,'reason':plan.reason,'corridor_area':plan.corridor.score if plan.corridor else None,
         'trajectory_objective':plan.trajectory.objective if plan.feasible else None,
-        'backward_viability':True,'offline_required':True,'relaxed_sources':plan.relaxed_sources,
+        'backward_viability':'graph' if not plan.viability_diagnostics else plan.viability_diagnostics.get('scope','refinement failed; no certificate'),
+        'continuous_viability':plan.viability_diagnostics,
+        'solver_diagnostics':plan.trajectory.solver_diagnostics if plan.trajectory else None,
+        'offline_required':True,'relaxed_sources':plan.relaxed_sources,
         'infrastructure_relaxation_would_trigger':plan.infrastructure_relaxation_would_trigger},
         'pipeline':{'query_used':True,'query':'\n'.join(kg.queries),'query_rows':[],
                     'rdf_groups':{},'static_triples':len(kg.static),'dynamic_triples':len(kg.dynamic)}}
@@ -203,7 +210,9 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
     config=settings(overrides);model=model_for(config)
     cache=Path(legacy_config.get('research_cache') or ROOT/'research_cache/pointmass.json')
     planner=ResearchPlanner(cache,model,config['steps'],config['grid'],CostWeights(*config['alpha']),
-                            TrajectoryWeights(*config['beta'],reading=config.get('trajectory_objective_reading','three_weights')),config['merge_threshold'],config.get('emergency_relax_infrastructure',False))
+                            TrajectoryWeights(*config['beta'],reading=config.get('trajectory_objective_reading','three_weights')),config['merge_threshold'],config.get('emergency_relax_infrastructure',False),
+                            corridor_revision=config.get('corridor_revision',True),continuous_viability=config.get('continuous_viability',False),
+                            trajectory_solver=config.get('trajectory_solver','hybrid'),continuous_viability_mode=config.get('continuous_viability_mode','bounds'))
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
     scenario=legacy_config.get('research_scenario','static')
     routes=prepare_routes(output,scenario,legacy_config.get('research_density',9));additional=prepare_additional(output)

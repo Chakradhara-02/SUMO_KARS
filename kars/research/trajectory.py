@@ -242,8 +242,20 @@ def optimize_trajectory(initial,regions,model,weights,restrictions=(),allowed=No
     lateral_hi=upper[lateral_rows]-free[lateral_rows]
     Y=effect[2::4,1::2]
     offset=free[2::4]-np.array([r.centroid.y for r in reference_regions])
-    lateral,lateral_diagnostics=solve_quadratic(Y.T@Y,Y.T@offset,lateral_matrix,lateral_lo,lateral_hi,
-        [(model.inputs.lower[1],model.inputs.upper[1])]*(count-1),u[1::2],mode=solver,constant=float(offset@offset))
+    zero_candidate=np.linalg.lstsq(Y,-offset,rcond=None)[0]
+    zero_cost=float(np.sum((Y@zero_candidate+offset)**2))
+    if (zero_cost<1e-12 and np.all(zero_candidate>=model.inputs.lower[1]) and np.all(zero_candidate<=model.inputs.upper[1])
+        and np.all(lateral_matrix@zero_candidate>=lateral_lo-1e-10)
+        and np.all(lateral_matrix@zero_candidate<=lateral_hi+1e-10)):
+        # Nonnegative squared error has a known lower bound of zero. QR/SVD
+        # on Y avoids ill-conditioned normal equations and spurious lateral
+        # velocity oscillations in an already feasible centerline solution.
+        lateral=zero_candidate
+        lateral_diagnostics={'solver':'zero-error least-squares tie-break','certified':True,
+                             'optimality_gap_upper_bound':zero_cost}
+    else:
+        lateral,lateral_diagnostics=solve_quadratic(Y.T@Y,Y.T@offset,lateral_matrix,lateral_lo,lateral_hi,
+            [(model.inputs.lower[1],model.inputs.upper[1])]*(count-1),u[1::2],mode=solver,constant=float(offset@offset))
     diagnostics['lateral_tiebreak']=lateral_diagnostics
     if lateral is not None:
         candidate=u.copy();candidate[1::2]=lateral
