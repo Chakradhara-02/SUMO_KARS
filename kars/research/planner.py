@@ -30,6 +30,7 @@ class ResearchPlan:
     timings_ms: dict
     reason: str
     relaxed_sources: tuple = ()
+    infrastructure_relaxation_would_trigger: bool = False
 
     @property
     def feasible(self):return self.trajectory is not None and self.trajectory.feasible
@@ -50,6 +51,7 @@ class ResearchPlanner:
         restrictions=run('knowledge',lambda:[configuration_space(r,length,width) for r in knowledge.restrictions()])
         raw=run('projection',lambda:self.offline.project(state,self.model.states))
         adjusted=run('adjustment',lambda:adjust_reachable_set(raw,restrictions,allowed_region))
+        would_trigger=adjusted.failure
         relaxed=()
         if adjusted.failure and self.emergency_relax_infrastructure:
             relaxed=tuple(r.source for r in restrictions if not r.protected and r.category in ('construction','LaneMarking'))
@@ -57,6 +59,7 @@ class ResearchPlanner:
             adjusted=run('emergency_adjustment',lambda:adjust_reachable_set(raw,restrictions,allowed_region))
         assert_terminal_viability(adjusted)
         result=ResearchPlan(raw,adjusted,None,None,None,restrictions,timings,'No terminal-viable reachable set',relaxed)
+        result.infrastructure_relaxation_would_trigger=would_trigger
         if adjusted.failure:return result
         areas=run('areas',lambda:drivable_areas(adjusted.graph))
         result.corridor=run('corridors',lambda:select_corridor(areas))

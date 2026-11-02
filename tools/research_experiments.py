@@ -9,7 +9,7 @@ if __name__=='__main__':
     parser.add_argument('--output',type=Path,default=Path('outputs/research_experiments'))
     parser.add_argument('--manifest-only',action='store_true')
     parser.add_argument('--conditions',nargs='+')
-    parser.add_argument('--duration',type=float,default=8.)
+    parser.add_argument('--duration',type=float,default=None,help='Explicit timeout override; default derives each condition budget from route traversal')
     parser.add_argument('--trials',type=int,default=15)
     args=parser.parse_args()
     if args.manifest_only:

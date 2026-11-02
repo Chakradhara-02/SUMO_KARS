@@ -1,6 +1,8 @@
 """Deterministic condition manifests; missing paper data are never fabricated."""
 from pathlib import Path
 import json
+import math
+import xml.etree.ElementTree as ET
 from kars.models import ROOT
 from kars.simulation import run_simulation
 from .sumo import prepare_offline,settings
@@ -30,7 +32,25 @@ def condition_manifest(trials=15):
             'author_parameters_recovered':False,'conditions':rows}
 
 
-def run_manifest(folder,ids=None,duration=8.,trials=15):
+def condition_duration(condition):
+    """Traversal at declared initial speed, 50% travel margin + 30 s stops.
+
+    This fixed budget is an experimental timeout, never a success definition.
+    Permanently blocked/red scenarios may still fail honestly at that timeout.
+    """
+    profile=condition['experiment'];kind=profile.get('kind')
+    routes=ET.parse(ROOT/'sumo/routes/traffic.rou.xml').getroot()
+    ego=routes.find("vehicle[@id='ego']")
+    network=ET.parse(ROOT/'sumo/network/road.net.xml').getroot()
+    edges=routes.find("route[@id='main']").get('edges').split()
+    length=sum(float(network.find(f"edge[@id='{edge}']/lane").get('length')) for edge in edges)
+    start=float(ego.get('departPos'));speed=float(ego.get('departSpeed'))
+    if kind=='static_speed':speed=15.
+    if kind in ('red_to_green','green_to_red','lead_braking'):start,speed=440.,10.
+    return math.ceil(max(0.,length-start)/speed*1.5+30.)
+
+
+def run_manifest(folder,ids=None,duration=None,trials=15):
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=True);manifest=condition_manifest(trials)
     (folder/'conditions.json').write_text(json.dumps(manifest,indent=2))
     requested=set(ids or []);known={row['id'] for row in manifest['conditions']}
@@ -40,12 +60,17 @@ def run_manifest(folder,ids=None,duration=8.,trials=15):
         if requested and condition['id'] not in requested:continue
         if condition['status']=='BLOCKED':
             results.append({'id':condition['id'],'status':'BLOCKED','reason':condition['blocker']});continue
-        overrides={'steps':condition['steps'],'experiment':condition['experiment']}
+        budget=float(duration) if duration is not None else condition_duration(condition)
+        if not math.isfinite(budget) or budget<=0:raise ValueError('Positive finite duration required')
+        condition['duration_seconds']=budget
+        condition['duration_policy']='explicit override' if duration is not None else 'route traversal at initial speed * 1.5 + 30 seconds'
+        overrides={'steps':condition['steps'],'experiment':condition['experiment'],'emergency_relax_infrastructure':False}
+        (folder/'conditions.json').write_text(json.dumps(manifest,indent=2))
         cache=folder/f'offline_{condition["steps"]}.json'
         if not cache.exists():prepare_offline(cache,overrides)
-        metrics=run_simulation(condition['scenario'],'research',condition['seed'],duration,output=folder/condition['id'],
+        metrics=run_simulation(condition['scenario'],'research',condition['seed'],budget,output=folder/condition['id'],
             make_plots=False,config_overrides={'research_cache':str(cache),'research_overrides':overrides})
-        results.append({'id':condition['id'],'status':'MEASURED_SYNTHETIC','metrics':metrics})
+        results.append({'id':condition['id'],'status':'MEASURED_SYNTHETIC','duration_seconds':budget,'metrics':metrics})
         (folder/'results.json').write_text(json.dumps(results,indent=2))
     (folder/'results.json').write_text(json.dumps(results,indent=2))
     (folder/'aggregate.json').write_text(json.dumps(aggregate_runs(results),indent=2))

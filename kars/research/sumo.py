@@ -108,9 +108,11 @@ def static_knowledge(config=None):
         if junction.get('type')=='traffic_light':
             lanes=[lane for lane in junction.get('incLanes','').split() if lane in known]
             if lanes:kg.add_intersection('intersection_'+junction.get('id'),lanes,junction.get('id'))
-    kg.add_speed_zone('road_limit',box(0,-10,1000,1),16.)
-    kg.add_speed_zone('speed_zone',box(650,-10,800,1),8.)
     profile=(config or {}).get('experiment',{})
+    # A scenario's posted limit must not be shadowed by a lower default rule.
+    road_cap=profile['cap_mps'] if profile.get('kind')=='static_speed' else (config or {}).get('road_speed_limit',16.)
+    kg.add_speed_zone('road_limit',box(0,-10,1000,1),road_cap)
+    kg.add_speed_zone('speed_zone',box(650,-10,800,1),8.)
     if profile.get('kind') not in ('red_to_green','green_to_red','lead_braking'):
         kg.add_crossing('pedestrian_crossing',box(420,-10,450,1),speed_limit=5.,speed_zone_name='crossing_advisory')
     if profile.get('kind')=='static_speed':
@@ -190,7 +192,8 @@ def _snapshot(plan,state,ego,kg):
         'triples':len(kg.static)+len(kg.dynamic),'research':{'method':'four-state geometric reconstruction',
         'timings_ms':plan.timings_ms,'reason':plan.reason,'corridor_area':plan.corridor.score if plan.corridor else None,
         'trajectory_objective':plan.trajectory.objective if plan.feasible else None,
-        'backward_viability':True,'offline_required':True,'relaxed_sources':plan.relaxed_sources},
+        'backward_viability':True,'offline_required':True,'relaxed_sources':plan.relaxed_sources,
+        'infrastructure_relaxation_would_trigger':plan.infrastructure_relaxation_would_trigger},
         'pipeline':{'query_used':True,'query':'\n'.join(kg.queries),'query_rows':[],
                     'rdf_groups':{},'static_triples':len(kg.static),'dynamic_triples':len(kg.dynamic)}}
 
@@ -345,6 +348,8 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
         'compliance_scope':'speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws'}
     metrics['background_model_commands']=len(background.records) if background else 0
     metrics['ngsim_derived']=ngsim is not None
+    metrics['infrastructure_relaxation_would_trigger_count']=sum(
+        bool(p['research'].get('infrastructure_relaxation_would_trigger',False)) for p in plans)
     metrics.update(outcome_flags(arrived,collisions,int(data.rule_violation.sum())))
     atomic_json(output/'metrics.json',metrics)
     return metrics

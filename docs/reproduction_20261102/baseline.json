@@ -1,0 +1,153 @@
+{
+  "static_speed_profiles": [
+    {
+      "nominal_kmh": 80,
+      "test_position": [
+        70,
+        -4.8
+      ],
+      "applicable": [
+        {
+          "source": "https://sumo-kars.local/research#experimental_speed_zone",
+          "cap_mps": 22.22222222222222
+        },
+        {
+          "source": "https://sumo-kars.local/research#road_limit",
+          "cap_mps": 16.0
+        }
+      ],
+      "effective_cap_mps": 16.0
+    },
+    {
+      "nominal_kmh": 60,
+      "test_position": [
+        70,
+        -4.8
+      ],
+      "applicable": [
+        {
+          "source": "https://sumo-kars.local/research#experimental_speed_zone",
+          "cap_mps": 16.666666666666668
+        },
+        {
+          "source": "https://sumo-kars.local/research#road_limit",
+          "cap_mps": 16.0
+        }
+      ],
+      "effective_cap_mps": 16.0
+    },
+    {
+      "nominal_kmh": 30,
+      "test_position": [
+        70,
+        -4.8
+      ],
+      "applicable": [
+        {
+          "source": "https://sumo-kars.local/research#experimental_speed_zone",
+          "cap_mps": 8.333333333333334
+        },
+        {
+          "source": "https://sumo-kars.local/research#road_limit",
+          "cap_mps": 16.0
+        }
+      ],
+      "effective_cap_mps": 8.333333333333334
+    }
+  ],
+  "construction_cases": [
+    {
+      "dimensions": [
+        6,
+        3
+      ],
+      "feasible": false,
+      "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+      "retained_nodes": 192,
+      "trajectory_residual": 8.242295734817162e-13
+    },
+    {
+      "dimensions": [
+        6,
+        4.5
+      ],
+      "feasible": false,
+      "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+      "retained_nodes": 192,
+      "trajectory_residual": 8.242295734817162e-13
+    },
+    {
+      "dimensions": [
+        6,
+        6
+      ],
+      "feasible": false,
+      "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+      "retained_nodes": 192,
+      "trajectory_residual": 8.242295734817162e-13
+    },
+    {
+      "dimensions": [
+        8,
+        3
+      ],
+      "feasible": false,
+      "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+      "retained_nodes": 192,
+      "trajectory_residual": 8.242295734817162e-13
+    },
+    {
+      "dimensions": [
+        8,
+        4.5
+      ],
+      "feasible": false,
+      "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+      "retained_nodes": 192,
+      "trajectory_residual": 8.242295734817162e-13
+    },
+    {
+      "dimensions": [
+        8,
+        6
+      ],
+      "feasible": false,
+      "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+      "retained_nodes": 192,
+      "trajectory_residual": 8.242295734817162e-13
+    },
+    {
+      "dimensions": [
+        10,
+        3
+      ],
+      "feasible": false,
+      "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+      "retained_nodes": 192,
+      "trajectory_residual": 8.242295734817162e-13
+    },
+    {
+      "dimensions": [
+        10,
+        4.5
+      ],
+      "feasible": false,
+      "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+      "retained_nodes": 192,
+      "trajectory_residual": 8.242295734817162e-13
+    },
+    {
+      "dimensions": [
+        10,
+        6
+      ],
+      "feasible": false,
+      "reason": "SQP/geometry validation failed: Positive directional derivative for linesearch",
+      "retained_nodes": 192,
+      "trajectory_residual": 8.242295734817162e-13
+    }
+  ],
+  "emergency_relax_default": false,
+  "manifest_signature": "(folder, ids=None, duration=8.0, trials=15)",
+  "aggregation_source": "def aggregate_runs(results):\n    # Blocked baseline conditions are not trials and must not enter a divisor.\n    measured=[r['metrics'] for r in results if 'metrics' in r]\n    return {'measured_trials':len(measured),\n            'collision_free_arrival_rate_percent':success_rate(m['success'] for m in measured),\n            'compliant_success_rate_percent':success_rate(m['compliant_success'] for m in measured),\n            'note':'Duration-limited non-arrivals count as unsuccessful; empty/blocked-only denominator is undefined, not zero.'}\n"
+}

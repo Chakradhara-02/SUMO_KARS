@@ -1,0 +1,101 @@
+{
+  "seed": 1211,
+  "before": [
+    {
+      "nominal_kmh": 80,
+      "test_position": [
+        70,
+        -4.8
+      ],
+      "applicable": [
+        {
+          "source": "https://sumo-kars.local/research#experimental_speed_zone",
+          "cap_mps": 22.22222222222222
+        },
+        {
+          "source": "https://sumo-kars.local/research#road_limit",
+          "cap_mps": 16.0
+        }
+      ],
+      "effective_cap_mps": 16.0
+    },
+    {
+      "nominal_kmh": 60,
+      "test_position": [
+        70,
+        -4.8
+      ],
+      "applicable": [
+        {
+          "source": "https://sumo-kars.local/research#experimental_speed_zone",
+          "cap_mps": 16.666666666666668
+        },
+        {
+          "source": "https://sumo-kars.local/research#road_limit",
+          "cap_mps": 16.0
+        }
+      ],
+      "effective_cap_mps": 16.0
+    },
+    {
+      "nominal_kmh": 30,
+      "test_position": [
+        70,
+        -4.8
+      ],
+      "applicable": [
+        {
+          "source": "https://sumo-kars.local/research#experimental_speed_zone",
+          "cap_mps": 8.333333333333334
+        },
+        {
+          "source": "https://sumo-kars.local/research#road_limit",
+          "cap_mps": 16.0
+        }
+      ],
+      "effective_cap_mps": 8.333333333333334
+    }
+  ],
+  "after": [
+    {
+      "profile_kmh": 80,
+      "effective_cap_mps": 22.22222222222222
+    },
+    {
+      "profile_kmh": 60,
+      "effective_cap_mps": 16.666666666666668
+    },
+    {
+      "profile_kmh": 30,
+      "effective_cap_mps": 8.333333333333334
+    }
+  ],
+  "durations_seconds": {
+    "static_80kmh": 128,
+    "static_60kmh": 128,
+    "static_30kmh": 128,
+    "construction_small_1": 214,
+    "construction_medium_1": 214,
+    "red_to_green_1s": 113,
+    "red_to_green_2s": 113,
+    "red_to_green_3s": 113,
+    "red_to_green_4s": 113,
+    "red_to_green_5s": 113,
+    "red_to_green_6s": 113,
+    "green_to_red_1s": 113,
+    "green_to_red_2s": 113,
+    "green_to_red_3s": 113,
+    "green_to_red_4s": 113,
+    "lead_braking_1s": 113,
+    "lead_braking_2s": 113,
+    "lead_braking_3s": 113,
+    "lead_braking_4s": 113
+  },
+  "baseline_emergency_relax_default": false,
+  "baseline_run_manifest_signature": "(folder, ids=None, duration=8.0, trials=15)",
+  "tests": {
+    "command": "python -m pytest tests/test_research_campaign_guards.py -q",
+    "passed": 5
+  },
+  "aggregate_findings": "Confirmed pooled rates; no confidence intervals, planning percentiles or minimum-clearance aggregation. Fix deferred to Stage 4."
+}
