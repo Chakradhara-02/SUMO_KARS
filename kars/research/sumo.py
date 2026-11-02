@@ -30,6 +30,7 @@ from .trajectory import TrajectoryWeights
 from .planner import ResearchPlanner
 from .traffic_models import IDMParameters,IDMMOBILController
 from .metrics import sample_metrics
+from .restrictions import restriction_at
 
 
 def settings(overrides=None):
@@ -68,25 +69,27 @@ def outcome_flags(arrived,collisions,rule_samples):
             'compliant_success':int(bool(arrived) and collisions==0 and rule_samples==0)}
 
 
-def supported_rule_violation(state,length,width,restrictions,previous=None,previous_restrictions=()):
+def supported_rule_violation(state,length,width,restrictions,previous=None,previous_restrictions=(),
+                             road_bounds=(0,-9.6,1000,0),speed_tolerance=.5):
     footprint=box(state.x-length,state.y-width/2,state.x,state.y+width/2)
-    if not box(0,-9.6,1000,0).covers(footprint):return True
-    for r in restrictions:
+    if not box(*road_bounds).covers(footprint):return True
+    for original in restrictions:
+        r=restriction_at(original,state.time)
         if r.active and not r.active[0]<=state.time<r.active[1]:continue
         if r.prohibited_velocity:
-            if r.region.covers(Point(state.x,state.y)) and state.vx>r.prohibited_velocity[0]+.5:return True
-        elif r.category in ('LaneMarking','construction','accident','RoadBlock') and footprint.intersects(r.region):return True
+            if r.region.covers(Point(state.x,state.y)) and state.vx>r.prohibited_velocity[0]+speed_tolerance:return True
+        elif r.category in ('LaneMarking','construction','accident','RoadBlock','Pedestrian') and footprint.intersects(r.region):return True
     if previous is not None:
         segment=LineString([(previous.x,previous.y),(state.x,state.y)])
         for r in previous_restrictions:
             if r.category=='TrafficLightStopArea' and segment.intersects(r.region):
-                if r.active and previous.time<r.active[1] and state.time>=r.active[0] and max(previous.vx,state.vx)>.5:return True
+                if r.active and previous.time<r.active[1] and state.time>=r.active[0] and max(previous.vx,state.vx)>speed_tolerance:return True
     return False
 
 
 def static_knowledge(config=None):
     kg=ResearchKnowledge()
-    root=ET.parse(ROOT/'sumo/network/road.net.xml').getroot()
+    config=config or {};root=ET.parse(config.get('network_file',ROOT/'sumo/network/road.net.xml')).getroot()
     for edge in root.findall('edge'):
         if edge.get('id') not in ('in','out'):continue
         for lane in edge.findall('lane'):
@@ -111,14 +114,21 @@ def static_knowledge(config=None):
     profile=(config or {}).get('experiment',{})
     # A scenario's posted limit must not be shadowed by a lower default rule.
     road_cap=profile['cap_mps'] if profile.get('kind')=='static_speed' else (config or {}).get('road_speed_limit',16.)
-    kg.add_speed_zone('road_limit',box(0,-10,1000,1),road_cap)
-    kg.add_speed_zone('speed_zone',box(650,-10,800,1),8.)
-    if profile.get('kind') not in ('red_to_green','green_to_red','lead_braking'):
-        kg.add_crossing('pedestrian_crossing',box(420,-10,450,1),speed_limit=5.,speed_zone_name='crossing_advisory')
+    low=config.get('road_ymin',-9.6)-.4
+    kg.add_speed_zone('road_limit',box(0,low,1000,1),road_cap)
+    if not config.get('paper_scenario'):kg.add_speed_zone('speed_zone',box(650,low,800,1),8.)
+    if profile.get('kind') not in ('red_to_green','green_to_red','lead_braking') and not (config.get('paper_scenario') and profile.get('kind')=='construction'):
+        cap=profile['cap_mps'] if config.get('paper_scenario') and profile.get('kind')=='static_speed' else 5.
+        kg.add_crossing('pedestrian_crossing',box(420,low,450,1),speed_limit=cap,speed_zone_name='crossing_advisory')
+        if config.get('paper_scenario') and profile.get('kind')=='static_speed':
+            kg.add_speed_zone('crossing_advisory',box(420,low,450,1),cap,
+                              source_value=round(cap*3.6),source_unit='km/h')
     if profile.get('kind')=='static_speed':
         kg.add_speed_zone('experimental_speed_zone',box(50,-10,100,1),profile['cap_mps'],
                           source_value=round(profile['cap_mps']*3.6),source_unit='km/h')
-    for i,y in enumerate([-6.4,-3.2]):kg.add_obstacle('solid_marking_'+str(i),box(80,y-.001,140,y+.001),category='marking',dynamic=False)
+    markings=[] if config.get('paper_scenario') and profile.get('kind')!='static_speed' else (
+        [(360,480,-6.4)] if config.get('paper_scenario') else [(80,140,-6.4),(80,140,-3.2)])
+    for i,(begin,end,y) in enumerate(markings):kg.add_obstacle('solid_marking_'+str(i),box(begin,y-.001,end,y+.001),category='marking',dynamic=False)
     return kg
 
 
@@ -130,15 +140,34 @@ def observe_knowledge(kg,connection,vehicles,ego,now,config,scenario):
             continue
         kg.add_vehicle(vehicle.vehicle_id,frame.observe(vehicle,now),vehicle.length,vehicle.width,
                        config['steps'],config['dt'])
-    if scenario in ('semi_dynamic','demo','iot_delay'):
+    if config.get('paper_construction'):
+        for area in config['paper_construction']:
+            x,y=area['center'];length,width=area['length'],area['width']
+            kg.add_obstacle(area['name']+'_area',box(x-length/2,y-width/2,x+length/2,y+width/2),category='construction')
+    elif scenario in ('semi_dynamic','demo','iot_delay'):
         profile=config.get('experiment',{})
         length=profile.get('length',35);width=profile.get('width',3.2)
         kg.add_obstacle('construction',box(315-length,-8-width/2,315,-8+width/2),category='construction')
         if now>=10:kg.add_obstacle('temporary_works',box(390-profile.get('length',30),-4.8-width/2,390,-4.8+width/2),(10,80))
+    if config.get('pedestrian_standin'):
+        from .stage2 import pedestrian_state
+        ped=pedestrian_state(config,now)
+        if ped:
+            size=ped['size']/2
+            kg.add_obstacle('crosswalk_vru_standin',box(ped['x']-size,ped['y']-size,ped['x']+size,ped['y']+size),ped['active'],'pedestrian')
+            from .knowledge import K
+            from rdflib import Literal
+            for prop,value in ((K.velocityX,ped['vx']),(K.velocityY,ped['vy']),(K.referenceTime,now)):
+                kg.dynamic.add((K.crosswalk_vru_standin,prop,Literal(value)))
     tls=connection.vehicle.getNextTLS('ego')
     if tls and tls[0][2]>=0:
         name,link,distance,color=tls[0]
         profile=config.get('experiment',{})
+        if config.get('paper_scenario') and profile.get('kind') not in ('red_to_green','green_to_red'):
+            stop=ego.x+distance-1
+            kg.add_signal(name,box(stop,config.get('road_ymin',-9.6)-.4,stop+.1,1),color,
+                          [(now,now+config['steps']*config['dt']+1,'G')])
+            return
         if profile.get('kind') in ('red_to_green','green_to_red'):
             switch=profile['switch_seconds'];before,after=('r','G') if profile['kind']=='red_to_green' else ('G','r')
             schedule=[]
@@ -159,21 +188,25 @@ def observe_knowledge(kg,connection,vehicles,ego,now,config,scenario):
 
 
 def experiment_signal_state(profile,now,links,main_links=None):
-    if profile.get('kind') not in ('red_to_green','green_to_red','lead_braking'):return None
-    green=True if profile['kind']=='lead_braking' else (now>=profile['switch_seconds']) if profile['kind']=='red_to_green' else (now<profile['switch_seconds'])
+    kind=profile.get('kind')
+    controlled_static=profile.get('paper_scenario') and kind in ('static_speed','construction','crosswalk_vru')
+    if kind not in ('red_to_green','green_to_red','lead_braking') and not controlled_static:return None
+    green=True if kind=='lead_braking' or controlled_static else (now>=profile['switch_seconds']) if kind=='red_to_green' else (now<profile['switch_seconds'])
     # Synthetic controlled main movement; conflicting movements stay red.
     indices=set(main_links if main_links is not None else range(min(2,links)))
     return ''.join('G' if green and i in indices else 'r' for i in range(links))
 
 
-def _snapshot(plan,state,ego,kg):
-    nodes=list(plan.raw)+[n for n in plan.adjustment.graph if n not in plan.raw]
+def _snapshot(plan,state,ego,kg,record_graphs=True,road=None):
+    low,width,lanes=road or (-9.6,3.2,3)
+    lane_of=lambda y:max(0,min(lanes-1,int((y-low)/width)))
+    nodes=(list(plan.raw)+[n for n in plan.adjustment.graph if n not in plan.raw]) if record_graphs else list(dict.fromkeys(plan.search.chain if plan.search else []))
     identifier={n:i for i,n in enumerate(nodes)}
     def record(n):
         data=plan.adjustment.graph.nodes[n] if n in plan.adjustment.graph else plan.raw.nodes[n]
         cell=data['cell'];x=cell.longitudinal.centroid;y=cell.lateral.centroid
         return {'id':identifier[n],'x':x.x,'v':x.y,'y':y.x,'vy':y.y,
-                'lane':max(0,min(2,int((y.x+9.6)/3.2))),'t':data['time'],'layer':data['layer'],
+                'lane':lane_of(y.x),'t':data['time'],'layer':data['layer'],
                 'valid':n in plan.adjustment.graph,'reasons':plan.adjustment.rejected.get(n,[]),
                 'point_viability':('certified at planning instants' if plan.viability_diagnostics and plan.viability_diagnostics.get('all_states_certified')
                                    else 'existential graph candidate; point continuation not certified')}
@@ -182,17 +215,19 @@ def _snapshot(plan,state,ego,kg):
         states=plan.trajectory.states
         trajectory={'time':[s.time for s in states],'x':[s.x for s in states],'y':[s.y for s in states],
             'world_y':[s.y for s in states],'velocity':[s.vx for s in states],
-            'lane':[max(0,min(2,int((s.y+9.6)/3.2))) for s in states],
+            'lane':[lane_of(s.y) for s in states],
             'acceleration':[*plan.trajectory.controls[:,0],plan.trajectory.controls[-1,0]],'optimized':True}
     return {'time':state.time,'plan_time':state.time,'ego':ego.record(),'raw':raw,
         'adjusted':[r for r in raw if r['valid']],
-        'edges':[(identifier[a],identifier[b]) for a,b in plan.adjustment.graph.edges],
+        'edges':[(identifier[a],identifier[b]) for a,b in plan.adjustment.graph.edges] if record_graphs else [],
         'chain':[identifier[n] for n in plan.search.chain] if plan.search else [],'trajectory':trajectory,
         'candidates':[],'selected_lane':trajectory['lane'][-1] if trajectory else ego.lane,
         'diagnostics':{'raw_nodes':len(plan.raw),'feasible_nodes':len(plan.adjustment.graph),
                        'solver':'Geometric DP + joint-dynamics SQP','timings_ms':plan.timings_ms},
         'emergency':not plan.feasible,'emergency_reason':plan.reason if not plan.feasible else '',
-        'constraints':[{'kind':r.kind,'source':r.source,'shape':r.region.wkt} for r in plan.restrictions],
+        'constraints':[{'kind':r.kind,'source':r.source,'shape':r.region.wkt,'category':r.category,'protected':r.protected,
+                        'active':r.active,'motion':r.motion,'reference_time':r.reference_time,
+                        'prohibited_velocity':[v if math.isfinite(v) else str(v) for v in r.prohibited_velocity] if r.prohibited_velocity else None} for r in plan.restrictions],
         'triples':len(kg.static)+len(kg.dynamic),'research':{'method':'four-state geometric reconstruction',
         'timings_ms':plan.timings_ms,'reason':plan.reason,'corridor_area':plan.corridor.score if plan.corridor else None,
         'trajectory_objective':plan.trajectory.objective if plan.feasible else None,
@@ -214,6 +249,10 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
                             corridor_revision=config.get('corridor_revision',True),continuous_viability=config.get('continuous_viability',False),
                             trajectory_solver=config.get('trajectory_solver','hybrid'),continuous_viability_mode=config.get('continuous_viability_mode','bounds'))
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
+    net=Path(config.get('network_file',ROOT/'sumo/network/road.net.xml'))
+    lanes=config.get('road_lanes',3);lane_width=config.get('lane_width',3.2)
+    road_low=config.get('road_ymin',-9.6);road_high=config.get('road_ymax',0.)
+    road_center=config.get('road_center_y',-4.8)
     scenario=legacy_config.get('research_scenario','static')
     routes=prepare_routes(output,scenario,legacy_config.get('research_density',9));additional=prepare_additional(output)
     tree=ET.parse(routes);car=tree.getroot().find("vType[@id='car']");car.set('laneChangeModel','SL2015')
@@ -235,17 +274,33 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
     ngsim=None
     if config.get('ngsim_scene_dir'):
         from .ngsim import initialize_sumo_routes
-        ngsim=initialize_sumo_routes(config['ngsim_scene_dir'],tree,config['idm'])
+        ngsim=initialize_sumo_routes(config['ngsim_scene_dir'],tree,config['idm'],lanes=lanes,lane_width=lane_width,
+            ego_target_lane=config.get('ego_target_lane'),longitudinal_offset=config.get('scene_translation_x',0.),
+            network_file=net if config.get('paper_scenario') else None)
+    if config.get('paper_construction'):
+        from .stage2 import add_construction_actors
+        add_construction_actors(tree,config['paper_construction'],lanes,lane_width)
+    if profile.get('kind')=='lead_braking' and config.get('paper_scenario'):
+        ego_node=tree.getroot().find("vehicle[@id='ego']");start=float(ego_node.get('departPos'))
+        # Explicit added exogenous actor; other observed traffic retains IDM/MOBIL.
+        if tree.getroot().find("vehicle[@id='lead']") is None:
+            ET.SubElement(tree.getroot(),'vehicle',id='lead',type=ego_node.get('type'),route='main',depart='0',
+                departPos=str(start+35),departLane=ego_node.get('departLane'),departSpeed=ego_node.get('departSpeed'))
     tree.write(routes)
     dt=min(config['dt'],legacy_config['simulation_dt']);label='research_'+str(time.time_ns())
-    traci.start([binary('sumo-gui' if gui else 'sumo'),'-c',str(ROOT/'sumo/configs/demo.sumocfg'),
+    traci.start([binary('sumo-gui' if gui else 'sumo'),'-c',str(ROOT/'sumo/configs/demo.sumocfg'),'--net-file',str(net),
         '--route-files',str(routes),'--additional-files',str(additional),'--seed',str(seed),
         '--end',str(duration),'--step-length',str(dt),'--lateral-resolution','0.2',
         '--no-step-log','true','--duration-log.disable','true',
         '--tripinfo-output',str(output/'tripinfo.xml'),'--start','--quit-on-end'],label=label)
     con=traci.getConnection(label);kg=static_knowledge(config);frame=RoadFrame()
     world=ScenarioWorld('static' if profile.get('kind')=='lead_braking' else scenario,legacy_config,{})
-    background=IDMMOBILController(IDMParameters(**config['idm']),**config['mobil']) if config.get('background_model')=='IDM_MOBIL' else None
+    background=IDMMOBILController(IDMParameters(**config['idm']),**config['mobil'],
+        crosswalk_speed=(profile.get('cap_mps',5.) if profile.get('kind')=='static_speed' else
+                        5. if not config.get('paper_scenario') or profile.get('kind')=='crosswalk_vru' else None),
+        road_cap=profile.get('cap_mps') if config.get('paper_scenario') else None,
+        paper_markings=config.get('paper_scenario',False),construction=bool(config.get('paper_construction')),
+        lateral_occupancy=config.get('paper_scenario',False),paper_solid_boundary=profile.get('kind')=='static_speed') if config.get('background_model')=='IDM_MOBIL' else None
     if profile.get('kind')=='static_speed':
         for lane in con.lane.getIDList():
             if lane.startswith(('in_','out_')):con.lane.setMaxSpeed(lane,22.2222222222)
@@ -257,7 +312,7 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
         dependencies={name:importlib.metadata.version(name) for name in ['numpy','scipy','shapely','rdflib','traci']},
         input_hashes={name:hashlib.sha256(p.read_bytes()).hexdigest() for name,p in {
             'offline_cache':cache,'research_config':ROOT/'research_config.yaml','routes':routes,'environment':additional,
-            'network':ROOT/'sumo/network/road.net.xml','ontology':ROOT/'knowledge_graph/ontology/research.ttl'}.items()})
+            'network':net,'ontology':ROOT/'knowledge_graph/ontology/research.ttl'}.items()})
     atomic_json(output/'manifest.json',manifest)
     if ngsim:
         manifest['ngsim']=ngsim;atomic_json(output/'manifest.json',manifest)
@@ -289,7 +344,14 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
                         con.gui.trackVehicle(view,'ego');con.gui.setZoom(view,1200.)
                 initialized=True
             world.step(con,now,ego)
-            if background:background.step(con,vehicles,now,dt)
+            from .stage2 import pedestrian_state
+            ped=pedestrian_state(config,now)
+            if background:background.step(con,vehicles,now,dt,external_obstacles=[ped] if ped else [])
+            if config.get('pedestrian_standin'):
+                if ped and 'crosswalk_vru_standin' not in con.poi.getIDList():
+                    con.poi.add('crosswalk_vru_standin',ped['x'],ped['y'],(255,140,20,255),poiType='documented pedestrian stand-in')
+                elif ped:con.poi.setPosition('crosswalk_vru_standin',ped['x'],ped['y'])
+                elif 'crosswalk_vru_standin' in con.poi.getIDList():con.poi.remove('crosswalk_vru_standin')
             if profile.get('kind')=='lead_braking' and now>=profile['onset_seconds'] and 'research_brake' not in world.events:
                 if 'lead' in con.vehicle.getIDList():
                     con.vehicle.slowDown('lead',0.,2.);world.events['research_brake']=now
@@ -298,9 +360,12 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
             state=frame.observe(ego,now)
             planned=now-last_plan>=config['replan_seconds']-1e-8
             if planned:
-                active=planner.plan(state,kg,box(ego.length,-9.6+ego.width/2,1000,-ego.width/2),
-                    LineString([(-100,-4.8),(1100,-4.8)]),ego.length,ego.width)
-                last_plan=now;snapshot=_snapshot(active,state,ego,kg)
+                active=planner.plan(state,kg,box(ego.length,road_low+ego.width/2,1000,road_high-ego.width/2),
+                    LineString([(-100,road_center),(1100,road_center)]),ego.length,ego.width)
+                last_plan=now;snapshot=_snapshot(active,state,ego,kg,config.get('record_reachable_graphs',True),(road_low,lane_width,lanes))
+                from collections import Counter
+                snapshot['research']['rejected_by_source']=dict(Counter(reason for reasons in active.adjustment.rejected.values() for reason in reasons))
+                snapshot['research']['graph_recording']='full' if config.get('record_reachable_graphs',True) else 'selected_chain_only'
                 snapshot['research']['rdf_generation_ms']=rdf_ms;plans.append(snapshot)
             fallback=active is None or not active.feasible
             if fallback:
@@ -312,11 +377,14 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
             con.vehicle.setSpeed('ego',float(target_speed))
             if abs(offset)>.005 and ego.road_id in ('in','out'):con.vehicle.changeSublane('ego',float(offset))
             semantic=kg.restrictions()
-            violation=supported_rule_violation(state,ego.length,ego.width,semantic,previous_state,previous_restrictions)
+            violation=supported_rule_violation(state,ego.length,ego.width,semantic,previous_state,previous_restrictions,
+                (0,road_low,1000,road_high),config.get('rule_speed_tolerance',.5))
             previous_state=state;previous_restrictions=semantic
             rows.append({**ego.record(),'distance':con.vehicle.getDistance('ego'),'rule_violation':int(violation),
                 'planner_feasible':int(not fallback),'controller_fallback':int(fallback),'planned':int(planned),
                 'command_speed':target_speed,'command_lateral_offset':offset,
+                'pedestrian_active':int(ped is not None),'pedestrian_x':ped['x'] if ped else None,
+                'pedestrian_y':ped['y'] if ped else None,
                 'execution_deviation':int(previous_command is not None and abs(ego.speed-previous_command)>.5),
                 'cycle_seconds':time.perf_counter()-begin})
             previous_command=target_speed;traffic.extend(v.record() for v in vehicles)

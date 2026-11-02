@@ -135,7 +135,8 @@ def save_window(data,manifest,folder):
     (folder/'selection.json').write_text(json.dumps(manifest,indent=2,allow_nan=False))
 
 
-def initialize_sumo_routes(folder,tree,idm_parameters):
+def initialize_sumo_routes(folder,tree,idm_parameters,*,lanes=3,lane_width=3.2,ego_target_lane=None,
+                           longitudinal_offset=0.,network_file=None):
     """Seed the existing three-lane straight SUMO road from a pinned snapshot.
 
     This is a declared reconstructed-road experiment, not an original NGSIM map
@@ -152,18 +153,29 @@ def initialize_sumo_routes(folder,tree,idm_parameters):
     if len(ego)!=1:raise ValueError('NGSIM initial ego snapshot is missing or ambiguous')
     raw_ego_lane=int(ego.lane_id.iloc[0])
     if not 1<=raw_ego_lane<=3:raise ValueError('Three-lane adapter does not support the selected ego lane')
-    target_ego_lane=3-raw_ego_lane;ego_center=-9.6+1.6+target_ego_lane*3.2
+    target_ego_lane=3-raw_ego_lane if ego_target_lane is None else ego_target_lane
+    ego_center=-lanes*lane_width+lane_width/2+target_ego_lane*lane_width
+    segments=None
+    if network_file:
+        network=ET.parse(network_file).getroot();segments=[]
+        for edge_index,edge_id in enumerate(('in','out')):
+            lane=network.find(f"edge[@id='{edge_id}']/lane")
+            points=[[float(v) for v in p.split(',')] for p in lane.get('shape').split()]
+            segments.append((edge_index,points[0][0],points[-1][0]))
     root=tree.getroot()
     for node in list(root):
         if node.tag in ('vehicle','flow'):root.remove(node)
     included=[];excluded=[]
     for row in initial.sort_values('vehicle_id').itertuples():
         vehicle=int(row.vehicle_id);raw_lane=int(row.lane_id);reason=None
-        lane=3-raw_lane;lane_center=-9.6+1.6+lane*3.2
+        lane=target_ego_lane+raw_ego_lane-raw_lane
+        lane_center=-lanes*lane_width+lane_width/2+lane*lane_width
         lateral=float(row.y_m)+ego_center-lane_center
-        if not 1<=raw_lane<=3:reason='unsupported source lane for three-lane reconstruction'
-        elif not float(row.length_m)+2<=row.x_m<=485:reason='source position outside initialization segment'
-        elif abs(lateral)>(3.2-float(row.width_m))/2+1e-8:reason='source lateral position does not fit reconstructed lane'
+        x=float(row.x_m)+longitudinal_offset
+        segment=next(((i,left,right) for i,left,right in segments if left+float(row.length_m)+2<=x<=right),None) if segments else None
+        if not 0<=lane<lanes:reason='unsupported source lane for reconstructed lane mapping'
+        elif (segments is not None and segment is None) or (segments is None and not float(row.length_m)+2<=x<=485):reason='source position outside initialization segment or inside junction'
+        elif abs(lateral)>(lane_width-float(row.width_m))/2+1e-8:reason='source lateral position does not fit reconstructed lane'
         if reason:
             if vehicle==ego_id:raise ValueError(reason)
             excluded.append({'vehicle_id':vehicle,'reason':reason});continue
@@ -174,12 +186,15 @@ def initialize_sumo_routes(folder,tree,idm_parameters):
             'tau':str(idm_parameters['time_headway']),'minGap':str(idm_parameters['minimum_gap']),
             'maxSpeed':str(max(idm_parameters['desired_speed'],float(row.speed_mps))),'sigma':'0'}
         root.insert(0,ET.Element('vType',attributes))
-        ET.SubElement(root,'vehicle',id=name,type=type_id,route='main',depart='0',departLane=str(lane),
-                      departPos=str(row.x_m),departPosLat=str(lateral),departSpeed=str(row.speed_mps))
-        included.append({'source_vehicle':vehicle,'sumo_vehicle':name,'x_m':row.x_m,'y_m':row.y_m+ego_center,
+        attributes=dict(id=name,type=type_id,route='main',depart='0',departLane=str(lane),
+                      departPos=str(x-segment[1] if segment else x),departPosLat=str(lateral),departSpeed=str(row.speed_mps))
+        if segment:attributes['departEdge']=str(segment[0])
+        ET.SubElement(root,'vehicle',**attributes)
+        included.append({'source_vehicle':vehicle,'sumo_vehicle':name,'x_m':x,'y_m':row.y_m+ego_center,
                          'speed_mps':row.speed_mps,'length_m':row.length_m,'width_m':row.width_m})
     return {'source_sha256':manifest['source_sha256'],'selection':manifest['selection'],
         'included':included,'excluded':excluded,'initial_measured_vy':manifest['initial_state']['vy'],
         'initial_sumo_vy':0.,'raw_hash_verified':source.exists(),
         'mode':'NGSIM-derived initial conditions; reconstructed three-lane road; IDM/MOBIL evolution, not replay',
-        'exact_author_subset':False}
+        'exact_author_subset':False,'rigid_longitudinal_translation_m':longitudinal_offset,
+        'road_lanes':lanes,'lane_width_m':lane_width,'ego_target_lane':target_ego_lane}
