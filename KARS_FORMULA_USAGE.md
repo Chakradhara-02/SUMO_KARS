@@ -1,5 +1,13 @@
 # Which paper equations does this implementation use?
 
+Current checkpoint: [Stage 1 reconstruction report](docs/reproduction_20261102/STAGE1.md).
+That measured report supersedes the earlier corridor/solver limitations below:
+branching candidates, switchable corridor revision, an optional viability
+prepass, and independently checked SQP/QP solves are now implemented. The
+equation table describes usage, not exact author equivalence. Stages 2-6 and
+matched experiment results remain pending; the earlier source line numbers
+refer to the original formula-verification checkpoint.
+
 Scope: the experimental **research** algorithm on research-reproduction. City/legacy `kars`, `rs` and `astar` have different models; this table does not certify them. Select `--algorithm research` to execute this pipeline.
 
 **Before this fix: not all 31 equations were fully wired.** Most numerical equations already ran, but several ontology classes had incomplete instance relationships, only the prose reading of Eq. 29 was available, initial-set support was singleton-only, and trial success percentages were not aggregated. The changes below address those executable gaps without fabricating missing map data or author parameters.

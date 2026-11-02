@@ -1,5 +1,11 @@
 # KARS performance, verification probes and sensitivity follow-up
 
+Current checkpoint: [Stage 1 reconstruction report](docs/reproduction_20261102/STAGE1.md).
+It records the measured solver fixes, optional viability refinement and
+remaining limits. The findings below are the earlier follow-up record, not a
+claim that the latest code retains every original defect or reproduces the
+paper's full experiment matrix.
+
 Historical measurement snapshot at e1de06f. Subsequent formula and semantic
 corrections are described in KARS_FORMULA_USAGE.md; the timings and equivalence
 claims below refer to their captured source hashes, not the later code.

@@ -1,0 +1,174 @@
+{
+  "seed": 1211,
+  "status": {
+    "stage0": "verified/fixed; aggregation deferred to Stage 4; campaign occurrence counts pending",
+    "stage1": "implemented and verified with limitations below",
+    "stage2": "not started: explicit Stage 1 stop",
+    "stage3": "not started",
+    "stage4": "not started",
+    "stage5": "not started",
+    "stage6": "not started"
+  },
+  "construction_fixtures": {
+    "count": 9,
+    "failed_before": 9,
+    "failed_after": 0
+  },
+  "comparison_runs": 66,
+  "max_construction_sqp_qp_objective_difference": 2.2056951820559334e-09,
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "241",
+    "time": "167.259",
+    "timestamp": "2026-11-02T21:35:59.238292+05:30",
+    "hostname": "SRINIDHI"
+  },
+  "javascript_passed": 90,
+  "prepass": {
+    "original_cells": 467,
+    "remaining_pieces": 406,
+    "removed_cells": 61,
+    "tightened_cells": 255,
+    "bad_state_matching_pieces": [],
+    "elapsed_ms": 408.76289998413995,
+    "scope": "outer necessary-condition pruning"
+  },
+  "no_exact_reproduction_claim": true,
+  "source_sha256": {
+    "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+    "kars\\research\\adjustment.py": "8ad66f1a912849ad20746fdccd6597cdcede560ab94fb22388d76cfaf33c4ade",
+    "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+    "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+    "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+    "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+    "kars\\research\\knowledge.py": "44b4efb6f683d376ce9f15c505a7ddf892e46863fc0d4e2919e780ee663d7527",
+    "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+    "kars\\research\\ngsim.py": "f0a77408a5540a6e5cdeb22bc23e8d32b6338d6b6f3b8a5a86ff124d2c3880c0",
+    "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+    "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+    "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+    "kars\\research\\reachability.py": "384f3db903bb13d13a1aee7a97c762ab970e6dad47c469667788b55a8c285c7f",
+    "kars\\research\\restrictions.py": "bd0cbc8f80f405ee1cb4b8411da1c3e40e8d08db61f65632cd7b0e50ad0c98c6",
+    "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+    "kars\\research\\sumo.py": "64b0e6f1a12533dd58aa64e87344f5930ac7e081802e644086ba88ab6f5be42f",
+    "kars\\research\\traffic_models.py": "4d96c25d1dc4d27176836d93303b41d0e9bbdb527ef7bf3f74d23fed6e7125d4",
+    "kars\\research\\trajectory.py": "2a3d09074a866dc1e44c12e22ff9881832391b5264d2b4b41e97c053165c569d",
+    "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a"
+  },
+  "solver_versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "osqp": "1.1.3",
+    "shapely": "2.1.2"
+  },
+  "commands": {
+    "before": {
+      "argv": [
+        "tools/stage1_verify.py",
+        "--source-root",
+        "outputs/zip_accuracy_audit_20261031/project",
+        "--output",
+        "outputs/reproduction_fix_20261102/diagnosis_before"
+      ],
+      "seed": 1211,
+      "source_root": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\zip_accuracy_audit_20261031\\project",
+      "source_sha256": {
+        "adjustment.py": "62b4a55ddf6bcd2c097b72ac828693739682a22fa39078887c6930c2119b3037",
+        "corridors.py": "d8bb508ab2759865c42b4939363560411e9821f8bc0f928e7fb454c67fc77bec",
+        "costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+        "dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+        "experiments.py": "3d7675de2434469ac7e412e086ce242e4babcc32bc3488c6a91e6a4ff6bf5c7e",
+        "knowledge.py": "da4c36e22a3ccde4821e1651df4a9981ef15ee13a2d2ad4bd1e0001146504627",
+        "metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+        "ngsim.py": "f0a77408a5540a6e5cdeb22bc23e8d32b6338d6b6f3b8a5a86ff124d2c3880c0",
+        "ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+        "planner.py": "52c448a8342dcfdfaa2249a5c47d21730b9054368f7742600c2d53ade37170a4",
+        "reachability.py": "7e1c309c42d4c0de2a7a31195cfce33d262bafa64b65ec5c0fc0f33a17242120",
+        "restrictions.py": "08cadbb98f15053d3ff0d3f92b181d3be1cf5e71cf5ef7194ba6b354344433f9",
+        "search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+        "sumo.py": "d47c60b8a35e4eb8efd002cecbd76f1a4dc87b65a5d58553d0f42d86889dd991",
+        "traffic_models.py": "4d96c25d1dc4d27176836d93303b41d0e9bbdb527ef7bf3f74d23fed6e7125d4",
+        "trajectory.py": "3d0c3a6c64c861ab66d4ce40ac80aff369f31c8aab47844b11d5a6e6c4b23391",
+        "__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704"
+      }
+    },
+    "after": {
+      "argv": [
+        "tools/stage1_verify.py",
+        "--output",
+        "outputs/reproduction_fix_20261102/diagnosis_after"
+      ],
+      "seed": 1211,
+      "source_root": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version",
+      "source_sha256": {
+        "adjustment.py": "8ad66f1a912849ad20746fdccd6597cdcede560ab94fb22388d76cfaf33c4ade",
+        "corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+        "costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+        "dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+        "experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+        "knowledge.py": "44b4efb6f683d376ce9f15c505a7ddf892e46863fc0d4e2919e780ee663d7527",
+        "metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+        "ngsim.py": "f0a77408a5540a6e5cdeb22bc23e8d32b6338d6b6f3b8a5a86ff124d2c3880c0",
+        "ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+        "planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+        "quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+        "reachability.py": "384f3db903bb13d13a1aee7a97c762ab970e6dad47c469667788b55a8c285c7f",
+        "restrictions.py": "bd0cbc8f80f405ee1cb4b8411da1c3e40e8d08db61f65632cd7b0e50ad0c98c6",
+        "search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+        "sumo.py": "64b0e6f1a12533dd58aa64e87344f5930ac7e081802e644086ba88ab6f5be42f",
+        "traffic_models.py": "4d96c25d1dc4d27176836d93303b41d0e9bbdb527ef7bf3f74d23fed6e7125d4",
+        "trajectory.py": "2a3d09074a866dc1e44c12e22ff9881832391b5264d2b4b41e97c053165c569d",
+        "viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+        "__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704"
+      }
+    },
+    "comparison": {
+      "argv": [
+        "tools/stage1_verify.py",
+        "--phase",
+        "compare",
+        "--inputs",
+        "outputs/reproduction_fix_20261102/diagnosis_before/inputs.json",
+        "--output",
+        "outputs/reproduction_fix_20261102/solver_comparison"
+      ],
+      "seed": 1211,
+      "source_root": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version",
+      "source_sha256": {
+        "adjustment.py": "8ad66f1a912849ad20746fdccd6597cdcede560ab94fb22388d76cfaf33c4ade",
+        "corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+        "costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+        "dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+        "experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+        "knowledge.py": "44b4efb6f683d376ce9f15c505a7ddf892e46863fc0d4e2919e780ee663d7527",
+        "metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+        "ngsim.py": "f0a77408a5540a6e5cdeb22bc23e8d32b6338d6b6f3b8a5a86ff124d2c3880c0",
+        "ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+        "planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+        "quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+        "reachability.py": "384f3db903bb13d13a1aee7a97c762ab970e6dad47c469667788b55a8c285c7f",
+        "restrictions.py": "bd0cbc8f80f405ee1cb4b8411da1c3e40e8d08db61f65632cd7b0e50ad0c98c6",
+        "search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+        "sumo.py": "64b0e6f1a12533dd58aa64e87344f5930ac7e081802e644086ba88ab6f5be42f",
+        "traffic_models.py": "4d96c25d1dc4d27176836d93303b41d0e9bbdb527ef7bf3f74d23fed6e7125d4",
+        "trajectory.py": "2a3d09074a866dc1e44c12e22ff9881832391b5264d2b4b41e97c053165c569d",
+        "viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+        "__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704"
+      }
+    },
+    "pytest": "python -m pytest -q --junitxml=outputs/reproduction_fix_20261102/pytest.xml",
+    "javascript": "node --test tests/*.test.mjs > outputs/reproduction_js_tests.log 2>&1"
+  },
+  "remaining_limits": [
+    "Missing author parameters, scenes and baseline versions",
+    "Outer viability prepass is a necessary-condition filter, not an all-states certificate",
+    "Exact suffix unions are resource bounded; the measured default-resolution budget probe times out",
+    "SQP alone can report success without passing the independent optimality-gap test; hybrid invokes the QP fallback",
+    "Previously passing floating-point trajectories change under the documented solver/tie-break fixes",
+    "No construction arrivals or matched published pass rates measured in Stage 1",
+    "Raw NGSIM source provenance mismatch remains for Stage 2 verification"
+  ]
+}

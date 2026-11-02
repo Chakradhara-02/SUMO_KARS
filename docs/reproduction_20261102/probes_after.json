@@ -1,0 +1,262 @@
+{
+  "command": [
+    "tools/stage1_probes.py",
+    "--output",
+    "outputs/reproduction_fix_20261102/probes_after.json"
+  ],
+  "seed": 1211,
+  "superposition_and_graph": {
+    "superposition_reference_terminal_states": 16,
+    "superposition_max_support_error": 7.105427357601002e-15,
+    "offline_missing_data_fails": true,
+    "retained_graph_nodes": 133,
+    "retained_graph_dead_ends": 0,
+    "semantic_only_speed_cap_before_after": [
+      12.0,
+      6.0
+    ],
+    "physical_corridor_areas_m2": [
+      6.0,
+      60.0
+    ],
+    "hardware": {
+      "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "logical_cpus": 16,
+      "platform": "Windows-10-10.0.26200-SP0"
+    },
+    "python": "3.10.11",
+    "dependencies": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "shapely": "2.1.2",
+      "pandas": "2.3.3",
+      "rdflib": "7.6.0",
+      "traci": "1.28.0",
+      "sumolib": "1.28.0",
+      "eclipse-sumo": "1.27.1",
+      "pytest": "9.1.1",
+      "PyYAML": "6.0.3"
+    },
+    "sumo_binary": {
+      "path": "C:\\Program Files (x86)\\SUMO\\bin\\sumo.EXE",
+      "version": "Eclipse SUMO sumo 1.28.0"
+    },
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    },
+    "source_sha256": {
+      "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+      "kars\\research\\adjustment.py": "8ad66f1a912849ad20746fdccd6597cdcede560ab94fb22388d76cfaf33c4ade",
+      "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+      "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+      "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+      "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+      "kars\\research\\knowledge.py": "44b4efb6f683d376ce9f15c505a7ddf892e46863fc0d4e2919e780ee663d7527",
+      "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+      "kars\\research\\ngsim.py": "f0a77408a5540a6e5cdeb22bc23e8d32b6338d6b6f3b8a5a86ff124d2c3880c0",
+      "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+      "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+      "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+      "kars\\research\\reachability.py": "384f3db903bb13d13a1aee7a97c762ab970e6dad47c469667788b55a8c285c7f",
+      "kars\\research\\restrictions.py": "bd0cbc8f80f405ee1cb4b8411da1c3e40e8d08db61f65632cd7b0e50ad0c98c6",
+      "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+      "kars\\research\\sumo.py": "64b0e6f1a12533dd58aa64e87344f5930ac7e081802e644086ba88ab6f5be42f",
+      "kars\\research\\traffic_models.py": "4d96c25d1dc4d27176836d93303b41d0e9bbdb527ef7bf3f74d23fed6e7125d4",
+      "kars\\research\\trajectory.py": "2a3d09074a866dc1e44c12e22ff9881832391b5264d2b4b41e97c053165c569d",
+      "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+      "research_config.yaml": "d82fd2aaff8e63aedff566a08c8bd6c3f8d037d7bcacf7539f7b668f821afab6",
+      "knowledge_graph\\ontology\\research.ttl": "c7707008be072a75689fc2f44167cca653541378a1a6b8d5ed150e12970805dd"
+    },
+    "exact_paper_reproduction": false,
+    "scope": "Numerical and pipeline checks; no claim of original-data/baseline/parameter equivalence"
+  },
+  "semantic_mutations": [
+    {
+      "mutation": "speed_cap",
+      "before_constraints": [
+        [
+          "spatial_speed",
+          "POLYGON ((30 -3, 30 3, -1 3, -1 -3, 30 -3))",
+          null,
+          [
+            10.0,
+            "inf"
+          ]
+        ]
+      ],
+      "after_constraints": [
+        [
+          "spatial_speed",
+          "POLYGON ((30 -3, 30 3, -1 3, -1 -3, 30 -3))",
+          null,
+          [
+            1.0,
+            "inf"
+          ]
+        ]
+      ],
+      "before_feasible": true,
+      "after_feasible": false,
+      "before_retained_nodes": 440,
+      "after_retained_nodes": 0,
+      "constraint_changed": true,
+      "plan_changed": true
+    },
+    {
+      "mutation": "obstacle",
+      "before_constraints": [
+        [
+          "spatial",
+          "POLYGON ((110 -3, 110 3, 100 3, 100 -3, 110 -3))",
+          null,
+          null
+        ]
+      ],
+      "after_constraints": [
+        [
+          "spatial",
+          "POLYGON ((10 -3, 10 3, -1 3, -1 -3, 10 -3))",
+          null,
+          null
+        ]
+      ],
+      "before_feasible": true,
+      "after_feasible": false,
+      "before_retained_nodes": 440,
+      "after_retained_nodes": 0,
+      "constraint_changed": true,
+      "plan_changed": true
+    },
+    {
+      "mutation": "geometry",
+      "before_constraints": [],
+      "after_constraints": [
+        [
+          "spatial_speed",
+          "POLYGON ((30 -3, 30 3, -1 3, -1 -3, 30 -3))",
+          null,
+          [
+            1.0,
+            "inf"
+          ]
+        ]
+      ],
+      "before_feasible": true,
+      "after_feasible": false,
+      "before_retained_nodes": 440,
+      "after_retained_nodes": 0,
+      "constraint_changed": true,
+      "plan_changed": true
+    },
+    {
+      "mutation": "signal_phase",
+      "before_constraints": [],
+      "after_constraints": [
+        [
+          "spatial_temporal_speed",
+          "POLYGON ((2 -3, 2 3, 1 3, 1 -3, 2 -3))",
+          [
+            0.0,
+            2.0
+          ],
+          [
+            0.0,
+            "inf"
+          ]
+        ]
+      ],
+      "before_feasible": true,
+      "after_feasible": false,
+      "before_retained_nodes": 440,
+      "after_retained_nodes": 0,
+      "constraint_changed": true,
+      "plan_changed": true
+    }
+  ],
+  "continuous_counterexample": {
+    "scope": "One generated two-step 4D point-mass fixture; lateral input fixed zero",
+    "retained_nodes": 12,
+    "retained_graph_dead_ends": 0,
+    "root_reachable_state": [
+      5.0,
+      6.0,
+      0.0,
+      0.0
+    ],
+    "prefix_input": [
+      2.0,
+      0.0
+    ],
+    "containing_retained_cells": [
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "root_prefix_exact": true,
+    "minimum_next_x": 9.0,
+    "admissible_final_x_max": 8.9,
+    "independent_continuation_LP_status": 2,
+    "counterexample_found": true,
+    "default_resolution_counterexample": {
+      "dt": 0.1,
+      "grid_m": 1,
+      "horizon_steps": 30,
+      "remaining_steps": 28,
+      "scenario": "synthetic rectangular road-end constraint; source-derived initial longitudinal speed; not an author scene",
+      "retained_cells": 467,
+      "retained_graph_dead_ends": 0,
+      "root_reachable_state": [
+        101.4906768,
+        7.643384000000001,
+        0.0,
+        0.0
+      ],
+      "prefix_inputs": [
+        [
+          1.9,
+          0
+        ],
+        [
+          1.9,
+          0
+        ]
+      ],
+      "containing_retained_cells": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "continuous_braking_stop_x_lower_bound": 108.793341671432,
+      "minimum_discrete_terminal_x": 108.79527560000001,
+      "admissible_final_x_max": 108.5,
+      "independent_continuation_LP_status": 2,
+      "counterexample_found": true
+    },
+    "interpretation": "Retained cells are existential sets, not certificates for every contained continuous state. Selected trajectories are still jointly checked. No pruning mathematics was changed."
+  },
+  "moving_occupancy": {
+    "validator_accepts": false,
+    "actual_overlap_m2": 2.499999999994173e-06,
+    "time_s": 0.03,
+    "scope": "isolated validator counterexample; not a full planner collision"
+  },
+  "prepass": {
+    "original_cells": 467,
+    "remaining_pieces": 406,
+    "removed_cells": 61,
+    "tightened_cells": 255,
+    "bad_state_matching_pieces": [],
+    "elapsed_ms": 408.76289998413995,
+    "scope": "outer necessary-condition pruning"
+  },
+  "exact_prepass_budget_probe": {
+    "completed": false,
+    "reason": "Continuous viability time budget exceeded",
+    "elapsed_ms": 1020.1834000181407
+  }
+}
