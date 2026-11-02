@@ -46,6 +46,9 @@ class Restriction:
     active: tuple[float,float] | None = None
     protected: bool = False
     category: str = 'infrastructure'
+    # Geometry at reference_time, translated continuously with this velocity.
+    motion: tuple[float,float] | None = None
+    reference_time: float = 0.
 
 
 class ResearchKnowledge:
@@ -165,6 +168,9 @@ class ResearchKnowledge:
             t=k*dt;x=state.x+state.vx*t;y=state.y+state.vy*t
             self.add_obstacle(f'{name}_occupancy_{k}',box(x-length,y-width/2,x,y+width/2),
                               (state.time+t-dt/2,state.time+t+dt/2),'vehicle')
+            occupancy=K[f'{name}_occupancy_{k}']
+            for predicate,value in ((K.velocityX,state.vx),(K.velocityY,state.vy),(K.referenceTime,state.time+t)):
+                self.dynamic.add((occupancy,predicate,Literal(value)))
 
     def add_obstacle(self,name,geometry,active=None,category='construction',dynamic=True):
         graph=self.dynamic if dynamic else self.static;node=K[name]
@@ -228,12 +234,13 @@ class ResearchKnowledge:
             result.append(Restriction('spatial_temporal_speed' if active else 'spatial_speed',
                 from_wkt(str(wkt)),str(source),(float(cap),math.inf),active))
         query=prefixes+'''
-        SELECT DISTINCT ?entity ?type ?shape ?begin ?finish ?role ?phaseBegin ?phaseFinish ?blockType WHERE {
+        SELECT DISTINCT ?entity ?type ?shape ?begin ?finish ?role ?phaseBegin ?phaseFinish ?blockType ?vx ?vy ?reference WHERE {
           VALUES ?type { k:RoadBlock k:Vehicle k:PassengerVehicle k:VehicleOccupancy k:PassengerVehicleOccupancy k:Pedestrian k:LaneMarking k:Walkway k:TrafficLightStopArea k:StopSignArea k:YieldStopArea }
           ?entity a ?type; k:hasBoundary/geo:asWKT ?shape .
           OPTIONAL { ?entity k:begin ?begin; k:finish ?finish }
           OPTIONAL { ?entity k:hasCategory ?role }
           OPTIONAL { ?entity k:hasType ?blockType }
+          OPTIONAL { ?entity k:velocityX ?vx; k:velocityY ?vy; k:referenceTime ?reference }
           FILTER(?type != k:LaneMarking || NOT EXISTS { ?entity k:prohibitsCrossing false })
           FILTER(?type NOT IN (k:StopSignArea,k:YieldStopArea) || NOT EXISTS { ?entity k:hasEgoClearance true })
           OPTIONAL { ?entity k:hasPhase ?phase .
@@ -243,7 +250,7 @@ class ResearchKnowledge:
                      BIND(COALESCE(?legacyColor,?colorValue) AS ?phaseColor) }
           FILTER(?type != k:TrafficLightStopArea || !BOUND(?phaseColor) || LCASE(STR(?phaseColor)) IN ("r", "y"))
         }'''
-        for source,kind,wkt,begin,finish,role,phase_begin,phase_finish,block_type in self.query(query):
+        for source,kind,wkt,begin,finish,role,phase_begin,phase_finish,block_type,vx,vy,reference in self.query(query):
             if phase_begin is not None:begin,finish=phase_begin,phase_finish
             active=(float(begin),float(finish)) if begin is not None else None
             stop=kind in (K.TrafficLightStopArea,K.StopSignArea,K.YieldStopArea)
@@ -252,5 +259,6 @@ class ResearchKnowledge:
             result.append(Restriction(('spatial_temporal_speed' if active else 'spatial_speed') if stop else 'spatial_temporal' if active else 'spatial',
                 from_wkt(str(wkt)),str(source),(0.,math.inf) if stop else None,active,
                 kind in (K.Vehicle,K.PassengerVehicle,K.VehicleOccupancy,K.PassengerVehicleOccupancy,K.Pedestrian,K.Walkway),
-                category))
+                category,(float(vx),float(vy)) if reference is not None else None,
+                float(reference) if reference is not None else 0.))
         return result

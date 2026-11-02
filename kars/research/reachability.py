@@ -247,9 +247,11 @@ class OfflineReachability:
                 cell = SubReachableSet(k,(i,j),axis_layers[0][k][i],axis_layers[1][k][j])
                 graph.add_node((k,i,j),cell=cell,layer=k,time=initial.time+k*self.dt)
         for k in range(self.steps):
-            for (a,b),(c,d) in product(self.axes[0][1][k],self.axes[1][1][k]):
-                u,v = (k,a,c),(k+1,b,d)
-                if u in graph and v in graph:graph.add_edge(u,v)
+            # Filter each independent axis once, rather than look up both
+            # full 4D nodes for every Cartesian edge (hundreds of thousands).
+            xlinks=[(a,b) for a,b in self.axes[0][1][k] if a in axis_layers[0][k] and b in axis_layers[0][k+1]]
+            ylinks=[(c,d) for c,d in self.axes[1][1][k] if c in axis_layers[1][k] and d in axis_layers[1][k+1]]
+            graph.add_edges_from(((k,a,c),(k+1,b,d)) for (a,b),(c,d) in product(xlinks,ylinks))
         graph.graph.update(initial=initial,dt=self.dt,horizon=self.steps,offline_required=True,
                            root=(0,0,0),grid=self.grid)
         return graph

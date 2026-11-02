@@ -1,8 +1,20 @@
 """Eq. 20-23 geometric prohibited-set predicates."""
+from dataclasses import replace
+from shapely.affinity import translate
 KINDS=('spatial','spatial_speed','spatial_temporal','spatial_temporal_speed')
 
 
+def restriction_at(restriction,time):
+    if restriction.motion is None:return restriction
+    delta=time-restriction.reference_time
+    if abs(delta)<1e-12:return restriction
+    vx,vy=restriction.motion
+    return replace(restriction,region=translate(restriction.region,vx*delta,vy*delta),reference_time=time)
+
+
 def forbidden(cell,time,restriction,region_bounds=None):
+    if restriction.motion is not None and abs(time-restriction.reference_time)>=1e-12:
+        restriction=restriction_at(restriction,time);region_bounds=None
     if restriction.kind not in KINDS:raise ValueError('Unknown restriction category')
     if 'temporal' in restriction.kind:
         if restriction.active is None:raise ValueError('Temporal restriction lacks a prohibited time interval')

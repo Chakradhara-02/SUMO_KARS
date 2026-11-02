@@ -4,7 +4,7 @@ import networkx as nx
 import numpy as np
 from scipy.sparse import csr_matrix
 
-from .restrictions import KINDS, forbidden
+from .restrictions import KINDS, forbidden, restriction_at
 
 
 @dataclass
@@ -26,7 +26,7 @@ def adjust_reachable_set(raw,restrictions,allowed_region=None):
     layers=[sorted(layer) for layer in layers]
     indices=[{n:i for i,n in enumerate(layer)} for layer in layers]
     prohibited=[];rejected={};transitions=[]
-    bounded=[(r,r.region.bounds) for r in restrictions]
+    if any(r.kind not in KINDS for r in restrictions):raise ValueError('Unknown restriction category')
     allowed_bounds=allowed_region.bounds if allowed_region is not None else None
     rectangular=(allowed_region is not None and allowed_region.geom_type=='Polygon'
                  and allowed_region.equals(allowed_region.envelope))
@@ -35,23 +35,32 @@ def adjust_reachable_set(raw,restrictions,allowed_region=None):
         # Forecast occupancy intervals are shared by every cell in this layer.
         # Keep original restriction order so explanations/masks remain identical.
         layer_time=raw.nodes[layer[0]]['time'] if layer else None
-        candidates=[(r,b) for r,b in bounded if r.kind not in KINDS or 'temporal' not in r.kind
-                    or r.active is None or layer_time is None or r.active[0]<=layer_time<r.active[1]]
-        for index,node in enumerate(layer):
-            cell=raw.nodes[node]['cell'];time=raw.nodes[node]['time'];reasons=[]
-            for restriction,bounds in candidates:
-                if forbidden(cell,time,restriction,bounds):
-                    signals[restriction.kind][index]=True;reasons.append(restriction.source)
-            if allowed_region is not None:
-                a,b,c,d=cell.position_bounds;e,f,g,h=allowed_bounds
-                inside=e<=a and f<=b and c<=g and d<=h
-                # An axis-aligned rectangle is covered by an axis-aligned
-                # rectangular allowed region iff its bounding box is covered.
-                outside=not inside or (not rectangular and not allowed_region.covers(cell.position))
-            else:outside=False
-            if outside:
-                signals['spatial'][index]=True;reasons.append('road boundary')
-            if reasons:rejected[node]=reasons
+        if not layer:
+            prohibited.append(signals);continue
+        cells=[raw.nodes[n]['cell'] for n in layer]
+        coordinates=np.array([c.position_bounds for c in cells])
+        velocities=np.array([c.velocity_intervals[0] for c in cells])
+        for original in restrictions:
+            if 'temporal' in original.kind:
+                if original.active is None:raise ValueError('Temporal restriction lacks a prohibited time interval')
+                if not original.active[0]<=layer_time<original.active[1]:continue
+            restriction=restriction_at(original,layer_time);e,f,g,h=restriction.region.bounds
+            mask=(coordinates[:,2]>=e)&(coordinates[:,0]<=g)&(coordinates[:,3]>=f)&(coordinates[:,1]<=h)
+            if restriction.kind.endswith('speed'):
+                if restriction.prohibited_velocity is None:raise ValueError('Speed restriction lacks a prohibited velocity set')
+                lo,hi=restriction.prohibited_velocity
+                mask &= (velocities[:,1]>lo+1e-9)&(velocities[:,0]<hi)
+            rectangle=(restriction.region.geom_type=='Polygon' and restriction.region.equals(restriction.region.envelope))
+            for index in np.flatnonzero(mask):
+                if not rectangle and not cells[index].position.intersects(restriction.region):continue
+                signals[restriction.kind][index]=True
+                rejected.setdefault(layer[index],[]).append(restriction.source)
+        if allowed_region is not None:
+            e,f,g,h=allowed_bounds
+            inside=(coordinates[:,0]>=e)&(coordinates[:,1]>=f)&(coordinates[:,2]<=g)&(coordinates[:,3]<=h)
+            for index in range(len(layer)):
+                if not inside[index] or (not rectangular and not allowed_region.covers(cells[index].position)):
+                    signals['spatial'][index]=True;rejected.setdefault(layer[index],[]).append('road boundary')
         prohibited.append(signals)
     # Build all sparse transition coordinates in one edge pass. Re-scanning the
     # full graph once per layer dominates large 60-step reachable sets.
