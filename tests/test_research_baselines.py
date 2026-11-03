@@ -66,3 +66,11 @@ def test_current_frame_export_does_not_change_native_ego_plans(tmp_path):
     pd.testing.assert_frame_equal(a,b,check_exact=True)
     pa,pb=[json.loads((p/'plans.json').read_text()) for p in paths]
     assert [x['trajectory'] for x in pa]==[x['trajectory'] for x in pb]
+
+
+def test_current_frame_storage_does_not_retain_unqueried_history():
+    from types import SimpleNamespace
+    from kars.research.sumo import observe_knowledge
+    kg=ResearchKnowledge();connection=SimpleNamespace(vehicle=SimpleNamespace(getNextTLS=lambda _:[]))
+    for t in range(5):observe_knowledge(kg,connection,[],None,t,{'knowledge_export':'current'},'static')
+    assert len([g for g in kg.dataset.graphs() if len(g)])==2

@@ -136,6 +136,12 @@ def static_knowledge(config=None):
 
 def observe_knowledge(kg,connection,vehicles,ego,now,config,scenario):
     kg.begin_frame(now);frame=RoadFrame()
+    if config.get('knowledge_export','all')=='current':
+        # query() joins exactly static + current; archived contexts never enter
+        # planning or validation. Bound storage in explicitly compact campaigns.
+        keep={kg.static.identifier,kg.dynamic.identifier}
+        for context in list(kg.dataset.graphs()):
+            if context.identifier not in keep:kg.dataset.remove_graph(context)
     for vehicle in vehicles:
         if vehicle.vehicle_id=='ego':
             kg.add_vehicle('ego',frame.observe(vehicle,now),vehicle.length,vehicle.width,0,config['dt'],ego=True)
