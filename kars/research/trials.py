@@ -1,5 +1,6 @@
 """Explicit matched trial perturbations; never modifies legacy/city execution."""
 import numpy as np
+from copy import deepcopy
 
 
 def initialize_trial(tree,config,ngsim=None):
@@ -7,8 +8,9 @@ def initialize_trial(tree,config,ngsim=None):
     synthetic=config.get('synthetic_ego')
     if synthetic:
         ego.set('departPos',str(synthetic['x']));ego.set('departSpeed',str(synthetic['speed']));ego.set('departLane',str(synthetic['lane']))
-        kind=root.find(f"vType[@id='{ego.get('type')}']")
+        kind=deepcopy(root.find(f"vType[@id='{ego.get('type')}']"));kind.set('id','synthetic_ego_type')
         kind.set('length',str(synthetic['length']));kind.set('width',str(synthetic['width']))
+        root.insert(0,kind);ego.set('type','synthetic_ego_type')
     trial=config.get('trial_initialization')
     if not trial:return
     rng=np.random.default_rng(trial['background_seed']);changes={}

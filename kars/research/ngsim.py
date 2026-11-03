@@ -195,6 +195,6 @@ def initialize_sumo_routes(folder,tree,idm_parameters,*,lanes=3,lane_width=3.2,e
     return {'source_sha256':manifest['source_sha256'],'selection':manifest['selection'],
         'included':included,'excluded':excluded,'initial_measured_vy':manifest['initial_state']['vy'],
         'initial_sumo_vy':0.,'raw_hash_verified':source.exists(),
-        'mode':'NGSIM-derived initial conditions; reconstructed three-lane road; IDM/MOBIL evolution, not replay',
+        'mode':f'NGSIM-derived initial conditions; reconstructed {lanes}-lane road; IDM/MOBIL evolution, not replay',
         'exact_author_subset':False,'rigid_longitudinal_translation_m':longitudinal_offset,
         'road_lanes':lanes,'lane_width_m':lane_width,'ego_target_lane':target_ego_lane}

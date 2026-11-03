@@ -33,6 +33,12 @@ def paper_construction_areas(origin_x=100.,origin_y=-9.):
 
 def add_construction_actors(tree,areas,lanes,width):
     root=tree.getroot()
+    names={area['name'] for area in areas};types={name+'_paper_type' for name in names}
+    # Synthetic legacy route templates already contain these placeholder IDs.
+    # Replace only those actors with the declared geometry, never add a second.
+    for existing in list(root):
+        if (existing.tag=='vehicle' and existing.get('id') in names) or (existing.tag=='vType' and existing.get('id') in types):
+            root.remove(existing)
     for area in areas:
         name=area['name'];x,y=area['center'];type_id=name+'_paper_type'
         root.insert(0,ET.Element('vType',id=type_id,length=str(area['length']),width=str(area['width']),
