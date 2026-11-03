@@ -1,0 +1,7 @@
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+{
+  "status": "FAILED",
+  "metrics": null,
+  "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\srini\\\\Downloads\\\\TRAFFIC\\\\SUMO_PROJECT\\\\SUMO_PROJECT\\\\SUMO_KARS final version\\\\docs\\\\reproduction_20261103\\\\stage7\\\\.package_check\\\\p0\\\\SUMO_KARS\\\\results\\\\raw\\\\package_smoke\\\\synthetic_integration_smoke\\\\KARS\\\\1211\\\\ontology_instances.json.aeaaba99561246d3a7f53f200c4f7bcb.tmp'"
+}

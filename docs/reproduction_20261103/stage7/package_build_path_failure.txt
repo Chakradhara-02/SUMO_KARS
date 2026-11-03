@@ -1,0 +1,19 @@
+{
+  "archive": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage7\\SUMO_KARS_Team_Project.zip",
+  "sha256": "bd6e6dd6df57c8ccfefa6fe493ec021e62c041e5b6f242b2a59f77acb91715d9",
+  "entry_count": 804,
+  "commit": "6433bc0465b9738c448e5b427acce75b7714a967",
+  "seed": 1211,
+  "unpack_root": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage7\\.package_check\\p0\\SUMO_KARS",
+  "omitted_reference_pdfs": [
+    "SUMO_KARS/docs/references/Traffic-Knowledge-Augmented_Path_Planning_for_Autonomous_Vehicles_in_Internet_of_Things.pdf"
+  ],
+  "smoke_command": [
+    "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage6\\.venv\\Scripts\\python.exe",
+    "tools/reproduce.py",
+    "--smoke"
+  ],
+  "smoke_exit": 1,
+  "portable_scene_probe_exit": 0,
+  "status": "FAILED"
+}

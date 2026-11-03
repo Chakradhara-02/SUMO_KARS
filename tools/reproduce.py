@@ -14,7 +14,8 @@ def main():
     if args.smoke:
         config={'steps':6,'dt':.2,'grid':1.,'knowledge_export':'current','record_reachable_graphs':False,
                 'emergency_relax_infrastructure':False,'research_method':'KARS'}
-        spec={'campaign':args.campaign or 'package_smoke','stage':'stage7','condition':'synthetic_integration_smoke','method':'KARS',
+        # Short artifact components leave room for atomic filenames on Windows.
+        spec={'campaign':args.campaign or 'smoke','stage':'stage7','condition':'smoke','method':'KARS',
               'seed':1211,'duration':2.,'scenario':'static','overrides':config}
         result=execute(spec)
         save(ROOT/'docs/reproduction_20261103/stage7/smoke.json',{'commit':commit(),'command':sys.argv,'result':result,
