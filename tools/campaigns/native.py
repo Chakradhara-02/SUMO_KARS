@@ -3,6 +3,7 @@ import argparse,json,sys,time,traceback,math
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tools.campaigns.common import save,commit,hashes
+from tools.reports.axis_metrics import road_axis_metrics
 from kars.research.sumo import prepare_offline
 from kars.research.stage2 import prepare_stage2_network,paper_construction_areas
 from kars.simulation import run_simulation
@@ -14,6 +15,7 @@ def execute(spec):
     if checkpoint.exists():
         previous=json.loads(checkpoint.read_text())
         if previous['source_sha256']!=source:raise RuntimeError('Source drift: use new campaign ID')
+        if json.dumps(previous['spec'],sort_keys=True)!=json.dumps(spec,sort_keys=True):raise RuntimeError('Trial specification drift: use new campaign ID')
         return previous
     folder.mkdir(parents=True,exist_ok=True)
     config=spec['overrides'];stage=ROOT/'docs/reproduction_20261103'/spec['stage']
@@ -24,6 +26,12 @@ def execute(spec):
     try:
         metrics=run_simulation(spec.get('scenario','static'),'research',seed=spec['seed'],duration=spec['duration'],
             output=folder,make_plots=False,config_overrides={'research_cache':str(cache),'research_overrides':config})
+        import pandas as pd
+        samples=pd.read_csv(folder/'ego.csv')
+        metrics['sumo_forward_acceleration_rms']=metrics['acceleration_rms'];metrics['sumo_forward_max_jerk']=metrics['max_jerk']
+        metrics.update(road_axis_metrics(samples.speed,samples.heading,samples.timestamp))
+        metrics['comfort_metric_scope']='road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately'
+        save(folder/'metrics.json',metrics)
         row.update(status='DONE',metrics=metrics)
     except Exception as error:
         (folder/'error.txt').write_text(traceback.format_exc(),encoding='utf-8');row.update(status='FAILED',error=str(error))

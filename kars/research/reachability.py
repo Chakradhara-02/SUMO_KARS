@@ -126,6 +126,16 @@ def geometry_bounds(geometry):
     return geometry.bounds
 
 
+@lru_cache(maxsize=8192)
+def _translated_cell(geometry,offset_hex,velocity_hex,bound):
+    """Reuse an immutable axial projection, including its exact signed floats."""
+    cell=affinity.translate(geometry,float.fromhex(offset_hex),float.fromhex(velocity_hex))
+    if bound is not None:
+        left,_,right,_=cell.bounds
+        cell=cell.intersection(box(left-1,bound[0],right+1,bound[1]))
+    return cell
+
+
 @dataclass(frozen=True)
 class SubReachableSet:
     step: int
@@ -230,15 +240,12 @@ class OfflineReachability:
         axis_layers = []
         for axis,offset,velocity in zip(self.axes,[initial.x,initial.y],[initial.vx,initial.vy]):
             layers = []
+            i=len(axis_layers);bound=None if states is None else (states.velocity_lower[i],states.velocity_upper[i])
+            velocity_hex=float(velocity).hex()
             for k,layer in enumerate(axis[0]):
-                translated = {}
+                translated = {};offset_hex=float(offset+k*self.dt*velocity).hex()
                 for index,geometry in layer.items():
-                    cell = affinity.translate(geometry,offset+k*self.dt*velocity,velocity)
-                    if states is not None:
-                        i = len(axis_layers)
-                        bound = states.velocity_lower[i],states.velocity_upper[i]
-                        left,_,right,_ = cell.bounds
-                        cell = cell.intersection(box(left-1,bound[0],right+1,bound[1]))
+                    cell=_translated_cell(geometry,offset_hex,velocity_hex,bound)
                     if not cell.is_empty:translated[index] = cell
                 layers.append(translated)
             axis_layers.append(layers)

@@ -21,9 +21,10 @@ def fixture(stage,overrides=None,seed=9101,center=132.,dimensions=(6.,6.),steps=
     for v in scene['included']:
         if v['sumo_vehicle']=='ego':continue
         kg.add_vehicle(v['sumo_vehicle'],PointState(v['x_m'],v['speed_mps'],v['y_m'],0),v['length_m'],v['width_m'],steps,.1)
-    length,width=dimensions
-    kg.add_obstacle('first',box(center-length/2,-7.5-width/2,center+length/2,-7.5+width/2),category='construction')
-    kg.add_obstacle('second',box(175,-16.5,181,-10.5),category='construction')
+    if dimensions is not None:
+        length,width=dimensions
+        kg.add_obstacle('first',box(center-length/2,-7.5-width/2,center+length/2,-7.5+width/2),category='construction')
+        kg.add_obstacle('second',box(175,-16.5,181,-10.5),category='construction')
     state=PointState(100,ego['speed_mps']*(.95 if seed%2 else 1.05),-10.5,0)
     planner=ResearchPlanner(cache,model,steps,1.,CostWeights(*config['alpha']),
         TrajectoryWeights(*config['beta'],reading=config['trajectory_objective_reading']),config['merge_threshold'],

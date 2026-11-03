@@ -50,6 +50,7 @@ def adjust_reachable_set(raw,restrictions,allowed_region=None):
                 if restriction.prohibited_velocity is None:raise ValueError('Speed restriction lacks a prohibited velocity set')
                 lo,hi=restriction.prohibited_velocity
                 mask &= (velocities[:,1]>lo+1e-9)&(velocities[:,0]<hi)
+            if not mask.any():continue
             rectangle=(restriction.region.geom_type=='Polygon' and restriction.region.equals(restriction.region.envelope))
             for index in np.flatnonzero(mask):
                 if not rectangle and not cells[index].position.intersects(restriction.region):continue

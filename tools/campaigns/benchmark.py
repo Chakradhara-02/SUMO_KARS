@@ -60,6 +60,7 @@ def run_worker(spec,timeout):
     if checkpoint.exists():
         row=json.loads(checkpoint.read_text())
         if row.get('source_sha256')!=hashes():raise RuntimeError('Checkpoint source drift; choose a fresh campaign ID')
+        if json.dumps(row['spec'],sort_keys=True)!=json.dumps(spec,sort_keys=True):raise RuntimeError('Checkpoint specification drift; choose a fresh campaign ID')
         return row
     file=folder/'spec.json';save(file,spec);start=time.perf_counter()
     with (folder/'console.txt').open('w',encoding='utf-8') as stream:
