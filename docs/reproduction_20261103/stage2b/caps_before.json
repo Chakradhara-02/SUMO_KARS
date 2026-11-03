@@ -1,0 +1,239 @@
+{
+  "command": [
+    "tools/stage2b_probes.py"
+  ],
+  "seed": 1211,
+  "caps": [
+    {
+      "paper_scenario": false,
+      "profile_kmh": 80,
+      "experimental": {
+        "effective_open_lower_mps": 22.22222222222222,
+        "prohibited_sets": [
+          {
+            "source": "https://sumo-kars.local/research#experimental_speed_zone",
+            "lower_open": 22.22222222222222,
+            "upper": "inf"
+          },
+          {
+            "source": "https://sumo-kars.local/research#road_limit",
+            "lower_open": 22.22222222222222,
+            "upper": "inf"
+          }
+        ]
+      },
+      "crosswalk": {
+        "effective_open_lower_mps": 5.0,
+        "prohibited_sets": [
+          {
+            "source": "https://sumo-kars.local/research#crossing_advisory",
+            "lower_open": 5.0,
+            "upper": "inf"
+          },
+          {
+            "source": "https://sumo-kars.local/research#road_limit",
+            "lower_open": 22.22222222222222,
+            "upper": "inf"
+          }
+        ]
+      }
+    },
+    {
+      "paper_scenario": false,
+      "profile_kmh": 60,
+      "experimental": {
+        "effective_open_lower_mps": 16.666666666666668,
+        "prohibited_sets": [
+          {
+            "source": "https://sumo-kars.local/research#experimental_speed_zone",
+            "lower_open": 16.666666666666668,
+            "upper": "inf"
+          },
+          {
+            "source": "https://sumo-kars.local/research#road_limit",
+            "lower_open": 16.666666666666668,
+            "upper": "inf"
+          }
+        ]
+      },
+      "crosswalk": {
+        "effective_open_lower_mps": 5.0,
+        "prohibited_sets": [
+          {
+            "source": "https://sumo-kars.local/research#crossing_advisory",
+            "lower_open": 5.0,
+            "upper": "inf"
+          },
+          {
+            "source": "https://sumo-kars.local/research#road_limit",
+            "lower_open": 16.666666666666668,
+            "upper": "inf"
+          }
+        ]
+      }
+    },
+    {
+      "paper_scenario": false,
+      "profile_kmh": 30,
+      "experimental": {
+        "effective_open_lower_mps": 8.333333333333334,
+        "prohibited_sets": [
+          {
+            "source": "https://sumo-kars.local/research#experimental_speed_zone",
+            "lower_open": 8.333333333333334,
+            "upper": "inf"
+          },
+          {
+            "source": "https://sumo-kars.local/research#road_limit",
+            "lower_open": 8.333333333333334,
+            "upper": "inf"
+          }
+        ]
+      },
+      "crosswalk": {
+        "effective_open_lower_mps": 5.0,
+        "prohibited_sets": [
+          {
+            "source": "https://sumo-kars.local/research#crossing_advisory",
+            "lower_open": 5.0,
+            "upper": "inf"
+          },
+          {
+            "source": "https://sumo-kars.local/research#road_limit",
+            "lower_open": 8.333333333333334,
+            "upper": "inf"
+          }
+        ]
+      }
+    },
+    {
+      "paper_scenario": true,
+      "profile_kmh": 80,
+      "experimental": {
+        "effective_open_lower_mps": 22.22222222222222,
+        "prohibited_sets": [
+          {
+            "source": "https://sumo-kars.local/research#experimental_speed_zone",
+            "lower_open": 22.22222222222222,
+            "upper": "inf"
+          },
+          {
+            "source": "https://sumo-kars.local/research#road_limit",
+            "lower_open": 22.22222222222222,
+            "upper": "inf"
+          }
+        ]
+      },
+      "crosswalk": {
+        "effective_open_lower_mps": 22.22222222222222,
+        "prohibited_sets": [
+          {
+            "source": "https://sumo-kars.local/research#crossing_advisory",
+            "lower_open": 22.22222222222222,
+            "upper": "inf"
+          },
+          {
+            "source": "https://sumo-kars.local/research#road_limit",
+            "lower_open": 22.22222222222222,
+            "upper": "inf"
+          }
+        ]
+      }
+    },
+    {
+      "paper_scenario": true,
+      "profile_kmh": 60,
+      "experimental": {
+        "effective_open_lower_mps": 16.666666666666668,
+        "prohibited_sets": [
+          {
+            "source": "https://sumo-kars.local/research#experimental_speed_zone",
+            "lower_open": 16.666666666666668,
+            "upper": "inf"
+          },
+          {
+            "source": "https://sumo-kars.local/research#road_limit",
+            "lower_open": 16.666666666666668,
+            "upper": "inf"
+          }
+        ]
+      },
+      "crosswalk": {
+        "effective_open_lower_mps": 16.666666666666668,
+        "prohibited_sets": [
+          {
+            "source": "https://sumo-kars.local/research#crossing_advisory",
+            "lower_open": 16.666666666666668,
+            "upper": "inf"
+          },
+          {
+            "source": "https://sumo-kars.local/research#road_limit",
+            "lower_open": 16.666666666666668,
+            "upper": "inf"
+          }
+        ]
+      }
+    },
+    {
+      "paper_scenario": true,
+      "profile_kmh": 30,
+      "experimental": {
+        "effective_open_lower_mps": 8.333333333333334,
+        "prohibited_sets": [
+          {
+            "source": "https://sumo-kars.local/research#experimental_speed_zone",
+            "lower_open": 8.333333333333334,
+            "upper": "inf"
+          },
+          {
+            "source": "https://sumo-kars.local/research#road_limit",
+            "lower_open": 8.333333333333334,
+            "upper": "inf"
+          }
+        ]
+      },
+      "crosswalk": {
+        "effective_open_lower_mps": 8.333333333333334,
+        "prohibited_sets": [
+          {
+            "source": "https://sumo-kars.local/research#crossing_advisory",
+            "lower_open": 8.333333333333334,
+            "upper": "inf"
+          },
+          {
+            "source": "https://sumo-kars.local/research#road_limit",
+            "lower_open": 8.333333333333334,
+            "upper": "inf"
+          }
+        ]
+      }
+    }
+  ],
+  "source_sha256": {
+    "adjustment.py": "8ad66f1a912849ad20746fdccd6597cdcede560ab94fb22388d76cfaf33c4ade",
+    "corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+    "costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+    "dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+    "experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+    "knowledge.py": "44b4efb6f683d376ce9f15c505a7ddf892e46863fc0d4e2919e780ee663d7527",
+    "metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+    "ngsim.py": "daab0b4b6c7b54d5cf1ed16b3f2d656dea70f3bc0d25a9c55d6e9ab0bfcc61e5",
+    "ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+    "planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+    "quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+    "reachability.py": "384f3db903bb13d13a1aee7a97c762ab970e6dad47c469667788b55a8c285c7f",
+    "restrictions.py": "bd0cbc8f80f405ee1cb4b8411da1c3e40e8d08db61f65632cd7b0e50ad0c98c6",
+    "search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+    "stage2.py": "4533a000d9d14637e9c1f561f7709c1e14836b4c49da5a3a52cfdce8e8dd4ded",
+    "sumo.py": "7c1d21d3ce26ee3c8347ab48e0fffb1612cdabd8827720674eb4059003045fc2",
+    "traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+    "trajectory.py": "2a3d09074a866dc1e44c12e22ff9881832391b5264d2b4b41e97c053165c569d",
+    "viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+    "__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704"
+  },
+  "probe_body": {
+    "length": 13,
+    "width": 2.13
+  },
+  "scope": "Superseded surrogate-body diagnostic; not the actual Stage 2 ego"
+}

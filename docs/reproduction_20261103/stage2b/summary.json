@@ -1,0 +1,1120 @@
+{
+  "seed": 1211,
+  "stage3_started": false,
+  "exact_reproduction": false,
+  "command": [
+    "tools/stage2b_report.py"
+  ],
+  "static": [
+    {
+      "cap_kmh": 80,
+      "before_after_max_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "speed": 0.0
+      },
+      "speed_min": 5.0795500411121495,
+      "speed_max": 7.263384,
+      "reachable_speed_upper_over_observed_roots": 13.263384,
+      "metrics": {
+        "scenario": "static",
+        "algorithm": "research",
+        "seed": 1211,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 6.1449730763506345,
+        "acceleration_rms": 1.573613944174706,
+        "max_jerk": 34.84171637917561,
+        "final_time": 20.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 193,
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0
+      }
+    },
+    {
+      "cap_kmh": 60,
+      "before_after_max_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "speed": 0.0
+      },
+      "speed_min": 5.0795500411121495,
+      "speed_max": 7.263384,
+      "reachable_speed_upper_over_observed_roots": 13.263384,
+      "metrics": {
+        "scenario": "static",
+        "algorithm": "research",
+        "seed": 1211,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 6.1449730763506345,
+        "acceleration_rms": 1.573613944174706,
+        "max_jerk": 34.84171637917561,
+        "final_time": 20.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 193,
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0
+      }
+    },
+    {
+      "cap_kmh": 30,
+      "before_after_max_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "speed": 0.0
+      },
+      "speed_min": 3.5256576488354816,
+      "speed_max": 7.263384,
+      "reachable_speed_upper_over_observed_roots": 13.263384,
+      "metrics": {
+        "scenario": "static",
+        "algorithm": "research",
+        "seed": 1211,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 4.092244675784868,
+        "acceleration_rms": 1.5628425028138122,
+        "max_jerk": 34.94876169255837,
+        "final_time": 20.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 186,
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0
+      }
+    }
+  ],
+  "leads": [
+    {
+      "onset": 1,
+      "max_ego_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "speed": 0.0
+      },
+      "before_no_intent_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "speed": 0.0
+      },
+      "all_selected_trajectory_arrays_identical": true,
+      "first_corridor_area_no_intent": 10847.493096400001,
+      "first_corridor_area_intent": 10654.493096400001,
+      "first_plan_minimum_broadcast_longitudinal_clearance_m": 18.638426691042696,
+      "all_plans_minimum_broadcast_longitudinal_clearance_m": 18.638426691042696,
+      "observed_first_braking_time": 1.1,
+      "observed_minimum_lead_acceleration": -2.0000000000000018,
+      "broadcast_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "no_broadcast_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "no_intent_metrics": {
+        "scenario": "dynamic",
+        "algorithm": "research",
+        "seed": 1211,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 5.805978520764539,
+        "acceleration_rms": 1.4904133001917081,
+        "max_jerk": 34.8065721950721,
+        "final_time": 12.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 111,
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0
+      },
+      "intent_metrics": {
+        "scenario": "dynamic",
+        "algorithm": "research",
+        "seed": 1211,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 5.805978520764539,
+        "acceleration_rms": 1.4904133001917081,
+        "max_jerk": 34.8065721950721,
+        "final_time": 12.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 111,
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0
+      }
+    },
+    {
+      "onset": 2,
+      "max_ego_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "speed": 0.0
+      },
+      "before_no_intent_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "speed": 0.0
+      },
+      "all_selected_trajectory_arrays_identical": true,
+      "first_corridor_area_no_intent": 10847.493096400001,
+      "first_corridor_area_intent": 10847.493096400001,
+      "first_plan_minimum_broadcast_longitudinal_clearance_m": 22.638426691042696,
+      "all_plans_minimum_broadcast_longitudinal_clearance_m": 22.638426691042696,
+      "observed_first_braking_time": 2.1,
+      "observed_minimum_lead_acceleration": -2.0000000000000018,
+      "broadcast_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "no_broadcast_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "no_intent_metrics": {
+        "scenario": "dynamic",
+        "algorithm": "research",
+        "seed": 1211,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 5.856896690050595,
+        "acceleration_rms": 1.5124949069131892,
+        "max_jerk": 34.79416666638077,
+        "final_time": 12.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 111,
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0
+      },
+      "intent_metrics": {
+        "scenario": "dynamic",
+        "algorithm": "research",
+        "seed": 1211,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 5.856896690050595,
+        "acceleration_rms": 1.5124949069131892,
+        "max_jerk": 34.79416666638077,
+        "final_time": 12.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 111,
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0
+      }
+    },
+    {
+      "onset": 3,
+      "max_ego_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "speed": 0.0
+      },
+      "before_no_intent_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "speed": 0.0
+      },
+      "all_selected_trajectory_arrays_identical": true,
+      "first_corridor_area_no_intent": 10847.493096400001,
+      "first_corridor_area_intent": 10847.493096400001,
+      "first_plan_minimum_broadcast_longitudinal_clearance_m": 26.638426691042696,
+      "all_plans_minimum_broadcast_longitudinal_clearance_m": 26.638426691042696,
+      "observed_first_braking_time": 3.1,
+      "observed_minimum_lead_acceleration": -2.0000000000000018,
+      "broadcast_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "no_broadcast_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "no_intent_metrics": {
+        "scenario": "dynamic",
+        "algorithm": "research",
+        "seed": 1211,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 5.877722051526251,
+        "acceleration_rms": 1.5233471774885454,
+        "max_jerk": 34.77776132643266,
+        "final_time": 12.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 111,
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0
+      },
+      "intent_metrics": {
+        "scenario": "dynamic",
+        "algorithm": "research",
+        "seed": 1211,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 5.877722051526251,
+        "acceleration_rms": 1.5233471774885454,
+        "max_jerk": 34.77776132643266,
+        "final_time": 12.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 111,
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0
+      }
+    },
+    {
+      "onset": 4,
+      "max_ego_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "speed": 0.0
+      },
+      "before_no_intent_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "speed": 0.0
+      },
+      "all_selected_trajectory_arrays_identical": true,
+      "first_corridor_area_no_intent": 10847.493096400001,
+      "first_corridor_area_intent": 10847.493096400001,
+      "first_plan_minimum_broadcast_longitudinal_clearance_m": 29.513599999999997,
+      "all_plans_minimum_broadcast_longitudinal_clearance_m": 29.513599999999997,
+      "observed_first_braking_time": 4.1,
+      "observed_minimum_lead_acceleration": -2.0000000000000018,
+      "broadcast_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "no_broadcast_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "no_intent_metrics": {
+        "scenario": "dynamic",
+        "algorithm": "research",
+        "seed": 1211,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 5.8841419338166965,
+        "acceleration_rms": 1.5283321827909582,
+        "max_jerk": 34.777277729635564,
+        "final_time": 12.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 111,
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0
+      },
+      "intent_metrics": {
+        "scenario": "dynamic",
+        "algorithm": "research",
+        "seed": 1211,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 5.8841419338166965,
+        "acceleration_rms": 1.5283321827909582,
+        "max_jerk": 34.777277729635564,
+        "final_time": 12.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 111,
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0
+      }
+    }
+  ],
+  "measured_runs": [
+    "outputs\\stage2b_20261103\\static_controlled\\static_80",
+    "outputs\\stage2b_20261103\\static_controlled\\static_60",
+    "outputs\\stage2b_20261103\\static_controlled\\static_30",
+    "outputs\\stage2b_20261103\\construction_controlled\\construction",
+    "outputs\\stage2b_20261103\\runs\\lead_1_no_intent",
+    "outputs\\stage2b_20261103\\runs\\lead_1_intent",
+    "outputs\\stage2b_20261103\\runs\\lead_2_no_intent",
+    "outputs\\stage2b_20261103\\runs\\lead_2_intent",
+    "outputs\\stage2b_20261103\\runs\\lead_3_no_intent",
+    "outputs\\stage2b_20261103\\runs\\lead_3_intent",
+    "outputs\\stage2b_20261103\\runs\\lead_4_no_intent",
+    "outputs\\stage2b_20261103\\runs\\lead_4_intent"
+  ],
+  "static_pair_max_speed_delta": {
+    "80_60": 0.0,
+    "80_30": 2.774793014201804,
+    "60_30": 2.774793014201804
+  },
+  "construction": {
+    "before_after_max_delta": {
+      "x": 0.0,
+      "y": 0.0,
+      "speed": 0.0
+    },
+    "final": {
+      "timestamp": 30.0,
+      "x": 125.6947859273317,
+      "y": -9.48219946797069,
+      "speed": 0.0
+    },
+    "issued_commands": 47,
+    "deadband_suppressed": 253,
+    "edge_suppressed": 0,
+    "issued_with_remaining_offset_above_1cm": 38,
+    "worst_tracking_row": {
+      "time": 3.0,
+      "observed_y": -9.836191490591348,
+      "observed_speed": 5.108005384800782,
+      "target_y": -9.092727254737342,
+      "requested_offset": 0.743464235854006,
+      "command_speed": 6.607042803442742,
+      "command_issued": true,
+      "deadband_suppressed": false,
+      "edge_suppressed": false,
+      "fallback": false,
+      "horizon_y": -9.297852794820756,
+      "before": {
+        "speed_mode": 31,
+        "lane_change_mode": 512,
+        "lateral_speed": 0.6000000000000001,
+        "lateral_position_in_lane": 0.663808509408651,
+        "max_speed_lat": 1.0,
+        "left_state": [
+          [
+            "left",
+            "right",
+            "speedGain",
+            "blocked by left leader",
+            "sublane"
+          ],
+          [
+            "left",
+            "TraCI",
+            "blocked by left leader"
+          ]
+        ],
+        "right_state": [
+          [
+            "right",
+            "sublane"
+          ],
+          [
+            "left",
+            "TraCI"
+          ]
+        ],
+        "lcAccelLat": "1.00",
+        "lcMaxSpeedLatStanding": "1.00",
+        "lcMaxSpeedLatFactor": "1.00"
+      },
+      "after": {
+        "speed_mode": 31,
+        "lane_change_mode": 512,
+        "lateral_speed": 0.6000000000000001,
+        "lateral_position_in_lane": 0.663808509408651,
+        "max_speed_lat": 1.0,
+        "left_state": [
+          [
+            "left",
+            "right",
+            "speedGain",
+            "blocked by left leader",
+            "sublane"
+          ],
+          [
+            "left",
+            "TraCI",
+            "blocked by left leader"
+          ]
+        ],
+        "right_state": [
+          [
+            "right",
+            "sublane"
+          ],
+          [
+            "left",
+            "TraCI"
+          ]
+        ],
+        "lcAccelLat": "1.00",
+        "lcMaxSpeedLatStanding": "1.00",
+        "lcMaxSpeedLatFactor": "1.00"
+      },
+      "response_time": 3.1,
+      "observed_next_y": -9.76619149059135,
+      "observed_next_speed": 4.908005384800782,
+      "observed_y_delta": 0.06999999999999851,
+      "remaining_offset": 0.6734642358540075,
+      "observed_next_lateral_speed": 0.7000000000000001
+    },
+    "first_tracking_error_above_1cm": {
+      "time": 0.6,
+      "observed_y": -10.52328331479909,
+      "observed_speed": 7.2765391921683795,
+      "target_y": -10.552986454412236,
+      "requested_offset": -0.0297031396131473,
+      "command_speed": 7.3926415338176765,
+      "command_issued": true,
+      "deadband_suppressed": false,
+      "edge_suppressed": false,
+      "fallback": false,
+      "horizon_y": -9.235634107592123,
+      "before": {
+        "speed_mode": 31,
+        "lane_change_mode": 512,
+        "lateral_speed": -0.166416573995447,
+        "lateral_position_in_lane": -0.023283314799089398,
+        "max_speed_lat": 1.0,
+        "left_state": [
+          [
+            "left",
+            "sublane"
+          ],
+          [
+            "right",
+            "TraCI"
+          ]
+        ],
+        "right_state": [
+          [
+            "right",
+            "cooperative",
+            "urgent"
+          ],
+          [
+            "right",
+            "TraCI"
+          ]
+        ],
+        "lcAccelLat": "1.00",
+        "lcMaxSpeedLatStanding": "1.00",
+        "lcMaxSpeedLatFactor": "1.00"
+      },
+      "after": {
+        "speed_mode": 31,
+        "lane_change_mode": 512,
+        "lateral_speed": -0.166416573995447,
+        "lateral_position_in_lane": -0.023283314799089398,
+        "max_speed_lat": 1.0,
+        "left_state": [
+          [
+            "left",
+            "sublane"
+          ],
+          [
+            "right",
+            "TraCI"
+          ]
+        ],
+        "right_state": [
+          [
+            "right",
+            "cooperative",
+            "urgent"
+          ],
+          [
+            "right",
+            "TraCI"
+          ]
+        ],
+        "lcAccelLat": "1.00",
+        "lcMaxSpeedLatStanding": "1.00",
+        "lcMaxSpeedLatFactor": "1.00"
+      },
+      "response_time": 0.7,
+      "observed_next_y": -10.539924972198634,
+      "observed_next_speed": 7.3926415338176765,
+      "observed_y_delta": -0.016641657399544485,
+      "remaining_offset": -0.013061482213602815,
+      "observed_next_lateral_speed": -0.166416573995447
+    },
+    "mode_pairs": [
+      [
+        31,
+        512
+      ]
+    ],
+    "max_speed_lat": [
+      1.0
+    ],
+    "lcAccelLat": [
+      "1.00"
+    ],
+    "metrics": {
+      "scenario": "semi_dynamic",
+      "algorithm": "research",
+      "seed": 1211,
+      "arrived": 0,
+      "collision_events": 0,
+      "success": 0,
+      "compliant_success": 0,
+      "rule_violations": 0,
+      "planner_feasible_fraction": 0.9666666666666667,
+      "controller_intervention_samples": 10,
+      "execution_deviation_samples": 9,
+      "average_speed": 0.8807041442443907,
+      "acceleration_rms": 0.7605934502949199,
+      "max_jerk": 31.94481405033424,
+      "final_time": 30.0,
+      "end_reason": "duration_limit",
+      "synthetic_alternative": true,
+      "exact_paper_reproduction": false,
+      "sumo_safety_enabled": true,
+      "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+      "background_model_commands": 300,
+      "ngsim_derived": true,
+      "infrastructure_relaxation_would_trigger_count": 0,
+      "collision_free_arrival": 0
+    }
+  },
+  "plan_only": {
+    "cases": 37,
+    "trajectories_feasible": 35,
+    "second_area_pairs": [
+      {
+        "speed": 3.0,
+        "distance": 10.0,
+        "initial_y": -10.5,
+        "same_feasibility": true,
+        "same_trajectory": true
+      },
+      {
+        "speed": 3.0,
+        "distance": 20.0,
+        "initial_y": -10.5,
+        "same_feasibility": true,
+        "same_trajectory": true
+      },
+      {
+        "speed": 3.0,
+        "distance": 27.0,
+        "initial_y": -10.5,
+        "same_feasibility": true,
+        "same_trajectory": true
+      },
+      {
+        "speed": 3.0,
+        "distance": 40.0,
+        "initial_y": -10.5,
+        "same_feasibility": true,
+        "same_trajectory": true
+      },
+      {
+        "speed": 7.263384,
+        "distance": 10.0,
+        "initial_y": -10.5,
+        "same_feasibility": true,
+        "same_trajectory": true
+      },
+      {
+        "speed": 7.263384,
+        "distance": 20.0,
+        "initial_y": -10.5,
+        "same_feasibility": true,
+        "same_trajectory": true
+      },
+      {
+        "speed": 7.263384,
+        "distance": 27.0,
+        "initial_y": -10.5,
+        "same_feasibility": true,
+        "same_trajectory": true
+      },
+      {
+        "speed": 7.263384,
+        "distance": 40.0,
+        "initial_y": -10.5,
+        "same_feasibility": true,
+        "same_trajectory": true
+      },
+      {
+        "speed": 12.0,
+        "distance": 10.0,
+        "initial_y": -10.5,
+        "same_feasibility": true,
+        "same_trajectory": true
+      },
+      {
+        "speed": 12.0,
+        "distance": 20.0,
+        "initial_y": -10.5,
+        "same_feasibility": true,
+        "same_trajectory": true
+      },
+      {
+        "speed": 12.0,
+        "distance": 27.0,
+        "initial_y": -10.5,
+        "same_feasibility": true,
+        "same_trajectory": true
+      },
+      {
+        "speed": 12.0,
+        "distance": 40.0,
+        "initial_y": -10.5,
+        "same_feasibility": true,
+        "same_trajectory": true
+      },
+      {
+        "speed": 7.263384,
+        "distance": -23.0,
+        "initial_y": -13.5,
+        "same_feasibility": true,
+        "same_trajectory": true
+      },
+      {
+        "speed": 12.0,
+        "distance": -23.0,
+        "initial_y": -13.5,
+        "same_feasibility": true,
+        "same_trajectory": false
+      }
+    ]
+  },
+  "graph_witness": {
+    "seed": 1211,
+    "ego": {
+      "source_vehicle": 21,
+      "sumo_vehicle": "ego",
+      "x_m": 100.0,
+      "y_m": -10.5,
+      "speed_mps": 7.263384,
+      "length_m": 5.486400000000001,
+      "width_m": 2.1336
+    },
+    "retained_cells": 2493,
+    "selected_plan_feasible": true,
+    "selected_chain_cost": 40.447359621108006,
+    "selected_terminal": [
+      122.290152,
+      7.520371387513192,
+      -9.23563410759211,
+      1.0399921679017412
+    ],
+    "witness_prefix_present_in_graph": true,
+    "witness_prefix_safe_with_background_forecast": true,
+    "witness_prefix_minimum_cell_cost": 104.88698370938765,
+    "matching_cells_per_layer": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "scope": "independent feasible witness compared with unchanged DP objective; not a planner replacement"
+  },
+  "minimum_braking": [
+    {
+      "speed_mps": 3.0,
+      "minimum_distance_m": 1.130000182790007
+    },
+    {
+      "speed_mps": 7.263384,
+      "minimum_distance_m": 5.368461567831157
+    },
+    {
+      "speed_mps": 12.0,
+      "minimum_distance_m": 10.260725147721395
+    }
+  ],
+  "two_obstacle_witness": {
+    "continuous_geometry_valid": true,
+    "initial": [
+      100,
+      7.263384,
+      -10.5,
+      0
+    ],
+    "duration_seconds": 12.100000000000001,
+    "scope": "independent constructive point-mass witness; not KARS output and not SUMO replay"
+  },
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "258",
+    "time": "82.347",
+    "timestamp": "2026-11-03T10:43:11.714313+05:30",
+    "hostname": "SRINIDHI"
+  },
+  "javascript_log_tail": "ent (10.4886ms)\n\u2714 distant surfaces remain in separate spatial batches (1.1273ms)\n\u2139 tests 90\n\u2139 suites 0\n\u2139 pass 90\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 557.4503\n",
+  "input_hash_checks": [
+    {
+      "run": "outputs\\stage2b_20261103\\static_controlled\\static_80",
+      "routes": true,
+      "environment": true,
+      "network": true,
+      "ontology": true,
+      "research_config": true
+    },
+    {
+      "run": "outputs\\stage2b_20261103\\static_controlled\\static_60",
+      "routes": true,
+      "environment": true,
+      "network": true,
+      "ontology": true,
+      "research_config": true
+    },
+    {
+      "run": "outputs\\stage2b_20261103\\static_controlled\\static_30",
+      "routes": true,
+      "environment": true,
+      "network": true,
+      "ontology": true,
+      "research_config": true
+    },
+    {
+      "run": "outputs\\stage2b_20261103\\construction_controlled\\construction",
+      "routes": true,
+      "environment": true,
+      "network": true,
+      "ontology": true,
+      "research_config": true
+    },
+    {
+      "run": "outputs\\stage2b_20261103\\runs\\lead_1_no_intent",
+      "routes": true,
+      "environment": true,
+      "network": true,
+      "ontology": true,
+      "research_config": true
+    },
+    {
+      "run": "outputs\\stage2b_20261103\\runs\\lead_1_intent",
+      "routes": true,
+      "environment": true,
+      "network": true,
+      "ontology": true,
+      "research_config": true
+    },
+    {
+      "run": "outputs\\stage2b_20261103\\runs\\lead_2_no_intent",
+      "routes": true,
+      "environment": true,
+      "network": true,
+      "ontology": true,
+      "research_config": true
+    },
+    {
+      "run": "outputs\\stage2b_20261103\\runs\\lead_2_intent",
+      "routes": true,
+      "environment": true,
+      "network": true,
+      "ontology": true,
+      "research_config": true
+    },
+    {
+      "run": "outputs\\stage2b_20261103\\runs\\lead_3_no_intent",
+      "routes": true,
+      "environment": true,
+      "network": true,
+      "ontology": true,
+      "research_config": true
+    },
+    {
+      "run": "outputs\\stage2b_20261103\\runs\\lead_3_intent",
+      "routes": true,
+      "environment": true,
+      "network": true,
+      "ontology": true,
+      "research_config": true
+    },
+    {
+      "run": "outputs\\stage2b_20261103\\runs\\lead_4_no_intent",
+      "routes": true,
+      "environment": true,
+      "network": true,
+      "ontology": true,
+      "research_config": true
+    },
+    {
+      "run": "outputs\\stage2b_20261103\\runs\\lead_4_intent",
+      "routes": true,
+      "environment": true,
+      "network": true,
+      "ontology": true,
+      "research_config": true
+    }
+  ],
+  "source_sha256": {
+    "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+    "kars\\research\\actuation.py": "c55cae0dbcac6d229c6b343df11ad90bba6939b04187beec5344174dcd430ca2",
+    "kars\\research\\adjustment.py": "8ad66f1a912849ad20746fdccd6597cdcede560ab94fb22388d76cfaf33c4ade",
+    "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+    "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+    "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+    "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+    "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+    "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+    "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+    "kars\\research\\ngsim.py": "daab0b4b6c7b54d5cf1ed16b3f2d656dea70f3bc0d25a9c55d6e9ab0bfcc61e5",
+    "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+    "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+    "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+    "kars\\research\\reachability.py": "384f3db903bb13d13a1aee7a97c762ab970e6dad47c469667788b55a8c285c7f",
+    "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+    "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+    "kars\\research\\stage2.py": "4533a000d9d14637e9c1f561f7709c1e14836b4c49da5a3a52cfdce8e8dd4ded",
+    "kars\\research\\sumo.py": "f5f0adbded10539a4215a5036215b2cc5295be6adb1d635e608d37fda843043f",
+    "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+    "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+    "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+    "research_config.yaml": "d82fd2aaff8e63aedff566a08c8bd6c3f8d037d7bcacf7539f7b668f821afab6",
+    "knowledge_graph\\ontology\\research.ttl": "708d833922495982184b83aeb143a6414b3091e8a2523656e5180bbe6a594129"
+  },
+  "analysis_tools_sha256": {
+    "tools\\stage2b_graph_witness.py": "ced0bf2a808e096b062f2a5db97e6664275d58deaa101996d4953c89a73e5063",
+    "tools\\stage2b_minimum.py": "3bc4a9a1437a2a104a8baa47901ff930bc6967a80490b287d5f90a5237d93d0d",
+    "tools\\stage2b_probes.py": "948bfbdf4e8619533188b05984b4ad399a6b2f34a2ea79f23f84e88ec472aa05",
+    "tools\\stage2b_report.py": "f246fd14297179c63d564b226229df6f5421428be4fda0221d6709dcc332a166",
+    "tools\\stage2b_run.py": "fabf1180f3e641d61e9d8b49c6e227e31781c9e780fc6b7c59fe8d68bed0f08d"
+  },
+  "evidence_sha256": {
+    "caps_after.json": "fe2744df401437023eecd2d242ad39f64975b3cf36363af8148b8bfb5a1cdba8",
+    "caps_before.json": "e220cb93cd6e7fd2e8d312aecf31425ce4bcac1a5cd4986d5b5576de8a1fb9e6",
+    "construction_actuation.csv": "cafd9c75e91e09e6b2196769a4d43b8b3d3f8d0702b6da526b9d36300f812047",
+    "construction_after.csv": "bea23e6b86cbd2680718652770d914472572a99ce0ef6517416cfe3a042a0dd7",
+    "construction_profiles.png": "4b2b983975811791b5ded9b15846ce7f343dbf295120266dbd91f25efb226add",
+    "graph_witness.json": "28a495144dc65bf0e4c4330daa18e741069cfbc17f785db21441e684880f691e",
+    "lead_1_intent.csv": "14bcfb706968001df5172baeba9d54c8e150a8a54a59ada0ada391c5a83a1426",
+    "lead_1_no_intent.csv": "e91af5d9cf4dff2450c79b7cdc4cb2c1e1f3572df705b3b55f7464a71373fb99",
+    "lead_2_intent.csv": "8a4224eccce1cfaeaacbff3d067f28aee7c0ed94fdb1c589c410276835e24a24",
+    "lead_2_no_intent.csv": "240b53c50ec067c4e2ee40b4f5a95f4b4cf42d36e8a12bcf77983b38d5283c39",
+    "lead_3_intent.csv": "6e4ac47071ec0af28c638ffd8b2f607b39c78caa94bdf5c58e8155b7aa8cc3e9",
+    "lead_3_no_intent.csv": "54d8c63049aba4cd8b20129266ba4ec59c605c19ececcee8ecd52d9611fdd87b",
+    "lead_4_intent.csv": "81d2db8e6760535e4c0437e63327d1d77a97d7c13d9d04962d433d76dd7f1f07",
+    "lead_4_no_intent.csv": "078799757f7269fd8857b704aa21999f7484608e449cc0a42cd05680f07b37dd",
+    "lead_profiles.png": "9ff07bfa86b21586dd4d5dccb39d826ecbea0c564112350fb91c3639d5a7caf7",
+    "minimum_braking.json": "b4f0f3f98aeafab4105d958797551d4bcbd96be8418ddbfe523bce05a1ff3779",
+    "minimum_lookahead.json": "cb6998e2e33d2a30f387561bac87be70ebeaa224ecaa6a2a25e23a2205289b5a",
+    "plan_only.json": "0e0487b95c63b5c555585fa9b51e839006b9b4c8a059a1fa6e751e9857957155",
+    "pytest.xml": "8552fd915fe24c2df7609acd45a86490cbcb4e9b68212e3ba13671c1913c222a",
+    "static_30_after.csv": "c3a6e0a97faff33ea75ed4fede21ddc4d7722de3b47138304e0ddad5d7b8dc38",
+    "static_60_after.csv": "33f45ab1903f6087157f18c2573eac4a120eb96e515f064b73e96f6b840538b9",
+    "static_80_after.csv": "6491571df03308c9700fff93e9a412a5e31b2f5be737b4cba858ab5b6fc345f9",
+    "static_profiles.png": "6a49309bc0ecc2f78177670c5758e45e6da3272096f77c0bc679bd3bd742b8ec",
+    "two_obstacle_witness.json": "12366c70f4c5c26564246f6dbb9401037ddb23373cbfb7ca41c789d18b52b7bb"
+  }
+}
