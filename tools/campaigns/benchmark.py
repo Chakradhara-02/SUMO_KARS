@@ -1,0 +1,107 @@
+"""Matched resumable trials. Command: python tools/campaigns/benchmark.py --trials 5."""
+import argparse,concurrent.futures,copy,json,math,os,subprocess,sys,time
+from pathlib import Path
+import xml.etree.ElementTree as ET
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
+from tools.campaigns.native import base
+from tools.campaigns.common import save,record,commit,hashes,tests
+from kars.research.sumo import prepare_offline
+
+METHODS=('KARS','RS','ASTAR','FRENET')
+
+
+def conditions():
+    rows=[]
+    for source in ('synthetic','ngsim'):
+        for name,length,width in [('small',6,3),('medium',8,4.5),('large_10x4p5',10,4.5),('large_12x3',12,3)]:
+            rows.append(dict(id=f'construction_{source}_{name}',kind='construction',source=source,length=length,width=width,methods=METHODS))
+    for kind,delays in [('red_to_green',range(1,7)),('green_to_red',range(1,5)),('lead_braking',range(1,5))]:
+        for delay in delays:rows.append(dict(id=f'{kind}_{delay}',kind=kind,delay=delay,methods=('KARS','RS') if kind=='lead_braking' else METHODS))
+    for speed in (80,60,30):rows.append(dict(id=f'static_{speed}',kind='static_speed',cap_mps=speed/3.6,methods=METHODS))
+    return rows
+
+
+def specs(campaign,trials,selected=None):
+    rows=[]
+    source=json.loads((ROOT/'outputs/stage2_20261102/final/construction_figure9/manifest.json').read_text())
+    ego=next(v for v in source['ngsim']['included'] if v['sumo_vehicle']=='ego')
+    for condition in conditions():
+        if selected and condition['id'] not in selected:continue
+        c=base(condition['kind'],'stage5');c.update(paper_consistent_actuation=True,knowledge_export='current')
+        if 'cap_mps' in condition:c['experiment']['cap_mps']=condition['cap_mps']
+        if 'delay' in condition:c['experiment']['onset_seconds' if condition['kind']=='lead_braking' else 'switch_seconds']=condition['delay']
+        if condition['kind']=='construction':
+            for area in c['paper_construction']:area.update(length=condition['length'],width=condition['width'])
+            c['experiment'].update(length=condition['length'],width=condition['width'])
+        if condition.get('source')=='synthetic':
+            c.pop('ngsim_scene_dir',None);c['synthetic_ego']={'x':100,'speed':ego['speed_mps'],'length':ego['length_m'],'width':ego['width_m'],'lane':2}
+        network=ET.parse(c['network_file']).getroot()
+        route_length=sum(float(network.find(f"edge[@id='{edge}']/lane").get('length')) for edge in ('in','out'))
+        for trial in range(trials):
+            # The same j perturbations are applied before any method is chosen.
+            multiplier=.9+.2*((trial*7)%15)/14;jitter=-2+4*((trial*11)%15)/14
+            trial_config=copy.deepcopy(c);trial_config['trial_initialization']={'ego_speed_multiplier':multiplier,'background_seed':10000+trial}
+            for area in trial_config.get('paper_construction',[]):area['center']=[area['center'][0]+jitter,area['center'][1]]
+            start=100+c.get('scene_translation_x',0);speed=ego['speed_mps']*multiplier
+            if condition.get('source')=='synthetic':start=100
+            duration=math.ceil(max(0.,route_length-start)/speed*1.5+30)
+            for method in condition['methods']:
+                config=copy.deepcopy(trial_config);config.update(research_method=method,lead_intent_broadcast=method=='KARS' and condition['kind']=='lead_braking')
+                rows.append(dict(campaign=campaign,stage='stage5',condition=condition['id'],method=method,seed=10000+trial,
+                    duration=duration,scenario='semi_dynamic' if condition['kind']=='construction' else 'dynamic' if c['steps']==60 else 'static',overrides=config,
+                    trial_index=trial,obstacle_jitter_m=jitter,route_length_m=route_length,initial_speed_mps=speed,
+                    duration_policy='actual route remaining / perturbed initial speed * 1.5 + 30 s'))
+    return rows
+
+
+def run_worker(spec,timeout):
+    folder=ROOT/'results/raw'/spec['campaign']/spec['condition']/spec['method']/str(spec['seed']);folder.mkdir(parents=True,exist_ok=True)
+    checkpoint=folder/'checkpoint.json'
+    if checkpoint.exists():
+        row=json.loads(checkpoint.read_text())
+        if row.get('source_sha256')!=hashes():raise RuntimeError('Checkpoint source drift; choose a fresh campaign ID')
+        return row
+    file=folder/'spec.json';save(file,spec);start=time.perf_counter()
+    with (folder/'console.txt').open('w',encoding='utf-8') as stream:
+        process=subprocess.Popen([sys.executable,str(ROOT/'tools/campaigns/native.py'),'--spec',str(file)],cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0,start_new_session=os.name!='nt')
+        try:process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            if os.name=='nt':subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            else:
+                import signal
+                os.killpg(process.pid,signal.SIGTERM)
+            process.wait()
+            save(checkpoint,{'spec':spec,'status':'FAILED','error':'per-trial wall timeout','wall_seconds':time.perf_counter()-start,
+                'commit':commit(),'source_sha256':hashes(),'timeout_seconds':timeout})
+    if not checkpoint.exists():save(checkpoint,{'spec':spec,'status':'FAILED','error':f'worker exit {process.returncode}','commit':commit(),'source_sha256':hashes(),'wall_seconds':time.perf_counter()-start})
+    return json.loads(checkpoint.read_text())
+
+
+def main(args):
+    out=ROOT/'docs/reproduction_20261103/stage5';rows=specs(args.campaign,args.trials,args.conditions)
+    for steps in (30,60):
+        if not (out/f'offline_{steps}.json').exists():prepare_offline(out/f'offline_{steps}.json',{'steps':steps})
+    protocol={'command':sys.argv,'commit':commit(),'source_sha256':hashes(),'workers':args.workers,'timeout_seconds':args.timeout,'trials_per_cell_requested':args.trials,'specs':rows}
+    save(out/(args.campaign+'_protocol.json'),protocol);record('stage5/launch','DONE',subprocess.list2cmdline(sys.argv),str(out/(args.campaign+'_protocol.json')))
+    started=time.perf_counter();results=[]
+    # Submit one seed per cell before extending any cell; interruption remains
+    # resumable with an unambiguous attempted/completed count.
+    rows.sort(key=lambda r:(r['trial_index'],r['condition'],r['method']))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+        futures={pool.submit(run_worker,s,args.timeout):s for s in rows}
+        for f in concurrent.futures.as_completed(futures):
+            r=f.result();results.append(r);save(out/(args.campaign+'_progress.json'),{'completed_attempts':len(results),'total_requested':len(rows),
+                'elapsed_seconds':time.perf_counter()-started,'statuses':{status:sum(x['status']==status for x in results) for status in ('DONE','FAILED','BLOCKED')}})
+            print(r['spec']['condition'],r['spec']['method'],r['spec']['seed'],r['status'],flush=True)
+    save(out/(args.campaign+'_wall.json'),{'commit':commit(),'command':sys.argv,'wall_seconds':time.perf_counter()-started,'attempted':len(results),'requested':len(rows),
+         'requested_trials_per_cell':args.trials,'statuses':{status:sum(x['status']==status for x in results) for status in ('DONE','FAILED','BLOCKED')}})
+    record('stage5/campaign','DONE' if all(r['status']=='DONE' for r in results) else 'FAILED',subprocess.list2cmdline(sys.argv),str(out/(args.campaign+'_wall.json')))
+    subprocess.run([sys.executable,'tools/reports/aggregate.py',args.campaign],cwd=ROOT,check=True)
+    tests('stage5')
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--campaign',default='reference5');p.add_argument('--trials',type=int,default=5)
+    p.add_argument('--workers',type=int,default=6);p.add_argument('--timeout',type=float,default=180.)
+    p.add_argument('--conditions',nargs='+');main(p.parse_args())

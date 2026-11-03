@@ -46,6 +46,8 @@ def settings(overrides=None):
         raise ValueError('Invalid replan period')
     CostWeights(*result['alpha']);TrajectoryWeights(*result['beta'],reading=result.get('trajectory_objective_reading','three_weights'))
     if result.get('background_model') not in ('IDM_MOBIL','SUMO'):raise ValueError('Unknown background model')
+    if result.get('research_method','KARS') not in ('KARS','RS','ASTAR','FRENET'):raise ValueError('Unknown research method')
+    if result.get('knowledge_export','all') not in ('all','current'):raise ValueError('Unknown knowledge export scope')
     IDMParameters(**result['idm'])
     return result
 
@@ -219,19 +221,19 @@ def _snapshot(plan,state,ego,kg,record_graphs=True,road=None):
         trajectory={'time':[s.time for s in states],'x':[s.x for s in states],'y':[s.y for s in states],
             'world_y':[s.y for s in states],'velocity':[s.vx for s in states],
             'lane':[lane_of(s.y) for s in states],
-            'acceleration':[*plan.trajectory.controls[:,0],plan.trajectory.controls[-1,0]],'optimized':True}
+            'acceleration':[*plan.trajectory.controls[:,0],plan.trajectory.controls[-1,0]],'optimized':getattr(plan,'method','KARS') not in ('ASTAR','FRENET')}
     return {'time':state.time,'plan_time':state.time,'ego':ego.record(),'raw':raw,
         'adjusted':[r for r in raw if r['valid']],
         'edges':[(identifier[a],identifier[b]) for a,b in plan.adjustment.graph.edges] if record_graphs else [],
         'chain':[identifier[n] for n in plan.search.chain] if plan.search else [],'trajectory':trajectory,
         'candidates':[],'selected_lane':trajectory['lane'][-1] if trajectory else ego.lane,
         'diagnostics':{'raw_nodes':len(plan.raw),'feasible_nodes':len(plan.adjustment.graph),
-                       'solver':'Geometric DP + joint-dynamics SQP','timings_ms':plan.timings_ms},
+                       'solver':getattr(plan,'method','KARS')+': '+str((plan.trajectory.solver_diagnostics or {}).get('solver','no accepted trajectory') if plan.trajectory else 'no accepted trajectory'),'timings_ms':plan.timings_ms},
         'emergency':not plan.feasible,'emergency_reason':plan.reason if not plan.feasible else '',
         'constraints':[{'kind':r.kind,'source':r.source,'shape':r.region.wkt,'category':r.category,'protected':r.protected,
-                        'active':r.active,'motion':r.motion,'reference_time':r.reference_time,
+                        'active':r.active,'motion':r.motion,'acceleration':r.acceleration,'reference_time':r.reference_time,
                         'prohibited_velocity':[v if math.isfinite(v) else str(v) for v in r.prohibited_velocity] if r.prohibited_velocity else None} for r in plan.restrictions],
-        'triples':len(kg.static)+len(kg.dynamic),'research':{'method':'four-state geometric reconstruction',
+        'triples':len(kg.static)+len(kg.dynamic),'research':{'method':getattr(plan,'method','KARS')+' reconstruction',
         'timings_ms':plan.timings_ms,'reason':plan.reason,'corridor_area':plan.corridor.score if plan.corridor else None,
         'trajectory_objective':plan.trajectory.objective if plan.feasible else None,
         'backward_viability':'graph' if not plan.viability_diagnostics else plan.viability_diagnostics.get('scope','refinement failed; no certificate'),
@@ -251,6 +253,9 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
                             TrajectoryWeights(*config['beta'],reading=config.get('trajectory_objective_reading','three_weights')),config['merge_threshold'],config.get('emergency_relax_infrastructure',False),
                             corridor_revision=config.get('corridor_revision',True),continuous_viability=config.get('continuous_viability',False),
                             trajectory_solver=config.get('trajectory_solver','hybrid'),continuous_viability_mode=config.get('continuous_viability_mode','bounds'))
+    if config.get('research_method','KARS')!='KARS':
+        from .baselines import MatchedPlanner
+        planner=MatchedPlanner(planner,config['research_method'])
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
     net=Path(config.get('network_file',ROOT/'sumo/network/road.net.xml'))
     lanes=config.get('road_lanes',3);lane_width=config.get('lane_width',3.2)
@@ -289,6 +294,8 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
         if tree.getroot().find("vehicle[@id='lead']") is None:
             ET.SubElement(tree.getroot(),'vehicle',id='lead',type=ego_node.get('type'),route='main',depart='0',
                 departPos=str(start+35),departLane=ego_node.get('departLane'),departSpeed=ego_node.get('departSpeed'))
+    from .trials import initialize_trial
+    initialize_trial(tree,config,ngsim)
     if config.get('paper_consistent_actuation',False):
         # Explicit reconstructed actuator alignment, ego only. Safety modes stay
         # unchanged; background IDM/MOBIL types are never altered here.
@@ -446,7 +453,18 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
     if data.empty:raise RuntimeError('Research run produced no ego samples')
     data.to_csv(output/'ego.csv',index=False);pd.DataFrame(traffic).to_csv(output/'traffic.csv',index=False)
     if config.get('record_actuation'):atomic_json(output/'actuation.json',actuation)
-    atomic_json(output/'plans.json',plans);kg.dataset.serialize(output/'knowledge.trig',format='trig')
+    atomic_json(output/'plans.json',plans)
+    if config.get('knowledge_export','all')=='current':
+        # Storage-only scope: all operational queries above still ran unchanged.
+        # Retain static and final frame; per-plan restrictions are in plans.json.
+        from rdflib import Dataset
+        exported=Dataset()
+        for graph in (kg.static,kg.dynamic):
+            for triple in graph:exported.graph(graph.identifier).add(triple)
+        exported.serialize(output/'knowledge.trig',format='trig')
+    else:kg.dataset.serialize(output/'knowledge.trig',format='trig')
+    manifest['knowledge_export_scope']=config.get('knowledge_export','all')
+    atomic_json(output/'manifest.json',manifest)
     from .ontology_validation import validate_instances
     atomic_json(output/'ontology_instances.json',validate_instances(kg))
     atomic_json(output/'timeline.json',world.timeline)
