@@ -43,7 +43,7 @@ def test_pedestrian_standin_is_a_protected_queried_rule_and_measured_intrusion()
 
 
 def test_compact_graph_recording_preserves_the_selected_trajectory():
-    from tools.profile_research import fixture
+    from tools.probes.profile_research import fixture
     from kars.research.sumo import _snapshot
     from types import SimpleNamespace
     planner,state,kg,allowed,center,ego,_=fixture(30)

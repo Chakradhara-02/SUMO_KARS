@@ -1,0 +1,50 @@
+{
+  "ngsim": {
+    "source_sha256": "844cd75baaa178a3e395d335b0b58cb6fbd4460c7680c982b7a65c25fb5134b6",
+    "selection": {
+      "location": "peachtree",
+      "frame_time_origin_ms": 1163030300,
+      "vehicle_id": 21,
+      "start_frame": 88,
+      "frames": 31,
+      "section": 1,
+      "direction": 2
+    },
+    "included": [
+      {
+        "source_vehicle": 17,
+        "sumo_vehicle": "ngsim_17",
+        "x_m": 103.82258713112002,
+        "y_m": -7.421416678175969,
+        "speed_mps": 0.252984,
+        "length_m": 4.7244,
+        "width_m": 2.1336
+      },
+      {
+        "source_vehicle": 21,
+        "sumo_vehicle": "ego",
+        "x_m": 100.0,
+        "y_m": -10.5,
+        "speed_mps": 7.263384,
+        "length_m": 5.486400000000001,
+        "width_m": 2.1336
+      }
+    ],
+    "excluded": [
+      {
+        "vehicle_id": 15,
+        "reason": "source lateral position does not fit reconstructed lane"
+      }
+    ],
+    "initial_measured_vy": -0.2838463750531813,
+    "initial_sumo_vy": 0.0,
+    "raw_hash_verified": true,
+    "mode": "NGSIM-derived initial conditions; reconstructed three-lane road; IDM/MOBIL evolution, not replay",
+    "exact_author_subset": false,
+    "rigid_longitudinal_translation_m": 0.0,
+    "road_lanes": 6,
+    "lane_width_m": 3.0,
+    "ego_target_lane": 2
+  },
+  "scope": "frozen dimensions and initial speed for the matched design"
+}

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-03T17:49:03.155484+05:30 by Eclipse SUMO netconvert 1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\sumo\network\nodes.nod.xml"/>
+        <edge-files value="C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\docs\reproduction_20261103\stage5\network6\paper.edges.xml"/>
+    </input>
+
+    <output>
+        <output-file value="C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\docs\reproduction_20261103\stage5\network6\paper.net.xml"/>
+    </output>
+
+    <processing>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,-180.00,1000.00,180.00" origBoundary="0.00,-180.00,1000.00,180.00" projParameter="!"/>
+
+    <edge id=":center_0" function="internal">
+        <lane id=":center_0_0" index="0" speed="6.48" length="8.95" width="3.00" shape="501.60,-22.00 501.95,-19.59 503.00,-17.88 504.75,-16.84 507.20,-16.50"/>
+        <lane id=":center_0_1" index="1" speed="7.25" length="11.47" width="3.00" shape="501.60,-22.00 501.95,-18.28 503.00,-15.63 504.75,-14.03 507.20,-13.50"/>
+        <lane id=":center_0_2" index="2" speed="7.98" length="14.12" width="3.00" shape="501.60,-22.00 501.95,-16.97 503.00,-13.38 504.75,-11.22 507.20,-10.50"/>
+        <lane id=":center_0_3" index="3" speed="8.67" length="16.85" width="3.00" shape="501.60,-22.00 501.95,-15.66 503.00,-11.13 504.75,-8.41 507.20,-7.50"/>
+    </edge>
+    <edge id=":center_4" function="internal">
+        <lane id=":center_4_0" index="0" speed="10.00" length="26.00" shape="501.60,-22.00 501.60,4.00"/>
+    </edge>
+    <edge id=":center_5" function="internal">
+        <lane id=":center_5_0" index="0" speed="16.00" length="11.29" width="3.00" shape="496.00,-16.50 507.20,-16.50"/>
+        <lane id=":center_5_1" index="1" speed="16.00" length="11.29" width="3.00" shape="496.00,-13.50 507.20,-13.50"/>
+        <lane id=":center_5_2" index="2" speed="16.00" length="11.29" width="3.00" shape="496.00,-10.50 507.20,-10.50"/>
+        <lane id=":center_5_3" index="3" speed="16.00" length="11.29" width="3.00" shape="496.00,-7.50 507.20,-7.50"/>
+        <lane id=":center_5_4" index="4" speed="16.00" length="11.29" width="3.00" shape="496.00,-4.50 507.20,-4.50"/>
+        <lane id=":center_5_5" index="5" speed="16.00" length="11.29" width="3.00" shape="496.00,-4.50 499.38,-4.03 501.60,-3.00 503.82,-1.97 507.20,-1.50"/>
+    </edge>
+    <edge id=":center_11" function="internal">
+        <lane id=":center_11_0" index="0" speed="6.46" length="8.95" shape="496.00,-1.50 498.45,-1.16 500.20,-0.12 501.25,1.59 501.60,4.00"/>
+    </edge>
+
+    <edge id="cross_in" from="south" to="center" priority="-1">
+        <lane id="cross_in_0" index="0" speed="10.00" length="158.00" shape="501.60,-180.00 501.60,-22.00"/>
+    </edge>
+    <edge id="cross_out" from="center" to="north" priority="-1">
+        <lane id="cross_out_0" index="0" speed="10.00" length="176.00" shape="501.60,4.00 501.60,180.00"/>
+    </edge>
+    <edge id="in" from="west" to="center" priority="-1">
+        <lane id="in_0" index="0" speed="16.00" length="496.00" width="3.00" shape="0.00,-16.50 496.00,-16.50"/>
+        <lane id="in_1" index="1" speed="16.00" length="496.00" width="3.00" shape="0.00,-13.50 496.00,-13.50"/>
+        <lane id="in_2" index="2" speed="16.00" length="496.00" width="3.00" shape="0.00,-10.50 496.00,-10.50"/>
+        <lane id="in_3" index="3" speed="16.00" length="496.00" width="3.00" shape="0.00,-7.50 496.00,-7.50"/>
+        <lane id="in_4" index="4" speed="16.00" length="496.00" width="3.00" shape="0.00,-4.50 496.00,-4.50"/>
+        <lane id="in_5" index="5" speed="16.00" length="496.00" width="3.00" shape="0.00,-1.50 496.00,-1.50"/>
+    </edge>
+    <edge id="out" from="center" to="east" priority="-1">
+        <lane id="out_0" index="0" speed="16.00" length="492.80" width="3.00" shape="507.20,-16.50 1000.00,-16.50"/>
+        <lane id="out_1" index="1" speed="16.00" length="492.80" width="3.00" shape="507.20,-13.50 1000.00,-13.50"/>
+        <lane id="out_2" index="2" speed="16.00" length="492.80" width="3.00" shape="507.20,-10.50 1000.00,-10.50"/>
+        <lane id="out_3" index="3" speed="16.00" length="492.80" width="3.00" shape="507.20,-7.50 1000.00,-7.50"/>
+        <lane id="out_4" index="4" speed="16.00" length="492.80" width="3.00" shape="507.20,-4.50 1000.00,-4.50"/>
+        <lane id="out_5" index="5" speed="16.00" length="492.80" width="3.00" shape="507.20,-1.50 1000.00,-1.50"/>
+    </edge>
+
+    <tlLogic id="center" type="static" programID="0" offset="0">
+        <phase duration="42" state="GGGGGrrrrrrr"/>
+        <phase duration="3"  state="yyyyyrrrrrrr"/>
+        <phase duration="42" state="rrrrrGGGGGGG"/>
+        <phase duration="3"  state="rrrrryyyyyyy"/>
+    </tlLogic>
+
+    <junction id="center" type="traffic_light" x="500.00" y="0.00" incLanes="cross_in_0 in_0 in_1 in_2 in_3 in_4 in_5" intLanes=":center_0_0 :center_0_1 :center_0_2 :center_0_3 :center_4_0 :center_5_0 :center_5_1 :center_5_2 :center_5_3 :center_5_4 :center_5_5 :center_11_0" shape="500.00,4.00 503.20,4.00 503.64,1.78 504.20,1.00 504.98,0.44 505.98,0.11 507.20,0.00 507.20,-18.00 504.98,-18.44 504.20,-19.00 503.64,-19.78 503.31,-20.78 503.20,-22.00 500.00,-22.00 499.56,-19.78 499.00,-19.00 498.22,-18.44 497.22,-18.11 496.00,-18.00 496.00,0.00 498.22,0.44 499.00,1.00 499.56,1.78 499.89,2.78">
+        <request index="0"  response="011111100000" foes="011111100000" cont="0"/>
+        <request index="1"  response="011111100000" foes="011111100000" cont="0"/>
+        <request index="2"  response="011111100000" foes="011111100000" cont="0"/>
+        <request index="3"  response="011111100000" foes="011111100000" cont="0"/>
+        <request index="4"  response="111111100000" foes="111111100000" cont="0"/>
+        <request index="5"  response="000000000000" foes="000000011111" cont="0"/>
+        <request index="6"  response="000000000000" foes="000000011111" cont="0"/>
+        <request index="7"  response="000000000000" foes="000000011111" cont="0"/>
+        <request index="8"  response="000000000000" foes="000000011111" cont="0"/>
+        <request index="9"  response="000000000000" foes="000000011111" cont="0"/>
+        <request index="10" response="000000000000" foes="000000011111" cont="0"/>
+        <request index="11" response="000000000000" foes="000000010000" cont="0"/>
+    </junction>
+    <junction id="east" type="dead_end" x="1000.00" y="0.00" incLanes="out_0 out_1 out_2 out_3 out_4 out_5" intLanes="" shape="1000.00,-18.00 1000.00,0.00"/>
+    <junction id="north" type="dead_end" x="500.00" y="180.00" incLanes="cross_out_0" intLanes="" shape="503.20,180.00 500.00,180.00"/>
+    <junction id="south" type="dead_end" x="500.00" y="-180.00" incLanes="" intLanes="" shape="500.00,-180.00 503.20,-180.00"/>
+    <junction id="west" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-18.00"/>
+
+    <connection from="cross_in" to="out" fromLane="0" toLane="0" via=":center_0_0" tl="center" linkIndex="0" dir="r" state="o"/>
+    <connection from="cross_in" to="out" fromLane="0" toLane="1" via=":center_0_1" tl="center" linkIndex="1" dir="r" state="o"/>
+    <connection from="cross_in" to="out" fromLane="0" toLane="2" via=":center_0_2" tl="center" linkIndex="2" dir="r" state="o"/>
+    <connection from="cross_in" to="out" fromLane="0" toLane="3" via=":center_0_3" tl="center" linkIndex="3" dir="r" state="o"/>
+    <connection from="cross_in" to="cross_out" fromLane="0" toLane="0" via=":center_4_0" tl="center" linkIndex="4" dir="s" state="o"/>
+    <connection from="in" to="out" fromLane="0" toLane="0" via=":center_5_0" tl="center" linkIndex="5" dir="s" state="O"/>
+    <connection from="in" to="out" fromLane="1" toLane="1" via=":center_5_1" tl="center" linkIndex="6" dir="s" state="O"/>
+    <connection from="in" to="out" fromLane="2" toLane="2" via=":center_5_2" tl="center" linkIndex="7" dir="s" state="O"/>
+    <connection from="in" to="out" fromLane="3" toLane="3" via=":center_5_3" tl="center" linkIndex="8" dir="s" state="O"/>
+    <connection from="in" to="out" fromLane="4" toLane="4" via=":center_5_4" tl="center" linkIndex="9" dir="s" state="O"/>
+    <connection from="in" to="out" fromLane="4" toLane="5" via=":center_5_5" tl="center" linkIndex="10" dir="s" state="O"/>
+    <connection from="in" to="cross_out" fromLane="5" toLane="0" via=":center_11_0" tl="center" linkIndex="11" dir="l" state="O"/>
+
+    <connection from=":center_0" to="out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":center_0" to="out" fromLane="1" toLane="1" dir="r" state="M"/>
+    <connection from=":center_0" to="out" fromLane="2" toLane="2" dir="r" state="M"/>
+    <connection from=":center_0" to="out" fromLane="3" toLane="3" dir="r" state="M"/>
+    <connection from=":center_4" to="cross_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":center_5" to="out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":center_5" to="out" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":center_5" to="out" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":center_5" to="out" fromLane="3" toLane="3" dir="s" state="M"/>
+    <connection from=":center_5" to="out" fromLane="4" toLane="4" dir="s" state="M"/>
+    <connection from=":center_5" to="out" fromLane="5" toLane="5" dir="s" state="M"/>
+    <connection from=":center_11" to="cross_out" fromLane="0" toLane="0" dir="l" state="M"/>
+
+</net>

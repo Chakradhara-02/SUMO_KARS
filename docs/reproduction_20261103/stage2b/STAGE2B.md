@@ -145,15 +145,15 @@ Corrections retained in the audit trail:
 3. The first full harness invocation omitted the nested `experiment.paper_scenario` flag. Static traffic lights consequently followed the default cycle. Those static results are preserved but excluded. Corrected static and construction runs use controlled signals; construction's ego profile was identical in both invocations. Lead event control does not depend on that nested flag. The runner now sets both flags and avoids regenerating a shared network in each worker.
 4. Event windows are explicitly not arrival trials. Zero recorded collisions is not proof of universal safety or successful reproduction. No outcome was replaced on the basis of success, and no failed case was omitted from the plan-only matrix.
 
-Changed core files: `kars/research/intent.py`, `actuation.py`, `knowledge.py`, `restrictions.py`, `trajectory.py`, `sumo.py`; `knowledge_graph/ontology/research.ttl`; `tests/test_research_stage2b.py`. Added diagnostic tools: `tools/stage2b_probes.py`, `stage2b_graph_witness.py`, `stage2b_minimum.py`, `stage2b_run.py`, `stage2b_report.py`. Existing user files, the research ZIP and original map edits were preserved. The point-mass dynamics, cost weights, merge threshold, geometry size, safety modes and default horizons were not retuned.
+Changed core files: `kars/research/intent.py`, `actuation.py`, `knowledge.py`, `restrictions.py`, `trajectory.py`, `sumo.py`; `knowledge_graph/ontology/research.ttl`; `tests/test_research_stage2b.py`. Added diagnostic tools: `tools/probes/stage2b_probes.py`, `stage2b_graph_witness.py`, `stage2b_minimum.py`, `stage2b_run.py`, `stage2b_report.py`. Existing user files, the research ZIP and original map edits were preserved. The point-mass dynamics, cost weights, merge threshold, geometry size, safety modes and default horizons were not retuned.
 
 Re-run with a **new output directory** to preserve the evidence:
 
 ```powershell
-python tools/stage2b_probes.py --output outputs/stage2b_repeat/plan
-python tools/stage2b_minimum.py
-python tools/stage2b_graph_witness.py
-python tools/stage2b_run.py --output outputs/stage2b_repeat/runs --workers 3
+python tools/probes/stage2b_probes.py --output outputs/stage2b_repeat/plan
+python tools/probes/stage2b_minimum.py
+python tools/probes/stage2b_graph_witness.py
+python tools/campaigns/stage2b_run.py --output outputs/stage2b_repeat/runs --workers 3
 python -m pytest -q
 node --test tests/*.test.mjs
 ```

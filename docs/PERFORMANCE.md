@@ -13,7 +13,7 @@ Local Node.js benchmarks, 15 warmup and 60 measured searches:
 | Two-lane map, 600 actors | 42.74 / 97.52 ms | 6.92 / 9.85 ms |
 | Native city map, 947 lanes, 21 actors | 212.51 / 263.91 ms | 33.14 / 46.68 ms |
 
-The native-map comparison isolates the road-grid change after the collision optimization. Synthetic safe and offline point counts are unchanged (519 and 475). Measurements vary with machine load. Reproduce with `node tools/benchmark_reachability.mjs`; JSON captures are under artifacts/performance/.
+The native-map comparison isolates the road-grid change after the collision optimization. Synthetic safe and offline point counts are unchanged (519 and 475). Measurements vary with machine load. Reproduce with `node tools/probes/benchmark_reachability.mjs`; JSON captures are under artifacts/performance/.
 
 These are search timings, not whole-application frame rates. Headless Chrome used software rendering; its frame timings do not establish hardware GPU performance.
 
@@ -25,4 +25,4 @@ Trajectory selection retains a feasible incumbent within a small cost tolerance,
 
 Validation: 90 JavaScript tests passed, including collision parity across 500 deterministic cases, scheduling, stale results, hidden layers, path trimming, selection stability, adaptive rendering and surface batching. Browser checks passed for nearby blocked points and warning removal, offline toggling, reverse direction, and the selected parking endpoint, with no JavaScript exceptions.
 
-Rebuild both UI and worker after source changes: `python tools/build_frontend.py`.
+Rebuild both UI and worker after source changes: `python tools/campaigns/build_frontend.py`.

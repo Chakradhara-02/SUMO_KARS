@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tools.campaigns.common import save,record,commit,hashes
 from tools.probes.scenes import fixture
-from tools.profile_research import fingerprint,stages
+from tools.probes.profile_research import fingerprint,stages
 
 def main():
     out=ROOT/'docs/reproduction_20261103/stage6';rows=[]

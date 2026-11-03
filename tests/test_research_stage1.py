@@ -8,7 +8,7 @@ from kars.research.trajectory import segment_valid
 from kars.research.adjustment import adjust_reachable_set
 from kars.research.reachability import OfflineReachability
 from kars.research.viability import refine_continuous_viability
-from tools.profile_research import fixture
+from tools.probes.profile_research import fixture
 
 
 @pytest.mark.parametrize('length,width',[(a,b) for a in (6,8,10) for b in (3,4.5,6)])

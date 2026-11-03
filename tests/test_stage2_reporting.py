@@ -1,7 +1,7 @@
 import hashlib,json
 from pathlib import Path
 import pytest
-from tools.stage2_report import verify_evidence
+from tools.reports.stage2_report import verify_evidence
 
 
 def test_stage2_report_rejects_changed_measurement_source(tmp_path):

@@ -5,6 +5,8 @@ from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[2]
 
 def commit():
+    packaged=ROOT/'BUILD_COMMIT.txt'
+    if packaged.is_file():return packaged.read_text(encoding='utf-8').strip()
     return subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
 
 def save(path,value):

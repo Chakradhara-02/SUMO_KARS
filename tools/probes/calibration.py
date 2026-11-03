@@ -5,7 +5,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tools.campaigns.common import save,record,commit,tests,hashes
 from tools.probes.scenes import fixture
-from tools.research_sensitivity import parameter_inventory
+from tools.probes.research_sensitivity import parameter_inventory
 
 
 def measure(config,seed,center,dimensions=(6.,6.)):

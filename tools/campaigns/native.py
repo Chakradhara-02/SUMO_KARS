@@ -1,5 +1,5 @@
 """Checkpointed native trial. Command: python tools/campaigns/native.py --spec FILE."""
-import argparse,json,sys,time,traceback,math
+import argparse,json,sys,time,traceback,hashlib,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tools.campaigns.common import save,commit,hashes
@@ -9,8 +9,14 @@ from kars.research.stage2 import prepare_stage2_network,paper_construction_areas
 from kars.simulation import run_simulation
 
 
+def trial_folder(spec):
+    parts=[spec['campaign'],spec['condition'],spec['method'],str(spec['seed'])]
+    if not all(re.fullmatch(r'[A-Za-z0-9_-]+',str(p)) for p in parts):raise ValueError('Invalid trial path component')
+    return ROOT.joinpath('results','raw',*parts)
+
+
 def execute(spec):
-    folder=ROOT/'results/raw'/spec['campaign']/spec['condition']/spec['method']/str(spec['seed'])
+    folder=trial_folder(spec)
     checkpoint=folder/'checkpoint.json';source=hashes()
     if checkpoint.exists():
         previous=json.loads(checkpoint.read_text())
@@ -44,9 +50,15 @@ def base(kind,stage):
     six=kind=='construction';folder=ROOT/'docs/reproduction_20261103'/stage/'network6'
     net=folder/'paper.net.xml'
     if six and not net.exists():prepare_stage2_network(folder,6,3.)
+    scene=ROOT/'outputs/stage2_20261103/verified_ngsim/selected_window'
+    if not (scene/'selection.json').is_file():
+        scene=ROOT/'docs/reproduction_20261103/stage5/initial_scene'
+        meta=json.loads((scene/'selection.json').read_text(encoding='utf-8'))
+        actual=hashlib.sha256((scene/'trajectory_si.csv').read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+        if actual!=meta['initial_csv_sha256']:raise ValueError('Portable initial-scene digest mismatch')
     config={'steps':60 if kind in ('lead_braking','red_to_green','green_to_red') else 30,'dt':.1,'grid':1.,
         'paper_scenario':True,'experiment':{'kind':kind,'paper_scenario':True},'emergency_relax_infrastructure':False,
-        'record_reachable_graphs':False,'record_actuation':True,'ngsim_scene_dir':str(ROOT/'outputs/stage2_20261103/verified_ngsim/selected_window'),
+        'record_reachable_graphs':False,'record_actuation':True,'ngsim_scene_dir':str(scene),
         'scene_translation_x':0. if six else 280. if kind=='static_speed' else 340.,
         'network_file':str(net if six else ROOT/'sumo/network/road.net.xml'),
         'road_lanes':6 if six else 3,'lane_width':3. if six else 3.2,'road_ymin':-18. if six else -9.6,

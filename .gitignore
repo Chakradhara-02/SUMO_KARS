@@ -5,12 +5,7 @@ __pycache__/
 outputs/
 docs/.build/
 
-sumo_env/
-outputs/
-__pycache__/
-.pytest_cache/
 .chart-data-*/
-docs/.build/
 .env
 docs/.qa/
 .dist/
@@ -22,3 +17,12 @@ asset_sources/
 dist/
 *.log
 research_cache/
+
+*.pyc
+/results/raw/
+/docs/reproduction_*/stage*/offline_*.json
+/docs/reproduction_*/stage*/debug_offline.json
+/docs/reproduction_20261103/stage6/paper.txt
+/docs/reproduction_20261103/stage6/page_*.png
+/docs/reproduction_20261103/stage7/.package_check/
+/docs/reproduction_20261103/stage7/SUMO_KARS_Team_Project.zip

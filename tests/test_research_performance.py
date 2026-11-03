@@ -7,9 +7,9 @@ from kars.research.dynamics import PointState,PointMassModel
 from kars.research.reachability import OfflineReachability,SubReachableSet
 from kars.research.adjustment import adjust_reachable_set
 from kars.research.knowledge import Restriction
-from tools.research_probes import continuous_probe,semantic_probes
-from tools.research_sensitivity import cases
-from tools.profile_research import fixture,payload_fingerprint
+from tools.probes.research_probes import continuous_probe,semantic_probes
+from tools.probes.research_sensitivity import cases
+from tools.probes.profile_research import fixture,payload_fingerprint
 
 
 @pytest.mark.parametrize('allowed',[box(-5,-3,20,3),

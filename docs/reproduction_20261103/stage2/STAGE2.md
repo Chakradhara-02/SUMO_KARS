@@ -126,17 +126,17 @@ The main run commands are recorded in outputs/stage2_20261102/final/conditions.j
 $env:OPENBLAS_NUM_THREADS="1"
 $env:OMP_NUM_THREADS="1"
 $env:PYTHONHASHSEED="0"
-python tools/stage2_run.py --output outputs/stage2_20261102/final --scene outputs/stage2_20261102/ngsim/selected_window
+python tools/campaigns/stage2_run.py --output outputs/stage2_20261102/final --scene outputs/stage2_20261102/ngsim/selected_window
 ```
 
 Fresh analysis/test commands in this continuation:
 
 ```powershell
-python tools/ngsim_dataset.py C:/Users/srini/Downloads/export.csv --output outputs/stage2_20261103/verified_ngsim --location peachtree --origin 1163030300 --vehicle 21 --start-frame 88 --frames 31 --section 1 --direction 2
+python tools/campaigns/ngsim_dataset.py C:/Users/srini/Downloads/export.csv --output outputs/stage2_20261103/verified_ngsim --location peachtree --origin 1163030300 --vehicle 21 --start-frame 88 --frames 31 --section 1 --direction 2
 python -m pytest -q --junitxml=outputs/stage2_20261103_pytest.xml
 python -m pytest tests/test_stage2_reporting.py -q --junitxml=outputs/stage2_20261103_guard_tests.xml
 node --test tests/*.test.mjs > outputs/stage2_20261103_js.log 2>&1
-python tools/stage2_report.py --runs outputs/stage2_20261102/final --output docs/reproduction_20261103/stage2 --pytest-xml outputs/stage2_20261103_pytest.xml --additional-tests-xml outputs/stage2_20261103_guard_tests.xml --js-log outputs/stage2_20261103_js.log
+python tools/reports/stage2_report.py --runs outputs/stage2_20261102/final --output docs/reproduction_20261103/stage2 --pytest-xml outputs/stage2_20261103_pytest.xml --additional-tests-xml outputs/stage2_20261103_guard_tests.xml --js-log outputs/stage2_20261103_js.log
 ```
 
 A fresh reduced native run is separately recorded under outputs/stage2_20261103/smoke; it is not substituted for the full event windows. The original source hash mismatch guard remains active.

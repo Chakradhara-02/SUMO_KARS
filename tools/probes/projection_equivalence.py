@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tools.campaigns.common import save,record,commit,hashes
 from tools.probes.scenes import fixture
-from tools.profile_research import fingerprint,stages
+from tools.probes.profile_research import fingerprint,stages
 from kars.research import planner as planner_module
 
 

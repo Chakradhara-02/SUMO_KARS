@@ -125,14 +125,14 @@ Commands used, with BLAS/OMP threads fixed to 1 and PYTHONHASHSEED=0:
 $env:OPENBLAS_NUM_THREADS="1"
 $env:OMP_NUM_THREADS="1"
 $env:PYTHONHASHSEED="0"
-python tools/stage1_verify.py --source-root outputs/zip_accuracy_audit_20261031/project --output outputs/reproduction_fix_20261102/diagnosis_before
-python tools/stage1_verify.py --output outputs/reproduction_fix_20261102/diagnosis_after
-python tools/stage1_verify.py --phase compare --inputs outputs/reproduction_fix_20261102/diagnosis_before/inputs.json --output outputs/reproduction_fix_20261102/solver_comparison
-python tools/stage1_probes.py --source-root outputs/zip_accuracy_audit_20261031/project --output outputs/reproduction_fix_20261102/probes_before.json
-python tools/stage1_probes.py --output outputs/reproduction_fix_20261102/probes_after.json
+python tools/probes/stage1_verify.py --source-root outputs/zip_accuracy_audit_20261031/project --output outputs/reproduction_fix_20261102/diagnosis_before
+python tools/probes/stage1_verify.py --output outputs/reproduction_fix_20261102/diagnosis_after
+python tools/probes/stage1_verify.py --phase compare --inputs outputs/reproduction_fix_20261102/diagnosis_before/inputs.json --output outputs/reproduction_fix_20261102/solver_comparison
+python tools/probes/stage1_probes.py --source-root outputs/zip_accuracy_audit_20261031/project --output outputs/reproduction_fix_20261102/probes_before.json
+python tools/probes/stage1_probes.py --output outputs/reproduction_fix_20261102/probes_after.json
 python -m pytest -q --junitxml=outputs/reproduction_fix_20261102/pytest.xml
 node --test tests/*.test.mjs > outputs/reproduction_js_tests.log 2>&1
-python tools/report_stage1.py
+python tools/reports/report_stage1.py
 ```
 
 The original audit sandbox is local generated material. On a clean checkout, reconstruct that source tree from the original Git revision before rerunning the baseline, then pass its new path:
@@ -140,17 +140,17 @@ The original audit sandbox is local generated material. On a clean checkout, rec
 ```powershell
 git archive --format=zip --output=outputs/stage1_baseline.zip 00c067d
 Expand-Archive -LiteralPath outputs/stage1_baseline.zip -DestinationPath outputs/stage1_baseline
-python tools/stage1_verify.py --source-root outputs/stage1_baseline --output outputs/stage1/before
+python tools/probes/stage1_verify.py --source-root outputs/stage1_baseline --output outputs/stage1/before
 ```
 
 These clean-checkout baseline commands are documented reconstruction instructions, not a claim that the Stage 6 fresh-venv acceptance was performed. Current evidence records exact source paths and source hashes for the runs actually executed.
 
 ## Files changed
 
-- Stage 0: research_config.yaml, kars/research/sumo.py, planner.py, experiments.py; tools/research_experiments.py; tests/test_research_campaign_guards.py; stage checkpoint evidence.
+- Stage 0: research_config.yaml, kars/research/sumo.py, planner.py, experiments.py; tools/campaigns/research_experiments.py; tests/test_research_campaign_guards.py; stage checkpoint evidence.
 - Stage 1 mathematics: kars/research/trajectory.py, quadratic.py, viability.py, corridors.py, planner.py; research_config.yaml; requirements.txt.
 - Occupancy and equivalent graph operations: kars/research/knowledge.py, restrictions.py, adjustment.py, reachability.py, sumo.py.
-- Reproducibility and verification: tools/profile_research.py, stage1_verify.py, stage1_probes.py, report_stage1.py; tests/test_research_revision.py, test_research_stage1.py, test_research_moving.py, test_research_corridors.py; docs/reproduction_20261102/.
+- Reproducibility and verification: tools/probes/profile_research.py, stage1_verify.py, stage1_probes.py, report_stage1.py; tests/test_research_revision.py, test_research_stage1.py, test_research_moving.py, test_research_corridors.py; docs/reproduction_20261102/.
 
 The city demo, legacy planner implementations and user changes to the SUMO network header/startup files were not edited. The uploaded research.zip was not overwritten.
 

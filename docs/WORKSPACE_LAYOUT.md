@@ -9,7 +9,7 @@ This is the single consolidated project folder. Double-click Start_City.cmd in t
 - tests/: maintained Python and JavaScript tests.
 - docs/: guides, research references and this folder map.
 - outputs/: saved runs and historical verification evidence.
-- tools/package_for_team.py: creates dist/SUMO_KARS_Team_Project.zip.
+- tools/campaigns/package_for_team.py: creates dist/SUMO_KARS_Team_Project.zip.
 - tools/legacy/: preserved historical patch and verification scripts.
 - asset_sources/: original car geometry and conversion tools.
 - artifacts/: audit, logs, screenshots and organization records.
@@ -23,5 +23,5 @@ Run commands from this folder:
 python launch_city.py --check
 python -m pytest -q
 node --test tests/*.test.mjs
-python tools/package_for_team.py
+python tools/campaigns/package_for_team.py
 ```

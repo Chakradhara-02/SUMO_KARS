@@ -3,7 +3,7 @@ import argparse,concurrent.futures,copy,json,math,os,subprocess,sys,time
 from pathlib import Path
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
-from tools.campaigns.native import base
+from tools.campaigns.native import base,trial_folder
 from tools.campaigns.common import save,record,commit,hashes,tests
 from kars.research.sumo import prepare_offline
 
@@ -23,7 +23,9 @@ def conditions():
 
 def specs(campaign,trials,selected=None):
     rows=[]
-    source=json.loads((ROOT/'outputs/stage2_20261102/final/construction_figure9/manifest.json').read_text())
+    p=ROOT/'outputs/stage2_20261102/final/construction_figure9/manifest.json'
+    if not p.is_file():p=ROOT/'docs/reproduction_20261103/stage5/initial_scene/ego_reference.json'
+    source=json.loads(p.read_text())
     ego=next(v for v in source['ngsim']['included'] if v['sumo_vehicle']=='ego')
     for condition in conditions():
         if selected and condition['id'] not in selected:continue
@@ -55,7 +57,7 @@ def specs(campaign,trials,selected=None):
 
 
 def run_worker(spec,timeout):
-    folder=ROOT/'results/raw'/spec['campaign']/spec['condition']/spec['method']/str(spec['seed']);folder.mkdir(parents=True,exist_ok=True)
+    folder=trial_folder(spec);folder.mkdir(parents=True,exist_ok=True)
     checkpoint=folder/'checkpoint.json'
     if checkpoint.exists():
         row=json.loads(checkpoint.read_text())
