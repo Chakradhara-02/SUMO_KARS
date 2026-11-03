@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\tools\campaigns\package_for_team.py", line 8, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--python',type=Path,default=Path(sys.executable));sys.exit(package(p.parse_args().python.resolve()))
+  File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\tools\campaigns\package_verified.py", line 18, in package
+    z.extractall(extraction)
+  File "C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\zipfile.py", line 1647, in extractall
+    self._extract_member(zipinfo, path, pwd)
+  File "C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\zipfile.py", line 1701, in _extract_member
+    open(targetpath, "wb") as target:
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage7\\.package_check\\11f137b6_1793710320412906900\\SUMO_KARS\\docs\\references\\Traffic-Knowledge-Augmented_Path_Planning_for_Autonomous_Vehicles_in_Internet_of_Things.pdf'
