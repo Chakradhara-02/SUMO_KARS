@@ -1,0 +1,81 @@
+FFF...FF                                                                 [100%]
+================================== FAILURES ===================================
+_ test_static_limit_controls_crosswalk_in_both_research_entry_paths[False-80] _
+
+speed = 80, paper = False
+
+    @pytest.mark.parametrize('speed',[80,60,30])
+    @pytest.mark.parametrize('paper',[False,True])
+    def test_static_limit_controls_crosswalk_in_both_research_entry_paths(speed,paper):
+        kg=static_knowledge({'paper_scenario':paper,'experiment':{'kind':'static_speed','cap_mps':speed/3.6}})
+        for p in (Point(70,-4.8),Point(435,-4.8)):
+            caps=[r.prohibited_velocity[0] for r in kg.restrictions() if r.prohibited_velocity and r.region.covers(p)]
+>           assert min(caps)==pytest.approx(speed/3.6)
+E           assert 5.0 == 22.22222222222222 � 2.2e-05
+E             
+E             comparison failed
+E             Obtained: 5.0
+E             Expected: 22.22222222222222 � 2.2e-05
+
+tests\test_research_stage2b.py:17: AssertionError
+_ test_static_limit_controls_crosswalk_in_both_research_entry_paths[False-60] _
+
+speed = 60, paper = False
+
+    @pytest.mark.parametrize('speed',[80,60,30])
+    @pytest.mark.parametrize('paper',[False,True])
+    def test_static_limit_controls_crosswalk_in_both_research_entry_paths(speed,paper):
+        kg=static_knowledge({'paper_scenario':paper,'experiment':{'kind':'static_speed','cap_mps':speed/3.6}})
+        for p in (Point(70,-4.8),Point(435,-4.8)):
+            caps=[r.prohibited_velocity[0] for r in kg.restrictions() if r.prohibited_velocity and r.region.covers(p)]
+>           assert min(caps)==pytest.approx(speed/3.6)
+E           assert 5.0 == 16.666666666666668 � 1.7e-05
+E             
+E             comparison failed
+E             Obtained: 5.0
+E             Expected: 16.666666666666668 � 1.7e-05
+
+tests\test_research_stage2b.py:17: AssertionError
+_ test_static_limit_controls_crosswalk_in_both_research_entry_paths[False-30] _
+
+speed = 30, paper = False
+
+    @pytest.mark.parametrize('speed',[80,60,30])
+    @pytest.mark.parametrize('paper',[False,True])
+    def test_static_limit_controls_crosswalk_in_both_research_entry_paths(speed,paper):
+        kg=static_knowledge({'paper_scenario':paper,'experiment':{'kind':'static_speed','cap_mps':speed/3.6}})
+        for p in (Point(70,-4.8),Point(435,-4.8)):
+            caps=[r.prohibited_velocity[0] for r in kg.restrictions() if r.prohibited_velocity and r.region.covers(p)]
+>           assert min(caps)==pytest.approx(speed/3.6)
+E           assert 5.0 == 8.333333333333334 � 8.3e-06
+E             
+E             comparison failed
+E             Obtained: 5.0
+E             Expected: 8.333333333333334 � 8.3e-06
+
+tests\test_research_stage2b.py:17: AssertionError
+________ test_accelerating_actor_collision_between_separated_endpoints ________
+
+    def test_accelerating_actor_collision_between_separated_endpoints():
+        r=Restriction('spatial_temporal',box(.65,-.1,.75,.1),'braking',active=(0,1),motion=(0.,0.))
+        object.__setattr__(r,'acceleration',(-2.,0.))
+>       assert not segment_valid(PointState(0,0,0,0),[0,0],1,[r])
+E       AssertionError: assert not True
+E        +  where True = segment_valid(PointState(x=0, vx=0, y=0, vy=0, time=0.0), [0, 0], 1, [Restriction(kind='spatial_temporal', region=<POLYGON ((0.75 -0.1, 0.75 0.1, 0.65 0.1, 0.65 -0.1, 0.75 -0.1))>, source...bited_velocity=None, active=(0, 1), protected=False, category='infrastructure', motion=(0.0, 0.0), reference_time=0.0)])
+E        +    where PointState(x=0, vx=0, y=0, vy=0, time=0.0) = PointState(0, 0, 0, 0)
+
+tests\test_research_stage2b.py:23: AssertionError
+_____ test_braking_broadcast_is_queried_and_changes_operational_forecast ______
+
+    def test_braking_broadcast_is_queried_and_changes_operational_forecast():
+>       kg=ResearchKnowledge();kg.publish_braking_intent('lead',1.,2.,duration=2.)
+E       AttributeError: 'ResearchKnowledge' object has no attribute 'publish_braking_intent'
+
+tests\test_research_stage2b.py:27: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_research_stage2b.py::test_static_limit_controls_crosswalk_in_both_research_entry_paths[False-80]
+FAILED tests/test_research_stage2b.py::test_static_limit_controls_crosswalk_in_both_research_entry_paths[False-60]
+FAILED tests/test_research_stage2b.py::test_static_limit_controls_crosswalk_in_both_research_entry_paths[False-30]
+FAILED tests/test_research_stage2b.py::test_accelerating_actor_collision_between_separated_endpoints
+FAILED tests/test_research_stage2b.py::test_braking_broadcast_is_queried_and_changes_operational_forecast
+5 failed, 3 passed in 3.19s
