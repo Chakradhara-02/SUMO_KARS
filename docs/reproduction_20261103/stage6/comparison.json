@@ -1,0 +1,2032 @@
+{
+  "commit": "9fa272ef61822aac9c3c09777772cce87dad3819",
+  "command": [
+    "tools/reports/paper_comparison.py",
+    "reference5"
+  ],
+  "campaign": "reference5",
+  "table_I": [
+    {
+      "published": {
+        "size": "small",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "KARS",
+        "passes": 15,
+        "n": 15,
+        "average_speed": 14.884
+      },
+      "condition": "construction_synthetic_small",
+      "method": "KARS",
+      "measured": {},
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial"
+    },
+    {
+      "published": {
+        "size": "small",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "KARS",
+        "passes": 15,
+        "n": 15,
+        "average_speed": 14.884
+      },
+      "condition": "construction_ngsim_small",
+      "method": "KARS",
+      "measured": {},
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial"
+    },
+    {
+      "published": {
+        "size": "small",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "Frenetix",
+        "passes": 11,
+        "n": 15,
+        "average_speed": 13.8417
+      },
+      "condition": "construction_synthetic_small",
+      "method": "FRENET",
+      "measured": {},
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; local sampler is not Frenetix"
+    },
+    {
+      "published": {
+        "size": "small",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "Frenetix",
+        "passes": 11,
+        "n": 15,
+        "average_speed": 13.8417
+      },
+      "condition": "construction_ngsim_small",
+      "method": "FRENET",
+      "measured": {},
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; local sampler is not Frenetix"
+    },
+    {
+      "published": {
+        "size": "small",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "A*",
+        "passes": 6,
+        "n": 15,
+        "average_speed": 13.6886
+      },
+      "condition": "construction_synthetic_small",
+      "method": "ASTAR",
+      "measured": {},
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial"
+    },
+    {
+      "published": {
+        "size": "small",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "A*",
+        "passes": 6,
+        "n": 15,
+        "average_speed": 13.6886
+      },
+      "condition": "construction_ngsim_small",
+      "method": "ASTAR",
+      "measured": {},
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial"
+    },
+    {
+      "published": {
+        "size": "medium",
+        "printed_dimensions_m": [
+          8,
+          4.5
+        ],
+        "method": "KARS",
+        "passes": 14,
+        "n": 15,
+        "average_speed": 14.6859
+      },
+      "condition": "construction_synthetic_medium",
+      "method": "KARS",
+      "measured": {},
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial"
+    },
+    {
+      "published": {
+        "size": "medium",
+        "printed_dimensions_m": [
+          8,
+          4.5
+        ],
+        "method": "KARS",
+        "passes": 14,
+        "n": 15,
+        "average_speed": 14.6859
+      },
+      "condition": "construction_ngsim_medium",
+      "method": "KARS",
+      "measured": {
+        "campaign": "reference5",
+        "condition": "construction_ngsim_medium",
+        "method": "KARS",
+        "n_attempted": 1,
+        "n_completed": 0,
+        "n_failed": 1,
+        "n_blocked": 0,
+        "strict_success": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "collision_free_arrival": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "average_speed": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "acceleration_rms": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "max_jerk": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "minimum_clearance": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "controller_fallback_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_proxy_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "planning_ms": {
+          "n_replans": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial"
+    },
+    {
+      "published": {
+        "size": "medium",
+        "printed_dimensions_m": [
+          8,
+          4.5
+        ],
+        "method": "Frenetix",
+        "passes": 6,
+        "n": 15,
+        "average_speed": 13.614
+      },
+      "condition": "construction_synthetic_medium",
+      "method": "FRENET",
+      "measured": {},
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; local sampler is not Frenetix"
+    },
+    {
+      "published": {
+        "size": "medium",
+        "printed_dimensions_m": [
+          8,
+          4.5
+        ],
+        "method": "Frenetix",
+        "passes": 6,
+        "n": 15,
+        "average_speed": 13.614
+      },
+      "condition": "construction_ngsim_medium",
+      "method": "FRENET",
+      "measured": {
+        "campaign": "reference5",
+        "condition": "construction_ngsim_medium",
+        "method": "FRENET",
+        "n_attempted": 1,
+        "n_completed": 0,
+        "n_failed": 1,
+        "n_blocked": 0,
+        "strict_success": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "collision_free_arrival": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "average_speed": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "acceleration_rms": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "max_jerk": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "minimum_clearance": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "controller_fallback_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_proxy_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "planning_ms": {
+          "n_replans": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; local sampler is not Frenetix"
+    },
+    {
+      "published": {
+        "size": "medium",
+        "printed_dimensions_m": [
+          8,
+          4.5
+        ],
+        "method": "A*",
+        "passes": 5,
+        "n": 15,
+        "average_speed": 13.6908
+      },
+      "condition": "construction_synthetic_medium",
+      "method": "ASTAR",
+      "measured": {},
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial"
+    },
+    {
+      "published": {
+        "size": "medium",
+        "printed_dimensions_m": [
+          8,
+          4.5
+        ],
+        "method": "A*",
+        "passes": 5,
+        "n": 15,
+        "average_speed": 13.6908
+      },
+      "condition": "construction_ngsim_medium",
+      "method": "ASTAR",
+      "measured": {
+        "campaign": "reference5",
+        "condition": "construction_ngsim_medium",
+        "method": "ASTAR",
+        "n_attempted": 1,
+        "n_completed": 0,
+        "n_failed": 1,
+        "n_blocked": 0,
+        "strict_success": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "collision_free_arrival": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "average_speed": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "acceleration_rms": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "max_jerk": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "minimum_clearance": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "controller_fallback_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_proxy_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "planning_ms": {
+          "n_replans": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial"
+    },
+    {
+      "published": {
+        "size": "large",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "KARS",
+        "passes": 12,
+        "n": 15,
+        "average_speed": 14.5664
+      },
+      "condition": "construction_synthetic_large_10x4p5",
+      "method": "KARS",
+      "measured": {
+        "campaign": "reference5",
+        "condition": "construction_synthetic_large_10x4p5",
+        "method": "KARS",
+        "n_attempted": 1,
+        "n_completed": 0,
+        "n_failed": 1,
+        "n_blocked": 0,
+        "strict_success": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "collision_free_arrival": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "average_speed": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "acceleration_rms": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "max_jerk": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "minimum_clearance": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "controller_fallback_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_proxy_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "planning_ms": {
+          "n_replans": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; printed size is ambiguous"
+    },
+    {
+      "published": {
+        "size": "large",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "KARS",
+        "passes": 12,
+        "n": 15,
+        "average_speed": 14.5664
+      },
+      "condition": "construction_ngsim_large_10x4p5",
+      "method": "KARS",
+      "measured": {
+        "campaign": "reference5",
+        "condition": "construction_ngsim_large_10x4p5",
+        "method": "KARS",
+        "n_attempted": 1,
+        "n_completed": 0,
+        "n_failed": 1,
+        "n_blocked": 0,
+        "strict_success": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "collision_free_arrival": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "average_speed": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "acceleration_rms": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "max_jerk": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "minimum_clearance": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "controller_fallback_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_proxy_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "planning_ms": {
+          "n_replans": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; printed size is ambiguous"
+    },
+    {
+      "published": {
+        "size": "large",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "KARS",
+        "passes": 12,
+        "n": 15,
+        "average_speed": 14.5664
+      },
+      "condition": "construction_synthetic_large_12x3",
+      "method": "KARS",
+      "measured": {},
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; printed size is ambiguous"
+    },
+    {
+      "published": {
+        "size": "large",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "KARS",
+        "passes": 12,
+        "n": 15,
+        "average_speed": 14.5664
+      },
+      "condition": "construction_ngsim_large_12x3",
+      "method": "KARS",
+      "measured": {
+        "campaign": "reference5",
+        "condition": "construction_ngsim_large_12x3",
+        "method": "KARS",
+        "n_attempted": 1,
+        "n_completed": 0,
+        "n_failed": 1,
+        "n_blocked": 0,
+        "strict_success": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "collision_free_arrival": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "average_speed": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "acceleration_rms": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "max_jerk": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "minimum_clearance": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "controller_fallback_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_proxy_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "planning_ms": {
+          "n_replans": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; printed size is ambiguous"
+    },
+    {
+      "published": {
+        "size": "large",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "Frenetix",
+        "passes": 2,
+        "n": 15,
+        "average_speed": 13.1901
+      },
+      "condition": "construction_synthetic_large_10x4p5",
+      "method": "FRENET",
+      "measured": {
+        "campaign": "reference5",
+        "condition": "construction_synthetic_large_10x4p5",
+        "method": "FRENET",
+        "n_attempted": 1,
+        "n_completed": 0,
+        "n_failed": 1,
+        "n_blocked": 0,
+        "strict_success": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "collision_free_arrival": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "average_speed": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "acceleration_rms": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "max_jerk": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "minimum_clearance": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "controller_fallback_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_proxy_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "planning_ms": {
+          "n_replans": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; local sampler is not Frenetix; printed size is ambiguous"
+    },
+    {
+      "published": {
+        "size": "large",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "Frenetix",
+        "passes": 2,
+        "n": 15,
+        "average_speed": 13.1901
+      },
+      "condition": "construction_ngsim_large_10x4p5",
+      "method": "FRENET",
+      "measured": {
+        "campaign": "reference5",
+        "condition": "construction_ngsim_large_10x4p5",
+        "method": "FRENET",
+        "n_attempted": 1,
+        "n_completed": 0,
+        "n_failed": 1,
+        "n_blocked": 0,
+        "strict_success": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "collision_free_arrival": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "average_speed": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "acceleration_rms": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "max_jerk": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "minimum_clearance": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "controller_fallback_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_proxy_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "planning_ms": {
+          "n_replans": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; local sampler is not Frenetix; printed size is ambiguous"
+    },
+    {
+      "published": {
+        "size": "large",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "Frenetix",
+        "passes": 2,
+        "n": 15,
+        "average_speed": 13.1901
+      },
+      "condition": "construction_synthetic_large_12x3",
+      "method": "FRENET",
+      "measured": {},
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; local sampler is not Frenetix; printed size is ambiguous"
+    },
+    {
+      "published": {
+        "size": "large",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "Frenetix",
+        "passes": 2,
+        "n": 15,
+        "average_speed": 13.1901
+      },
+      "condition": "construction_ngsim_large_12x3",
+      "method": "FRENET",
+      "measured": {
+        "campaign": "reference5",
+        "condition": "construction_ngsim_large_12x3",
+        "method": "FRENET",
+        "n_attempted": 1,
+        "n_completed": 0,
+        "n_failed": 1,
+        "n_blocked": 0,
+        "strict_success": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "collision_free_arrival": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "average_speed": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "acceleration_rms": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "max_jerk": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "minimum_clearance": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "controller_fallback_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_proxy_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "planning_ms": {
+          "n_replans": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; local sampler is not Frenetix; printed size is ambiguous"
+    },
+    {
+      "published": {
+        "size": "large",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "A*",
+        "passes": 2,
+        "n": 15,
+        "average_speed": 13.6296
+      },
+      "condition": "construction_synthetic_large_10x4p5",
+      "method": "ASTAR",
+      "measured": {
+        "campaign": "reference5",
+        "condition": "construction_synthetic_large_10x4p5",
+        "method": "ASTAR",
+        "n_attempted": 1,
+        "n_completed": 0,
+        "n_failed": 1,
+        "n_blocked": 0,
+        "strict_success": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "collision_free_arrival": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "average_speed": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "acceleration_rms": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "max_jerk": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "minimum_clearance": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "controller_fallback_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_proxy_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "planning_ms": {
+          "n_replans": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; printed size is ambiguous"
+    },
+    {
+      "published": {
+        "size": "large",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "A*",
+        "passes": 2,
+        "n": 15,
+        "average_speed": 13.6296
+      },
+      "condition": "construction_ngsim_large_10x4p5",
+      "method": "ASTAR",
+      "measured": {
+        "campaign": "reference5",
+        "condition": "construction_ngsim_large_10x4p5",
+        "method": "ASTAR",
+        "n_attempted": 1,
+        "n_completed": 0,
+        "n_failed": 1,
+        "n_blocked": 0,
+        "strict_success": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "collision_free_arrival": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "average_speed": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "acceleration_rms": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "max_jerk": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "minimum_clearance": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "controller_fallback_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_proxy_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "planning_ms": {
+          "n_replans": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; printed size is ambiguous"
+    },
+    {
+      "published": {
+        "size": "large",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "A*",
+        "passes": 2,
+        "n": 15,
+        "average_speed": 13.6296
+      },
+      "condition": "construction_synthetic_large_12x3",
+      "method": "ASTAR",
+      "measured": {},
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; printed size is ambiguous"
+    },
+    {
+      "published": {
+        "size": "large",
+        "printed_dimensions_m": [
+          6,
+          3
+        ],
+        "method": "A*",
+        "passes": 2,
+        "n": 15,
+        "average_speed": 13.6296
+      },
+      "condition": "construction_ngsim_large_12x3",
+      "method": "ASTAR",
+      "measured": {
+        "campaign": "reference5",
+        "condition": "construction_ngsim_large_12x3",
+        "method": "ASTAR",
+        "n_attempted": 1,
+        "n_completed": 0,
+        "n_failed": 1,
+        "n_blocked": 0,
+        "strict_success": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "collision_free_arrival": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "average_speed": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "acceleration_rms": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "max_jerk": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "minimum_clearance": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "controller_fallback_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "sumo_intervention_proxy_count": {
+          "n_valid": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "planning_ms": {
+          "n_replans": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "assessment": "inconsistent",
+      "reason": "no completed full-route trial; printed size is ambiguous"
+    }
+  ],
+  "dynamic": [
+    {
+      "table": "table_II",
+      "condition": "red_to_green_1",
+      "method": "KARS",
+      "published": [
+        0.0572,
+        0.225
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.5995331874043979,
+        "ci95": [
+          1.5995331874043979,
+          1.5995331874043979
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.86728506308932,
+        "ci95": [
+          34.86728506308932,
+          34.86728506308932
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_II",
+      "condition": "red_to_green_1",
+      "method": "RS",
+      "published": [
+        0.1749,
+        0.7823
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.5995331874043979,
+        "ci95": [
+          1.5995331874043979,
+          1.5995331874043979
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.86728506308932,
+        "ci95": [
+          34.86728506308932,
+          34.86728506308932
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_II",
+      "condition": "red_to_green_2",
+      "method": "KARS",
+      "published": [
+        0.1313,
+        0.3
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.5767875349639022,
+        "ci95": [
+          1.5767875349639022,
+          1.5767875349639022
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.86866107886806,
+        "ci95": [
+          34.86866107886806,
+          34.86866107886806
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_II",
+      "condition": "red_to_green_2",
+      "method": "RS",
+      "published": [
+        0.2783,
+        0.8621
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.5767875349639022,
+        "ci95": [
+          1.5767875349639022,
+          1.5767875349639022
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.86866107886806,
+        "ci95": [
+          34.86866107886806,
+          34.86866107886806
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_II",
+      "condition": "red_to_green_3",
+      "method": "KARS",
+      "published": [
+        0.2368,
+        0.5776
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.5511297467108032,
+        "ci95": [
+          1.5511297467108032,
+          1.5511297467108032
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.87104312005813,
+        "ci95": [
+          34.87104312005813,
+          34.87104312005813
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_II",
+      "condition": "red_to_green_3",
+      "method": "RS",
+      "published": [
+        0.3521,
+        1.2096
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.5511297467108032,
+        "ci95": [
+          1.5511297467108032,
+          1.5511297467108032
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.87104312005813,
+        "ci95": [
+          34.87104312005813,
+          34.87104312005813
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_II",
+      "condition": "red_to_green_4",
+      "method": "KARS",
+      "published": [
+        0.2355,
+        0.6015
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.5183357880944508,
+        "ci95": [
+          1.5183357880944508,
+          1.5183357880944508
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.87359601324574,
+        "ci95": [
+          34.87359601324574,
+          34.87359601324574
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_II",
+      "condition": "red_to_green_4",
+      "method": "RS",
+      "published": [
+        0.2978,
+        1.0601
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.5183357880944508,
+        "ci95": [
+          1.5183357880944508,
+          1.5183357880944508
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.87359601324574,
+        "ci95": [
+          34.87359601324574,
+          34.87359601324574
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_II",
+      "condition": "red_to_green_5",
+      "method": "KARS",
+      "published": [
+        0.2465,
+        0.5989
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.477508588974429,
+        "ci95": [
+          1.477508588974429,
+          1.477508588974429
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.87607691871489,
+        "ci95": [
+          34.87607691871489,
+          34.87607691871489
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_II",
+      "condition": "red_to_green_5",
+      "method": "RS",
+      "published": [
+        0.2917,
+        1.0601
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.477508588974429,
+        "ci95": [
+          1.477508588974429,
+          1.477508588974429
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.87607691871489,
+        "ci95": [
+          34.87607691871489,
+          34.87607691871489
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_II",
+      "condition": "red_to_green_6",
+      "method": "KARS",
+      "published": [
+        0.2432,
+        1.0507
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.4244328319185429,
+        "ci95": [
+          1.4244328319185429,
+          1.4244328319185429
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 33.31291649711526,
+        "ci95": [
+          33.31291649711526,
+          33.31291649711526
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_II",
+      "condition": "red_to_green_6",
+      "method": "RS",
+      "published": [
+        0.2837,
+        1.0601
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.4227731520581597,
+        "ci95": [
+          1.4227731520581597,
+          1.4227731520581597
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 33.31291649711526,
+        "ci95": [
+          33.31291649711526,
+          33.31291649711526
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_III",
+      "condition": "green_to_red_1",
+      "method": "KARS",
+      "published": [
+        0.2432,
+        1.0507
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.4227731520581597,
+        "ci95": [
+          1.4227731520581597,
+          1.4227731520581597
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 33.31291649711526,
+        "ci95": [
+          33.31291649711526,
+          33.31291649711526
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_III",
+      "condition": "green_to_red_1",
+      "method": "RS",
+      "published": [
+        0.6476,
+        4.5608
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.4227731520581597,
+        "ci95": [
+          1.4227731520581597,
+          1.4227731520581597
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 33.31291649711526,
+        "ci95": [
+          33.31291649711526,
+          33.31291649711526
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_III",
+      "condition": "green_to_red_2",
+      "method": "KARS",
+      "published": [
+        0.2923,
+        0.9916
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.443648203466795,
+        "ci95": [
+          1.443648203466795,
+          1.443648203466795
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.83193476029277,
+        "ci95": [
+          34.83193476029277,
+          34.83193476029277
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_III",
+      "condition": "green_to_red_2",
+      "method": "RS",
+      "published": [
+        0.6845,
+        4.5025
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.443648203466795,
+        "ci95": [
+          1.443648203466795,
+          1.443648203466795
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.83193476029277,
+        "ci95": [
+          34.83193476029277,
+          34.83193476029277
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_III",
+      "condition": "green_to_red_3",
+      "method": "KARS",
+      "published": [
+        0.186,
+        0.7013
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.4696832954060624,
+        "ci95": [
+          1.4696832954060624,
+          1.4696832954060624
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.841087060039904,
+        "ci95": [
+          34.841087060039904,
+          34.841087060039904
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_III",
+      "condition": "green_to_red_3",
+      "method": "RS",
+      "published": [
+        0.287,
+        1.689
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.4696832954060624,
+        "ci95": [
+          1.4696832954060624,
+          1.4696832954060624
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.841087060039904,
+        "ci95": [
+          34.841087060039904,
+          34.841087060039904
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_III",
+      "condition": "green_to_red_4",
+      "method": "KARS",
+      "published": [
+        0.0171,
+        0.0548
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.5022955361776498,
+        "ci95": [
+          1.5022955361776498,
+          1.5022955361776498
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.8498496353735,
+        "ci95": [
+          34.8498496353735,
+          34.8498496353735
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_III",
+      "condition": "green_to_red_4",
+      "method": "RS",
+      "published": [
+        0.3644,
+        2.0662
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.5022955361776498,
+        "ci95": [
+          1.5022955361776498,
+          1.5022955361776498
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.8498496353735,
+        "ci95": [
+          34.8498496353735,
+          34.8498496353735
+        ]
+      },
+      "source": "signal_windows",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; diagnostic prefix only"
+    },
+    {
+      "table": "table_IV",
+      "condition": "lead_braking_1",
+      "method": "KARS",
+      "published": [
+        0.112,
+        0.5496
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.4534878552602106,
+        "ci95": [
+          1.4534878552602106,
+          1.4534878552602106
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 33.53214341129964,
+        "ci95": [
+          33.53214341129964,
+          33.53214341129964
+        ]
+      },
+      "source": "stage2c",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; fixed-seed intent ablation"
+    },
+    {
+      "table": "table_IV",
+      "condition": "lead_braking_1",
+      "method": "RS",
+      "published": [
+        0.4546,
+        2.897
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.4534878552602106,
+        "ci95": [
+          1.4534878552602106,
+          1.4534878552602106
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 33.53214341129964,
+        "ci95": [
+          33.53214341129964,
+          33.53214341129964
+        ]
+      },
+      "source": "stage2c",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; fixed-seed intent ablation"
+    },
+    {
+      "table": "table_IV",
+      "condition": "lead_braking_2",
+      "method": "KARS",
+      "published": [
+        0.1316,
+        0.4835
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.506378068629636,
+        "ci95": [
+          1.506378068629636,
+          1.506378068629636
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 33.8827172350404,
+        "ci95": [
+          33.8827172350404,
+          33.8827172350404
+        ]
+      },
+      "source": "stage2c",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; fixed-seed intent ablation"
+    },
+    {
+      "table": "table_IV",
+      "condition": "lead_braking_2",
+      "method": "RS",
+      "published": [
+        0.5159,
+        3.6551
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.506378068629636,
+        "ci95": [
+          1.506378068629636,
+          1.506378068629636
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 33.8827172350404,
+        "ci95": [
+          33.8827172350404,
+          33.8827172350404
+        ]
+      },
+      "source": "stage2c",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; fixed-seed intent ablation"
+    },
+    {
+      "table": "table_IV",
+      "condition": "lead_braking_3",
+      "method": "KARS",
+      "published": [
+        0.0446,
+        0.3241
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.530916467088406,
+        "ci95": [
+          1.530916467088406,
+          1.530916467088406
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.07216015931708,
+        "ci95": [
+          34.07216015931708,
+          34.07216015931708
+        ]
+      },
+      "source": "stage2c",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; fixed-seed intent ablation"
+    },
+    {
+      "table": "table_IV",
+      "condition": "lead_braking_3",
+      "method": "RS",
+      "published": [
+        0.491,
+        3.7285
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.530916467088406,
+        "ci95": [
+          1.530916467088406,
+          1.530916467088406
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.07216015931708,
+        "ci95": [
+          34.07216015931708,
+          34.07216015931708
+        ]
+      },
+      "source": "stage2c",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; fixed-seed intent ablation"
+    },
+    {
+      "table": "table_IV",
+      "condition": "lead_braking_4",
+      "method": "KARS",
+      "published": [
+        0.0421,
+        0.3242
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.540896392639001,
+        "ci95": [
+          1.540896392639001,
+          1.540896392639001
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.13257871719908,
+        "ci95": [
+          34.13257871719908,
+          34.13257871719908
+        ]
+      },
+      "source": "stage2c",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; fixed-seed intent ablation"
+    },
+    {
+      "table": "table_IV",
+      "condition": "lead_braking_4",
+      "method": "RS",
+      "published": [
+        0.4424,
+        3.341
+      ],
+      "ax_rms": {
+        "n_valid": 1,
+        "mean": 1.540896392639001,
+        "ci95": [
+          1.540896392639001,
+          1.540896392639001
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.13257871719908,
+        "ci95": [
+          34.13257871719908,
+          34.13257871719908
+        ]
+      },
+      "source": "stage2c",
+      "assessment": "inconsistent",
+      "reason": "published point outside measured CI; fixed-seed intent ablation"
+    }
+  ]
+}

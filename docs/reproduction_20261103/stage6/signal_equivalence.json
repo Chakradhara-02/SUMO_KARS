@@ -1,0 +1,76 @@
+{
+  "command": "read paired executed ego.csv and route hashes",
+  "analysis_commit": "9fa272ef61822aac9c3c09777772cce87dad3819",
+  "pairs": [
+    {
+      "condition": "green_to_red_1",
+      "seed": 10000,
+      "max_speed_delta": 0.0,
+      "max_x_delta": 0.0,
+      "matched_routes": true
+    },
+    {
+      "condition": "green_to_red_2",
+      "seed": 10000,
+      "max_speed_delta": 0.0,
+      "max_x_delta": 0.0,
+      "matched_routes": true
+    },
+    {
+      "condition": "green_to_red_3",
+      "seed": 10000,
+      "max_speed_delta": 0.0,
+      "max_x_delta": 0.0,
+      "matched_routes": true
+    },
+    {
+      "condition": "green_to_red_4",
+      "seed": 10000,
+      "max_speed_delta": 0.0,
+      "max_x_delta": 0.0,
+      "matched_routes": true
+    },
+    {
+      "condition": "red_to_green_1",
+      "seed": 10000,
+      "max_speed_delta": 0.0,
+      "max_x_delta": 0.0,
+      "matched_routes": true
+    },
+    {
+      "condition": "red_to_green_2",
+      "seed": 10000,
+      "max_speed_delta": 0.0,
+      "max_x_delta": 0.0,
+      "matched_routes": true
+    },
+    {
+      "condition": "red_to_green_3",
+      "seed": 10000,
+      "max_speed_delta": 0.0,
+      "max_x_delta": 0.0,
+      "matched_routes": true
+    },
+    {
+      "condition": "red_to_green_4",
+      "seed": 10000,
+      "max_speed_delta": 0.0,
+      "max_x_delta": 0.0,
+      "matched_routes": true
+    },
+    {
+      "condition": "red_to_green_5",
+      "seed": 10000,
+      "max_speed_delta": 0.0,
+      "max_x_delta": 0.0,
+      "matched_routes": true
+    },
+    {
+      "condition": "red_to_green_6",
+      "seed": 10000,
+      "max_speed_delta": 0.011724903735975012,
+      "max_x_delta": 0.004008459430281164,
+      "matched_routes": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Adversarial documentation audit
+
+Scope: current research entry points, research reports and the distinction between the city demo, matched local baselines and published evidence. Historical artifacts retain their original source and measurements. They are marked historical rather than silently updated with new values.
+
+| Claim or possible misreading | Evidence and correction |
+|---|---|
+| Native default smoothing is SQP | The paper names SQP. The registered current fixture replay selected direct convex QP; README and the native diagnostic label now say which solver is actually selected. SLSQP and hybrid remain available. |
+| The old follow-up is the latest sweep or its solver failures are still the current result | The dated follow-up is archived. The current ledger, Stage 2c solver replay and Stage 3 disjoint calibration/evaluation replace that claim. Its historical outcomes are not combined with current counts. |
+| An old checklist percentage is exact reproduction accuracy | A checklist score measures its own historical rubric only. It cannot establish equality of equations, trajectories or published trials. The index reports evidence and missing scope instead of a fidelity percentage. |
+| Local RS/A*/Frenet results are author-version independent baselines | The Stage 4 report names the local restrictions and actuators. RS is a current-frame ablation, A* shares the lattice, and the sampler is not Frenetix. Table rows explicitly identify those mismatches. |
+| Finite-horizon feasibility, stopping safely, or a zero-collision prefix is arrival success | Strict success requires a verified arrival plus zero collisions and supported-rule samples. Interrupted and absent runs are not silently turned into successes or zeros for unavailable means. Diagnostic windows are reported separately. |
+| A completed five- or fifteen-trial campaign supports broad performance claims | The full-route campaign has a measured runtime blocker. Its recorded attempts and pending slots are distinct; unsupported full-route means remain unavailable. |
+| Every retained reachable state has continuous continuation | Default backward viability is on graph cells. Continuous validation is for the selected trajectory and its modeled constraints. Optional refinements and known counterexamples do not justify a global proof. |
+| The fitted weights, braking protocol, scene or large construction dimensions are recovered author settings | The inventory distinguishes values stated in the paper from defaults and reconstruction choices. The calibration split, both Equation 29 readings and alternative geometry hypotheses are explicit. The reference uses source-derived initial conditions with IDM/MOBIL, not trajectory replay. |
+| Semantic forecasts enforce all traffic laws and guarantee physical safety | The supported rule set, conservative footprint approximation and known actuator discrepancy are documented. A tested modeled constraint check is not arbitrary future-traffic safety. |
+| Full RDF history or full raw cell graphs are always exported | Compact campaign storage intentionally keeps current RDF and selected-chain data; it does not change the operational query view. The native equivalence regression checks controls and executed profiles. |
+| Tracking-deviation samples are authoritative SUMO override counts | The true counter is unavailable. It is null; the separate measured proxy is labeled and never substituted into the exact field. |
+| Faster geometry makes the system real time | Profiled stages and deadline failures are reported separately. No real-time guarantee or city-display FPS inference is supported by these measurements. |
+| The inherited lock and historical test counts describe the fresh environment | The pinned dependency closure and clean environment logs are current. Older evidence retains its original environment and source hash. External SUMO remains an explicit dependency. |
+
+No paper number is treated as a local measurement. No initial-state, objective, safety or result-selection setting was changed to improve agreement after comparison. The evidence supports a documented reconstruction with behavioral and runtime failures, not exact reproduction.

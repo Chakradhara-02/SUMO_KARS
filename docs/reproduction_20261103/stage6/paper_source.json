@@ -1,0 +1,6 @@
+{
+  "path": "C:\\Users\\srini\\OneDrive\\Desktop\\Traffic-Knowledge-Augmented_Path_Planning_for_Autonomous_Vehicles_in_Internet_of_Things.pdf",
+  "sha256": "188a8a57215f995cba829d81955bac046f726791352967df4596c0d29d6d5d50",
+  "pages": 15,
+  "command": "pypdf PdfReader extract_text layout"
+}

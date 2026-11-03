@@ -447,3 +447,11 @@ Generated from the current code/configuration in this run. Paper source claims a
     "both_beta_readings": "three_weights: beta1 accel + beta2 jerk + beta3 reference; printed_beta2 uses beta2 for reference"
   }
 }
+
+## Queried road and crosswalk constants
+
+- `default_crosswalk`: 5.0 m/s, effective local default, **not** recovered author value.
+- `default_downstream_zone`: 8.0 m/s, effective local default, **not** recovered author value.
+- `default_road`: 16.0 m/s, effective local default, **not** recovered author value.
+- The scenario-dependent paper-mode posted limits are 80/60/30 km/h. The local approach cap equals the scenario cap; that equality does not recover the authors' initial speeds or maps.
+- The exact local source-scene selection, dataset hash and code commit are in `additional_parameter_provenance.json`.

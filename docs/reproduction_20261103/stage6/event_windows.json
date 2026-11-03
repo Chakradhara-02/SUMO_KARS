@@ -1,0 +1,487 @@
+{
+  "commit": "9fa272ef61822aac9c3c09777772cce87dad3819",
+  "command": [
+    "tools/reports/paper_comparison.py",
+    "reference5"
+  ],
+  "window_seconds": 6,
+  "complete_prefix_only": true,
+  "trials": [
+    {
+      "condition": "green_to_red_1",
+      "method": "KARS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.165721928594531,
+        "acceleration_rms": 1.4227731520581597,
+        "max_jerk": 33.31291649711526,
+        "x_at_3s": 455.48211129673473,
+        "x_at_6s": 470.34062701156705,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "green_to_red_1",
+      "method": "RS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.165721928594531,
+        "acceleration_rms": 1.4227731520581597,
+        "max_jerk": 33.31291649711526,
+        "x_at_3s": 455.48211129673473,
+        "x_at_6s": 470.34062701156705,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "green_to_red_2",
+      "method": "KARS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.181882909464692,
+        "acceleration_rms": 1.443648203466795,
+        "max_jerk": 34.83193476029277,
+        "x_at_3s": 455.5213323999939,
+        "x_at_6s": 470.4375928967882,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "green_to_red_2",
+      "method": "RS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "f3aa3a67d6cffb86d3e8a93075cf16e8ad96de8b",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.181882909464692,
+        "acceleration_rms": 1.443648203466795,
+        "max_jerk": 34.83193476029277,
+        "x_at_3s": 455.5213323999939,
+        "x_at_6s": 470.4375928967882,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "green_to_red_3",
+      "method": "KARS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "f3aa3a67d6cffb86d3e8a93075cf16e8ad96de8b",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.196234243788725,
+        "acceleration_rms": 1.4696832954060624,
+        "max_jerk": 34.841087060039904,
+        "x_at_3s": 455.5473182241408,
+        "x_at_6s": 470.5237009027323,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "green_to_red_3",
+      "method": "RS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "f3aa3a67d6cffb86d3e8a93075cf16e8ad96de8b",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.196234243788725,
+        "acceleration_rms": 1.4696832954060624,
+        "max_jerk": 34.841087060039904,
+        "x_at_3s": 455.5473182241408,
+        "x_at_6s": 470.5237009027323,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "green_to_red_4",
+      "method": "KARS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "f3aa3a67d6cffb86d3e8a93075cf16e8ad96de8b",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.208825769073238,
+        "acceleration_rms": 1.5022955361776498,
+        "max_jerk": 34.8498496353735,
+        "x_at_3s": 455.5473182241408,
+        "x_at_6s": 470.5992500544395,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "green_to_red_4",
+      "method": "RS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "f3aa3a67d6cffb86d3e8a93075cf16e8ad96de8b",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.208825769073238,
+        "acceleration_rms": 1.5022955361776498,
+        "max_jerk": 34.8498496353735,
+        "x_at_3s": 455.5473182241408,
+        "x_at_6s": 470.5992500544395,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "red_to_green_1",
+      "method": "KARS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.226186603099395,
+        "acceleration_rms": 1.5995331874043979,
+        "max_jerk": 34.86728506308932,
+        "x_at_3s": 455.5473182241408,
+        "x_at_6s": 470.7034150585963,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "red_to_green_1",
+      "method": "RS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.226186603099395,
+        "acceleration_rms": 1.5995331874043979,
+        "max_jerk": 34.86728506308932,
+        "x_at_3s": 455.5473182241408,
+        "x_at_6s": 470.7034150585963,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "red_to_green_2",
+      "method": "KARS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.213256366164756,
+        "acceleration_rms": 1.5767875349639022,
+        "max_jerk": 34.86866107886806,
+        "x_at_3s": 455.5105949457981,
+        "x_at_6s": 470.6258336369886,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "red_to_green_2",
+      "method": "RS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.213256366164756,
+        "acceleration_rms": 1.5767875349639022,
+        "max_jerk": 34.86866107886806,
+        "x_at_3s": 455.5105949457981,
+        "x_at_6s": 470.6258336369886,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "red_to_green_3",
+      "method": "KARS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.1965588048435185,
+        "acceleration_rms": 1.5511297467108032,
+        "max_jerk": 34.87104312005813,
+        "x_at_3s": 455.48211129673473,
+        "x_at_6s": 470.5256482690611,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "red_to_green_3",
+      "method": "RS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.1965588048435185,
+        "acceleration_rms": 1.5511297467108032,
+        "max_jerk": 34.87104312005813,
+        "x_at_3s": 455.48211129673473,
+        "x_at_6s": 470.5256482690611,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "red_to_green_4",
+      "method": "KARS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.183831269872615,
+        "acceleration_rms": 1.5183357880944508,
+        "max_jerk": 34.87359601324574,
+        "x_at_3s": 455.48211129673473,
+        "x_at_6s": 470.4492830592356,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "red_to_green_4",
+      "method": "RS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.183831269872615,
+        "acceleration_rms": 1.5183357880944508,
+        "max_jerk": 34.87359601324574,
+        "x_at_3s": 455.48211129673473,
+        "x_at_6s": 470.4492830592356,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "red_to_green_5",
+      "method": "KARS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.173415751657065,
+        "acceleration_rms": 1.477508588974429,
+        "max_jerk": 34.87607691871489,
+        "x_at_3s": 455.48211129673473,
+        "x_at_6s": 470.3867899499422,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "red_to_green_5",
+      "method": "RS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.173415751657065,
+        "acceleration_rms": 1.477508588974429,
+        "max_jerk": 34.87607691871489,
+        "x_at_3s": 455.48211129673473,
+        "x_at_6s": 470.3867899499422,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "red_to_green_6",
+      "method": "KARS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.165053852022828,
+        "acceleration_rms": 1.4244328319185429,
+        "max_jerk": 33.31291649711526,
+        "x_at_3s": 455.48211129673473,
+        "x_at_6s": 470.33661855213677,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "red_to_green_6",
+      "method": "RS",
+      "seed": 10000,
+      "source_campaign": "signal_windows",
+      "source_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.165721928594531,
+        "acceleration_rms": 1.4227731520581597,
+        "max_jerk": 33.31291649711526,
+        "x_at_3s": 455.48211129673473,
+        "x_at_6s": 470.34062701156705,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "lead_braking_1",
+      "method": "KARS",
+      "seed": 1211,
+      "source_campaign": "stage2c",
+      "source_commit": "a5e5fad8ae63179b8c68eac57886b64f38706d4d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.99638145942721,
+        "acceleration_rms": 1.4534878552602106,
+        "max_jerk": 33.53214341129964,
+        "x_at_3s": 457.6893235402235,
+        "x_at_6s": 475.2519503565633,
+        "initial_x": 440.0,
+        "initial_speed": 7.263384
+      }
+    },
+    {
+      "condition": "lead_braking_1",
+      "method": "RS",
+      "seed": 1211,
+      "source_campaign": "stage2c",
+      "source_commit": "a5e5fad8ae63179b8c68eac57886b64f38706d4d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.99638145942721,
+        "acceleration_rms": 1.4534878552602106,
+        "max_jerk": 33.53214341129964,
+        "x_at_3s": 457.6893235402235,
+        "x_at_6s": 475.2519503565633,
+        "initial_x": 440.0,
+        "initial_speed": 7.263384
+      }
+    },
+    {
+      "condition": "lead_braking_2",
+      "method": "KARS",
+      "seed": 1211,
+      "source_campaign": "stage2c",
+      "source_commit": "a5e5fad8ae63179b8c68eac57886b64f38706d4d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 6.023136942147811,
+        "acceleration_rms": 1.506378068629636,
+        "max_jerk": 33.8827172350404,
+        "x_at_3s": 457.70939604140625,
+        "x_at_6s": 475.41248325288683,
+        "initial_x": 440.0,
+        "initial_speed": 7.263384
+      }
+    },
+    {
+      "condition": "lead_braking_2",
+      "method": "RS",
+      "seed": 1211,
+      "source_campaign": "stage2c",
+      "source_commit": "a5e5fad8ae63179b8c68eac57886b64f38706d4d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 6.023136942147811,
+        "acceleration_rms": 1.506378068629636,
+        "max_jerk": 33.8827172350404,
+        "x_at_3s": 457.70939604140625,
+        "x_at_6s": 475.41248325288683,
+        "initial_x": 440.0,
+        "initial_speed": 7.263384
+      }
+    },
+    {
+      "condition": "lead_braking_3",
+      "method": "KARS",
+      "seed": 1211,
+      "source_campaign": "stage2c",
+      "source_commit": "a5e5fad8ae63179b8c68eac57886b64f38706d4d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 6.031512899357053,
+        "acceleration_rms": 1.530916467088406,
+        "max_jerk": 34.07216015931708,
+        "x_at_3s": 457.71055914341446,
+        "x_at_6s": 475.46273899614226,
+        "initial_x": 440.0,
+        "initial_speed": 7.263384
+      }
+    },
+    {
+      "condition": "lead_braking_3",
+      "method": "RS",
+      "seed": 1211,
+      "source_campaign": "stage2c",
+      "source_commit": "a5e5fad8ae63179b8c68eac57886b64f38706d4d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 6.031512899357053,
+        "acceleration_rms": 1.530916467088406,
+        "max_jerk": 34.07216015931708,
+        "x_at_3s": 457.71055914341446,
+        "x_at_6s": 475.46273899614226,
+        "initial_x": 440.0,
+        "initial_speed": 7.263384
+      }
+    },
+    {
+      "condition": "lead_braking_4",
+      "method": "KARS",
+      "seed": 1211,
+      "source_campaign": "stage2c",
+      "source_commit": "a5e5fad8ae63179b8c68eac57886b64f38706d4d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 6.034093843972079,
+        "acceleration_rms": 1.540896392639001,
+        "max_jerk": 34.13257871719908,
+        "x_at_3s": 457.71055914341446,
+        "x_at_6s": 475.4782246638325,
+        "initial_x": 440.0,
+        "initial_speed": 7.263384
+      }
+    },
+    {
+      "condition": "lead_braking_4",
+      "method": "RS",
+      "seed": 1211,
+      "source_campaign": "stage2c",
+      "source_commit": "a5e5fad8ae63179b8c68eac57886b64f38706d4d",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 6.034093843972079,
+        "acceleration_rms": 1.540896392639001,
+        "max_jerk": 34.13257871719908,
+        "x_at_3s": 457.71055914341446,
+        "x_at_6s": 475.4782246638325,
+        "initial_x": 440.0,
+        "initial_speed": 7.263384
+      }
+    }
+  ]
+}

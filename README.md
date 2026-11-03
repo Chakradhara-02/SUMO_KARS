@@ -1,20 +1,22 @@
-# Research reconstruction (30 October 2026)
+# Research reconstruction
 
 Latest formula audit: [KARS_FORMULA_USAGE.md](KARS_FORMULA_USAGE.md) maps all
 31 numbered equations to code, tests, runtime/API use and remaining limits.
 This applies to `--algorithm research`; city/legacy planners are different.
 Eq. 29 has explicit `three_weights` and `printed_beta2` configuration readings.
 
-Latest measurements, exact before/after comparisons, graph mutation probes,
-the continuous-state counterexample and the 96-case parameter sweep are in
-[KARS_RESEARCH_FOLLOWUP.md](KARS_RESEARCH_FOLLOWUP.md). The reference remains
+The [run ledger](docs/reproduction_20261103/LEDGER.md) and
+[held-out parameter report](docs/reproduction_20261103/stage3/STAGE3.md) give
+current measurements. [KARS_RESEARCH_FOLLOWUP.md](KARS_RESEARCH_FOLLOWUP.md)
+is a historical checkpoint. The reference remains
 NGSIM-derived initial scenes with IDM/MOBIL background traffic; no replay.
 
 The experimental `research` algorithm runs four-state dynamics, required offline
 geometric reachable sets, semantic RDF/SPARQL restrictions, backward graph
-viability, physical-area corridors, geometric DP and constrained SQP in native
+viability, physical-area corridors, geometric DP and certified convex QP in native
 SUMO. It is a tested reconstruction; original-paper experimental fidelity is
-incomplete. City and legacy planners remain separately available.
+incomplete. SLSQP and hybrid remain selectable. City and legacy planners remain
+separately available.
 
 Read [KARS_PAPER_ALIGNMENT.md](KARS_PAPER_ALIGNMENT.md),
 [KARS_EXPERIMENTAL_RESULTS.md](KARS_EXPERIMENTAL_RESULTS.md) and
@@ -29,8 +31,10 @@ python tools/validate_reproduction.py
 python tools/research_experiments.py --manifest-only
 ```
 
-Use the tested versions recorded in KARS_VALIDATION.json; the inherited lock
-file describes a different environment. Restart existing dashboard processes
+Use the pinned Python environment in
+[Stage 6 requirements](docs/reproduction_20261103/stage6/requirements-pinned.txt)
+with external SUMO. The older validation JSON and legacy lock describe previous
+environments. Restart existing dashboard processes
 to load new Python code. Research planning can take seconds per replan;
 real-time performance is not established.
 

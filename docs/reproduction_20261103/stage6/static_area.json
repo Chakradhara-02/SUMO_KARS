@@ -1,0 +1,45 @@
+{
+  "commit": "f3aa3a67d6cffb86d3e8a93075cf16e8ad96de8b",
+  "command": [
+    "tools/probes/static_area.py"
+  ],
+  "scope": "terminal-layer union, not a digitization of Fig.7",
+  "rows": [
+    {
+      "cap_kmh": 80,
+      "seed": 1211,
+      "terminal_cells": 89,
+      "terminal_area_m2": 86.62753799999996,
+      "initial_state": [
+        380.0,
+        7.263384,
+        -4.800000000000023,
+        0.0
+      ]
+    },
+    {
+      "cap_kmh": 60,
+      "seed": 1211,
+      "terminal_cells": 89,
+      "terminal_area_m2": 86.62753799999996,
+      "initial_state": [
+        380.0,
+        7.263384,
+        -4.800000000000023,
+        0.0
+      ]
+    },
+    {
+      "cap_kmh": 30,
+      "seed": 1211,
+      "terminal_cells": 33,
+      "terminal_area_m2": 32.62753799999996,
+      "initial_state": [
+        380.0,
+        7.263384,
+        -4.800000000000023,
+        0.0
+      ]
+    }
+  ]
+}

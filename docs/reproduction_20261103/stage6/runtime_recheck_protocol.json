@@ -1,0 +1,75 @@
+{
+  "commit": "9fa272ef61822aac9c3c09777772cce87dad3819",
+  "command": [
+    "tools/campaigns/runtime_recheck.py"
+  ],
+  "selection": "first lexicographic timed-out KARS scene; exact frozen inputs, same wall deadline, one worker",
+  "spec": {
+    "campaign": "runtime_recheck",
+    "stage": "stage6",
+    "condition": "construction_ngsim_large_10x4p5",
+    "method": "KARS",
+    "seed": 10000,
+    "duration": 234,
+    "scenario": "semi_dynamic",
+    "overrides": {
+      "steps": 30,
+      "dt": 0.1,
+      "grid": 1.0,
+      "paper_scenario": true,
+      "experiment": {
+        "kind": "construction",
+        "paper_scenario": true,
+        "length": 10,
+        "width": 4.5
+      },
+      "emergency_relax_infrastructure": false,
+      "record_reachable_graphs": false,
+      "record_actuation": true,
+      "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+      "scene_translation_x": 0.0,
+      "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+      "road_lanes": 6,
+      "lane_width": 3.0,
+      "road_ymin": -18.0,
+      "road_ymax": 0.0,
+      "road_center_y": -9.0,
+      "rule_speed_tolerance": 1e-06,
+      "ego_target_lane": 2,
+      "paper_construction": [
+        {
+          "name": "work_truck",
+          "center": [
+            128.0,
+            -7.5
+          ],
+          "length": 10,
+          "width": 4.5
+        },
+        {
+          "name": "temporary_barrier",
+          "center": [
+            176.0,
+            -13.5
+          ],
+          "length": 10,
+          "width": 4.5
+        }
+      ],
+      "paper_consistent_actuation": true,
+      "knowledge_export": "current",
+      "trial_initialization": {
+        "ego_speed_multiplier": 0.9,
+        "background_seed": 10000
+      },
+      "research_method": "KARS",
+      "lead_intent_broadcast": false
+    },
+    "trial_index": 0,
+    "obstacle_jitter_m": -2.0,
+    "route_length_m": 988.8,
+    "initial_speed_mps": 6.537045600000001,
+    "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s"
+  },
+  "timeout": 180.0
+}

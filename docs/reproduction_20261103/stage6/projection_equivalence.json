@@ -1,0 +1,197 @@
+{
+  "commit": "9fa272ef61822aac9c3c09777772cce87dad3819",
+  "before_commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+  "command": [
+    "tools/probes/projection_equivalence.py",
+    "--before",
+    "590fadb"
+  ],
+  "source_sha256": {
+    "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+    "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+    "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+    "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+    "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+    "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+    "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+    "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+    "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+    "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+    "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+    "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+    "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+    "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+    "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+    "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+    "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+    "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+    "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+    "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+    "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+    "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+    "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+    "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+    "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+  },
+  "scope": "matched same-process geometry/adjustment; repeated-root warm cache, no solver retuning",
+  "cases": [
+    {
+      "steps": 30,
+      "seed": 9101,
+      "exact": true,
+      "records": [
+        {
+          "mode": "before",
+          "repeat": 0,
+          "wall_seconds": 0.9845832999999402,
+          "cpu_seconds": 0.9375,
+          "feasible": true,
+          "plan_hash": "1800a6f5cf1a6e5c76d4bedce8ca940c9f8922ccc2d6ccd354dc7b6c3ffceec1",
+          "raw_geometry_hash": "f867009934024a9c481e62cf5effd547701888f6146d039048079c2420cc7467",
+          "stages": {
+            "graph_generation_ms": 58.19569999948726,
+            "adjustment_ms": 84.33270000023185,
+            "corridor_search_ms": 146.09269999709795,
+            "DP_ms": 103.27810000308091,
+            "smoothing_ms": 302.4285999999847,
+            "SPARQL_and_configuration_space_ms": 134.18730000194046,
+            "merging_ms": 17.517800002678996
+          }
+        },
+        {
+          "mode": "before",
+          "repeat": 1,
+          "wall_seconds": 1.7343733999987307,
+          "cpu_seconds": 1.734375,
+          "feasible": true,
+          "plan_hash": "1800a6f5cf1a6e5c76d4bedce8ca940c9f8922ccc2d6ccd354dc7b6c3ffceec1",
+          "raw_geometry_hash": "f867009934024a9c481e62cf5effd547701888f6146d039048079c2420cc7467",
+          "stages": {
+            "graph_generation_ms": 167.70939999696566,
+            "adjustment_ms": 197.1460000022489,
+            "corridor_search_ms": 366.150199999538,
+            "DP_ms": 323.5323000008066,
+            "smoothing_ms": 371.5166000001773,
+            "SPARQL_and_configuration_space_ms": 74.7217999996792,
+            "merging_ms": 29.763399998046225
+          }
+        },
+        {
+          "mode": "after",
+          "repeat": 0,
+          "wall_seconds": 1.8019977000003564,
+          "cpu_seconds": 1.765625,
+          "feasible": true,
+          "plan_hash": "1800a6f5cf1a6e5c76d4bedce8ca940c9f8922ccc2d6ccd354dc7b6c3ffceec1",
+          "raw_geometry_hash": "f867009934024a9c481e62cf5effd547701888f6146d039048079c2420cc7467",
+          "stages": {
+            "graph_generation_ms": 113.96520000198507,
+            "adjustment_ms": 160.72699999858742,
+            "corridor_search_ms": 430.85969999810914,
+            "DP_ms": 302.1066000001156,
+            "smoothing_ms": 434.22970000028727,
+            "SPARQL_and_configuration_space_ms": 59.20419999893056,
+            "merging_ms": 31.266200003301492
+          }
+        },
+        {
+          "mode": "after",
+          "repeat": 1,
+          "wall_seconds": 2.0987018999985594,
+          "cpu_seconds": 2.078125,
+          "feasible": true,
+          "plan_hash": "1800a6f5cf1a6e5c76d4bedce8ca940c9f8922ccc2d6ccd354dc7b6c3ffceec1",
+          "raw_geometry_hash": "f867009934024a9c481e62cf5effd547701888f6146d039048079c2420cc7467",
+          "stages": {
+            "graph_generation_ms": 216.82280000095489,
+            "adjustment_ms": 209.27560000200174,
+            "corridor_search_ms": 452.2168999974383,
+            "DP_ms": 369.1228999996383,
+            "smoothing_ms": 436.20519999967655,
+            "SPARQL_and_configuration_space_ms": 92.74070000174106,
+            "merging_ms": 39.100099998904625
+          }
+        }
+      ]
+    },
+    {
+      "steps": 60,
+      "seed": 9101,
+      "exact": true,
+      "records": [
+        {
+          "mode": "before",
+          "repeat": 0,
+          "wall_seconds": 21.515681699998822,
+          "cpu_seconds": 21.25,
+          "feasible": true,
+          "plan_hash": "28427937f5e084fb14ca0ccc5cdb79b7c4feae06417f4ced4ec2bfe8529a3400",
+          "raw_geometry_hash": "29c2743a0d1fef6382e4897a67bb64724d354650bf29e4fcbe7c918787c2fd16",
+          "stages": {
+            "graph_generation_ms": 2054.633699997794,
+            "adjustment_ms": 4255.787099998997,
+            "corridor_search_ms": 4817.328400000406,
+            "DP_ms": 3841.6651000006823,
+            "smoothing_ms": 1167.9336999986845,
+            "SPARQL_and_configuration_space_ms": 172.49289999745088,
+            "merging_ms": 1659.2119000015373
+          }
+        },
+        {
+          "mode": "before",
+          "repeat": 1,
+          "wall_seconds": 22.939335399998527,
+          "cpu_seconds": 22.4375,
+          "feasible": true,
+          "plan_hash": "28427937f5e084fb14ca0ccc5cdb79b7c4feae06417f4ced4ec2bfe8529a3400",
+          "raw_geometry_hash": "29c2743a0d1fef6382e4897a67bb64724d354650bf29e4fcbe7c918787c2fd16",
+          "stages": {
+            "graph_generation_ms": 3128.2591999988654,
+            "adjustment_ms": 4315.469700002723,
+            "corridor_search_ms": 5715.649499998108,
+            "DP_ms": 3741.360899999563,
+            "smoothing_ms": 1022.1626999991713,
+            "SPARQL_and_configuration_space_ms": 106.50779999923543,
+            "merging_ms": 1169.3448000005446
+          }
+        },
+        {
+          "mode": "after",
+          "repeat": 0,
+          "wall_seconds": 21.900041700002475,
+          "cpu_seconds": 21.4375,
+          "feasible": true,
+          "plan_hash": "28427937f5e084fb14ca0ccc5cdb79b7c4feae06417f4ced4ec2bfe8529a3400",
+          "raw_geometry_hash": "29c2743a0d1fef6382e4897a67bb64724d354650bf29e4fcbe7c918787c2fd16",
+          "stages": {
+            "graph_generation_ms": 3741.8971000006422,
+            "adjustment_ms": 3969.9457000024267,
+            "corridor_search_ms": 5133.578599998145,
+            "DP_ms": 3735.1144999993267,
+            "smoothing_ms": 934.1339000020525,
+            "SPARQL_and_configuration_space_ms": 119.35779999839724,
+            "merging_ms": 1073.8784999994095
+          }
+        },
+        {
+          "mode": "after",
+          "repeat": 1,
+          "wall_seconds": 17.690231600001425,
+          "cpu_seconds": 17.515625,
+          "feasible": true,
+          "plan_hash": "28427937f5e084fb14ca0ccc5cdb79b7c4feae06417f4ced4ec2bfe8529a3400",
+          "raw_geometry_hash": "29c2743a0d1fef6382e4897a67bb64724d354650bf29e4fcbe7c918787c2fd16",
+          "stages": {
+            "graph_generation_ms": 2028.0512999997882,
+            "adjustment_ms": 3627.1913000018685,
+            "corridor_search_ms": 3720.138399999996,
+            "DP_ms": 2989.8850999998103,
+            "smoothing_ms": 803.9485000008426,
+            "SPARQL_and_configuration_space_ms": 111.18770000030054,
+            "merging_ms": 1017.1582000002672
+          }
+        }
+      ]
+    }
+  ]
+}

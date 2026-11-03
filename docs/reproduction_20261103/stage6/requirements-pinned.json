@@ -1,0 +1,21 @@
+{
+  "commit": "9cb98cda253850ba6a9b43362014108c5ccb67cf",
+  "top_level": [
+    "numpy",
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "shapely",
+    "rdflib",
+    "networkx",
+    "PyYAML",
+    "traci",
+    "sumolib",
+    "osqp",
+    "pytest",
+    "streamlit"
+  ],
+  "package_count": 61,
+  "command": "recursive importlib metadata installed dependency closure; markers extra empty",
+  "scope": "fresh Python packages; external SUMO remains a separately recorded executable"
+}

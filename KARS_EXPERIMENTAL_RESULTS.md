@@ -1,3 +1,5 @@
+> **Historical checkpoint.** Claims and measurements below belong to their recorded source. See the [current ledger](docs/reproduction_20261103/LEDGER.md) and [Stage 2c closeout](docs/reproduction_20261103/stage2c/STAGE2C.md) for the current solver and run status. Do not treat earlier coverage scores as reproduction accuracy.
+
 # Measured evidence and paper comparison
 
 Reference: Chen et al., *Traffic-Knowledge-Augmented Path Planning for Autonomous Vehicles in Internet of Things*, IEEE IoT Journal 12(23), DOI 10.1109/JIOT.2025.3613790. Paper values below were read from supplied PDF Table I, page 51448. They are reference values, never generated outputs.

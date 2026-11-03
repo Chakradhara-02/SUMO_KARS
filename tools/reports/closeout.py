@@ -48,7 +48,7 @@ def main():
                 if mode=='intent':kg.publish_braking_intent('lead',onset,2,duration=2,published=p['time'])
                 kg.add_vehicle('lead',lead,observed.length,observed.width,60,.1)
                 constraints=[{**r.__dict__,'region':r.region.wkt} for r in kg.restrictions()]
-                clearance=margin(p,lead,onset,mode=='intent')-observed.length
+                clearance=float(margin(p,lead,onset,mode=='intent')-observed.length)
                 rows.append({'time':p['time'],'onset':onset,'lead_distance_front_to_front':float(observed.x-p['ego']['x']),
                     'minimum_continuous_longitudinal_clearance_m':clearance,'binding_at_1e_6m':clearance<=1e-6,
                     'restrictions':constraints,'chosen_plan':p['trajectory']})

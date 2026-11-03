@@ -1,0 +1,30 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+___________ test_paper_construction_replaces_legacy_placeholder_ids ___________
+
+    def test_paper_construction_replaces_legacy_placeholder_ids():
+        tree=ET.ElementTree(ET.fromstring('<routes><vehicle id="ego" depart="0"/><vehicle id="work_truck" depart="0"/><vehicle id="temporary_barrier" depart="10"/></routes>'))
+        add_construction_actors(tree,paper_construction_areas(),6,3.)
+>       assert Counter(n.get('id') for n in tree.getroot().findall('vehicle'))=={'ego':1,'work_truck':1,'temporary_barrier':1}
+E       AssertionError: assert Counter({'wor... 2, 'ego': 1}) == {'ego': 1, 'w...y_barrier': 1}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'work_truck': 2} != {'work_truck': 1}
+E         {'temporary_barrier': 2} != {'temporary_barrier': 1}
+E         Use -v to get more diff
+
+tools\probes\stage6_regressions_draft.py:12: AssertionError
+_____ test_translation_cache_preserves_exact_projected_geometry_and_times _____
+
+    def test_translation_cache_preserves_exact_projected_geometry_and_times():
+>       assert hasattr(rs,'_translated_cell'),'Immutable translation cache missing'
+E       AssertionError: Immutable translation cache missing
+E       assert False
+E        +  where False = hasattr(rs, '_translated_cell')
+
+tools\probes\stage6_regressions_draft.py:17: AssertionError
+=========================== short test summary info ===========================
+FAILED tools/probes/stage6_regressions_draft.py::test_paper_construction_replaces_legacy_placeholder_ids
+FAILED tools/probes/stage6_regressions_draft.py::test_translation_cache_preserves_exact_projected_geometry_and_times
+2 failed in 3.41s

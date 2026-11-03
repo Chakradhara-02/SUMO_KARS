@@ -1,0 +1,46 @@
+{
+  "source": "Supplied IEEE PDF, DOI 10.1109/JIOT.2025.3613790; visually transcribed during this run from rendered PDF pages 11, 12, 14",
+  "source_kind": "published values, not locally measured outcomes",
+  "table_I": [
+    {"size":"small","printed_dimensions_m":[6,3],"method":"KARS","passes":15,"n":15,"average_speed":14.8840},
+    {"size":"small","printed_dimensions_m":[6,3],"method":"Frenetix","passes":11,"n":15,"average_speed":13.8417},
+    {"size":"small","printed_dimensions_m":[6,3],"method":"A*","passes":6,"n":15,"average_speed":13.6886},
+    {"size":"medium","printed_dimensions_m":[8,4.5],"method":"KARS","passes":14,"n":15,"average_speed":14.6859},
+    {"size":"medium","printed_dimensions_m":[8,4.5],"method":"Frenetix","passes":6,"n":15,"average_speed":13.6140},
+    {"size":"medium","printed_dimensions_m":[8,4.5],"method":"A*","passes":5,"n":15,"average_speed":13.6908},
+    {"size":"large","printed_dimensions_m":[6,3],"method":"KARS","passes":12,"n":15,"average_speed":14.5664},
+    {"size":"large","printed_dimensions_m":[6,3],"method":"Frenetix","passes":2,"n":15,"average_speed":13.1901},
+    {"size":"large","printed_dimensions_m":[6,3],"method":"A*","passes":2,"n":15,"average_speed":13.6296}
+  ],
+  "table_II": {
+    "kind":"red_to_green",
+    "rows":[
+      {"delay":1,"KARS":[0.0572,0.2250],"RS":[0.1749,0.7823]},
+      {"delay":2,"KARS":[0.1313,0.3000],"RS":[0.2783,0.8621]},
+      {"delay":3,"KARS":[0.2368,0.5776],"RS":[0.3521,1.2096]},
+      {"delay":4,"KARS":[0.2355,0.6015],"RS":[0.2978,1.0601]},
+      {"delay":5,"KARS":[0.2465,0.5989],"RS":[0.2917,1.0601]},
+      {"delay":6,"KARS":[0.2432,1.0507],"RS":[0.2837,1.0601]}
+    ]
+  },
+  "table_III": {
+    "kind":"green_to_red",
+    "rows":[
+      {"delay":1,"KARS":[0.2432,1.0507],"RS":[0.6476,4.5608]},
+      {"delay":2,"KARS":[0.2923,0.9916],"RS":[0.6845,4.5025]},
+      {"delay":3,"KARS":[0.1860,0.7013],"RS":[0.2870,1.6890]},
+      {"delay":4,"KARS":[0.0171,0.0548],"RS":[0.3644,2.0662]}
+    ]
+  },
+  "table_IV": {
+    "kind":"lead_braking",
+    "rows":[
+      {"delay":1,"KARS":[0.1120,0.5496],"RS":[0.4546,2.8970]},
+      {"delay":2,"KARS":[0.1316,0.4835],"RS":[0.5159,3.6551]},
+      {"delay":3,"KARS":[0.0446,0.3241],"RS":[0.4910,3.7285]},
+      {"delay":4,"KARS":[0.0421,0.3242],"RS":[0.4424,3.3410]}
+    ]
+  },
+  "dynamic_metric_order":["ax_RMS_mps2","max_jerk_mps3"],
+  "ambiguities":["Table I prints 6x3 m for both small and large; preserve ambiguity", "Published Frenetix is not the implemented Frenet-sampling baseline", "Author per-trial conditions, software revisions, weights and uncertainty are unavailable"]
+}

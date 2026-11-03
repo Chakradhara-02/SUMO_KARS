@@ -1,3 +1,5 @@
+> **Historical checkpoint.** Claims and measurements below belong to their recorded source. See the [current ledger](docs/reproduction_20261103/LEDGER.md) and [Stage 2c closeout](docs/reproduction_20261103/stage2c/STAGE2C.md) for the current solver and run status. Do not treat earlier coverage scores as reproduction accuracy.
+
 # KARS reproduction plan
 
 Reference: Chen et al., IEEE IoT Journal 12(23), DOI 10.1109/JIOT.2025.3613790. Supplied 15-page PDF read, including equations 1-31, Algorithm 1, Figures 1-16, Tables I-IV. Audit and both probe scripts read. Existing Python, RDF/SPARQL, SUMO, frontend and test paths inspected. Preserve legacy and city behavior; implement research modules with independent numerical tests. Never conflate browser bicycle previews with research control.

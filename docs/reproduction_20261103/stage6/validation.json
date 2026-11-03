@@ -1,0 +1,11 @@
+{
+  "commit": "9fa272ef61822aac9c3c09777772cce87dad3819",
+  "command": [
+    "tools/campaigns/validate_stage6.py"
+  ],
+  "interpreter": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage6\\.venv\\Scripts\\python.exe",
+  "geometry_equivalent": true,
+  "synthetic_native_startup_fixed": true,
+  "fresh_native_reduced_passed": true,
+  "full_tests_passed": true
+}

@@ -1,0 +1,53 @@
+         32521236 function calls (32471744 primitive calls) in 113.800 seconds
+
+   Ordered by: cumulative time
+   List reduced from 572 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.030    0.030  114.155  114.155 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\planner.py:54(plan)
+        9    0.000    0.000  100.988   11.221 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\planner.py:56(run)
+   831114    6.405    0.000   41.726    0.000 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\shapely\decorators.py:73(wrapped)
+        1    0.000    0.000   27.112   27.112 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\planner.py:107(<lambda>)
+        1    2.595    2.595   27.112   27.112 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\search.py:23(witness_dynamic_programming)
+        1    0.000    0.000   23.081   23.081 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\planner.py:87(<lambda>)
+        1    0.623    0.623   23.080   23.080 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\corridors.py:42(drivable_areas)
+        1    0.028    0.028   22.589   22.589 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\planner.py:60(<lambda>)
+        1    3.887    3.887   22.561   22.561 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\adjustment.py:22(adjust_reachable_set)
+123404/94382    0.531    0.000   20.901    0.000 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\shapely\decorators.py:171(wrapper)
+       62    8.815    0.142   18.230    0.294 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\networkx\classes\digraph.py:737(add_edges_from)
+        1    0.000    0.000   15.893   15.893 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\planner.py:59(<lambda>)
+        1    0.544    0.544   15.893   15.893 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\reachability.py:221(project)
+   266434    0.676    0.000   14.498    0.000 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\shapely\geometry\base.py:764(covers)
+146558/146555    1.467    0.000   14.098    0.000 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\functools.py:961(__get__)
+        2    0.000    0.000   11.879    5.940 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\networkx\classes\graph.py:1581(copy)
+  4747263    7.762    0.000   10.048    0.000 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\networkx\classes\reportviews.py:190(__getitem__)
+     6340    0.099    0.000    9.983    0.002 {built-in method builtins.any}
+   266434    9.879    0.000    9.879    0.000 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\shapely\predicates.py:714(covers)
+   152213    0.335    0.000    9.835    0.000 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\search.py:73(<genexpr>)
+      552    0.002    0.000    9.298    0.017 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\shapely\ops.py:111(unary_union)
+      552    9.221    0.017    9.242    0.017 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\shapely\set_operations.py:463(union_all)
+        1    0.000    0.000    8.669    8.669 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\search.py:82(layer_regions)
+        1    0.001    0.001    8.669    8.669 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\search.py:83(<dictcomp>)
+       61    0.127    0.002    7.673    0.126 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\corridors.py:46(<listcomp>)
+    24288    0.191    0.000    7.509    0.000 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\shapely\geometry\geo.py:46(box)
+    24288    0.309    0.000    7.318    0.000 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\shapely\geometry\polygon.py:227(__new__)
+        1    0.005    0.005    7.161    7.161 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\planner.py:94(<lambda>)
+        1    1.529    1.529    7.156    7.156 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\search.py:87(dynamic_programming)
+    20376    1.116    0.000    7.085    0.000 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\reachability.py:143(position)
+   305738    0.856    0.000    6.279    0.000 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\networkx\classes\graph.py:1663(<genexpr>)
+   438779    1.009    0.000    5.641    0.000 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\_collections_abc.py:909(__iter__)
+       61    2.188    0.036    5.585    0.092 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\corridors.py:45(<listcomp>)
+       61    0.004    0.000    4.993    0.082 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\corridors.py:29(connected_unions)
+    29022    0.078    0.000    4.851    0.000 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\shapely\geometry\base.py:668(intersection)
+       61    1.794    0.029    4.429    0.073 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\search.py:83(<listcomp>)
+    24288    0.538    0.000    4.411    0.000 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\shapely\geometry\polygon.py:61(__new__)
+    29022    4.101    0.000    4.101    0.000 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\shapely\set_operations.py:112(intersection)
+   169663    0.409    0.000    4.016    0.000 C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\shapely\geometry\base.py:374(bounds)
+       61    0.138    0.002    3.550    0.058 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\adjustment.py:41(<listcomp>)
+       61    0.191    0.003    3.445    0.056 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\adjustment.py:42(<listcomp>)
+        1    0.000    0.000    3.427    3.427 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\planner.py:102(<lambda>)
+        1    0.008    0.008    3.427    3.427 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\costs.py:44(merge_subcorridor)
+    40752    0.250    0.000    3.372    0.000 C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\kars\research\costs.py:25(center_velocity)
+  6363715    3.172    0.000    3.325    0.000 {built-in method builtins.isinstance}
+
+

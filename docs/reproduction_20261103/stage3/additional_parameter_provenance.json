@@ -1,0 +1,26 @@
+{
+  "commit": "f3aa3a67d6cffb86d3e8a93075cf16e8ad96de8b",
+  "command": "query current static_knowledge at documented coordinates",
+  "seed": null,
+  "effective_default_caps_mps": {
+    "default_crosswalk": 5.0,
+    "default_downstream_zone": 8.0,
+    "default_road": 16.0
+  },
+  "paper_mode_posted_caps_kmh": [
+    80,
+    60,
+    30
+  ],
+  "source_scene_selection": {
+    "location": "peachtree",
+    "frame_time_origin_ms": 1163030300,
+    "vehicle_id": 21,
+    "start_frame": 88,
+    "frames": 31,
+    "section": 1,
+    "direction": 2
+  },
+  "source_sha256": "844cd75baaa178a3e395d335b0b58cb6fbd4460c7680c982b7a65c25fb5134b6",
+  "simulation_timing": "planning dt and scene horizon as in inventory; actual SUMO step is min(planner dt, simulation_dt); replan period is an engineering default"
+}

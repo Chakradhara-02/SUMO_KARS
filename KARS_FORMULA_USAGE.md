@@ -1,3 +1,5 @@
+> **Historical checkpoint.** Claims and measurements below belong to their recorded source. See the [current ledger](docs/reproduction_20261103/LEDGER.md) and [Stage 2c closeout](docs/reproduction_20261103/stage2c/STAGE2C.md) for the current solver and run status. Do not treat earlier coverage scores as reproduction accuracy.
+
 # Which paper equations does this implementation use?
 
 Current scenario checkpoint: [Stage 2 reconstruction report](docs/reproduction_20261103/stage2/STAGE2.md),

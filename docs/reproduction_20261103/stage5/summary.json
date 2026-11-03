@@ -1,0 +1,28 @@
+{
+  "commit": "9fa272ef61822aac9c3c09777772cce87dad3819",
+  "command": [
+    "tools/reports/campaign_status.py"
+  ],
+  "full_route": {
+    "commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+    "command": "python tools/campaigns/benchmark.py --campaign reference5 --trials 5 --workers 6 --timeout 180",
+    "planned": 460,
+    "checkpointed_attempts": 16,
+    "statuses": {
+      "FAILED": 16
+    },
+    "pending_including_interrupted": 444,
+    "elapsed_at_last_checkpoint_seconds": 382.6305278999971,
+    "linear_projection_minutes": 183.34379461874863,
+    "blocked_reason": "Repeated per-trial wall timeout with no complete route; projected first pass exceeds registered budget. Stopped owned dispatcher; incomplete children have no final checkpoint and can resume. No failure removed."
+  },
+  "failure_reasons": {
+    "per-trial wall timeout": 12,
+    "Connection closed by SUMO.": 4
+  },
+  "signal_statuses": {
+    "DONE": 20
+  },
+  "signal_wall_seconds": 865.8140624000007,
+  "source_checkpoint_count": 16
+}
