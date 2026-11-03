@@ -1,0 +1,111 @@
+{
+  "commit": "9cb98cda253850ba6a9b43362014108c5ccb67cf",
+  "selected": {
+    "candidate": 79,
+    "config": {
+      "alpha": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "beta": [
+        0.2,
+        0.3,
+        1.0
+      ],
+      "merge_threshold": 0.0,
+      "trajectory_objective_reading": "printed_beta2"
+    },
+    "results": [
+      {
+        "seed": 9101,
+        "center": 132.0,
+        "dimensions": [
+          6.0,
+          6.0
+        ],
+        "config": {
+          "alpha": [
+            1.0,
+            1.0,
+            2.0
+          ],
+          "beta": [
+            0.2,
+            0.3,
+            1.0
+          ],
+          "merge_threshold": 0.0,
+          "trajectory_objective_reading": "printed_beta2"
+        },
+        "feasible": true,
+        "reason": "validated joint dynamics trajectory",
+        "ax_rms": 0.17781047651601642,
+        "terminal": [
+          120.7008490449201,
+          6.915451209117792,
+          -9.0,
+          1.2908439897698207
+        ],
+        "wall_seconds": 0.8790825000005498,
+        "timings_ms": {
+          "knowledge": 48.23320000014064,
+          "projection": 85.8354000001782,
+          "adjustment": 114.54200000025594,
+          "areas": 220.20169999996142,
+          "corridors": 0.5271999998512911,
+          "dp": 126.94860000010522,
+          "merging": 18.466400000761496,
+          "sqp": 116.87369999981456
+        },
+        "source_scene_sha256": "844cd75baaa178a3e395d335b0b58cb6fbd4460c7680c982b7a65c25fb5134b6"
+      },
+      {
+        "seed": 9102,
+        "center": 136.0,
+        "dimensions": [
+          6.0,
+          6.0
+        ],
+        "config": {
+          "alpha": [
+            1.0,
+            1.0,
+            2.0
+          ],
+          "beta": [
+            0.2,
+            0.3,
+            1.0
+          ],
+          "merge_threshold": 0.0,
+          "trajectory_objective_reading": "printed_beta2"
+        },
+        "feasible": true,
+        "reason": "validated joint dynamics trajectory",
+        "ax_rms": 0.1778104764850224,
+        "terminal": [
+          122.87986424492051,
+          7.6417896091154445,
+          -9.0,
+          1.1126984126984139
+        ],
+        "wall_seconds": 0.973212799999601,
+        "timings_ms": {
+          "knowledge": 35.78159999960917,
+          "projection": 81.3456000005317,
+          "adjustment": 184.39630000011675,
+          "areas": 228.88390000025538,
+          "corridors": 0.5450999997265171,
+          "dp": 151.7069999999876,
+          "merging": 22.048000000722823,
+          "sqp": 112.96300000049087
+        },
+        "source_scene_sha256": "844cd75baaa178a3e395d335b0b58cb6fbd4460c7680c982b7a65c25fb5134b6"
+      }
+    ],
+    "feasible_count": 2,
+    "mean_ax_rms": 0.1778104765005194
+  },
+  "scope": "tuned finite-horizon construction plans; not arrival calibration"
+}

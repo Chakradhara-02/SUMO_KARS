@@ -1,0 +1,110 @@
+{
+  "candidate": 33,
+  "config": {
+    "alpha": [
+      2.0,
+      1.0,
+      1.0
+    ],
+    "beta": [
+      0.2,
+      0.3,
+      1.0
+    ],
+    "merge_threshold": 0.25,
+    "trajectory_objective_reading": "printed_beta2"
+  },
+  "results": [
+    {
+      "seed": 9101,
+      "center": 132.0,
+      "dimensions": [
+        6.0,
+        6.0
+      ],
+      "config": {
+        "alpha": [
+          2.0,
+          1.0,
+          1.0
+        ],
+        "beta": [
+          0.2,
+          0.3,
+          1.0
+        ],
+        "merge_threshold": 0.25,
+        "trajectory_objective_reading": "printed_beta2"
+      },
+      "feasible": true,
+      "reason": "validated joint dynamics trajectory",
+      "ax_rms": 1.5472928096384455,
+      "terminal": [
+        122.9507114026662,
+        6.062794209430655,
+        -9.000000130010351,
+        0.042798172962145165
+      ],
+      "wall_seconds": 1.067915699999503,
+      "timings_ms": {
+        "knowledge": 67.70890000007057,
+        "projection": 125.48599999990984,
+        "adjustment": 209.10860000003595,
+        "areas": 180.17330000020593,
+        "corridors": 0.4269999999451102,
+        "dp": 155.08020000015676,
+        "merging": 29.997499999808497,
+        "sqp": 133.28249999995023
+      },
+      "source_scene_sha256": "844cd75baaa178a3e395d335b0b58cb6fbd4460c7680c982b7a65c25fb5134b6"
+    },
+    {
+      "seed": 9102,
+      "center": 136.0,
+      "dimensions": [
+        6.0,
+        6.0
+      ],
+      "config": {
+        "alpha": [
+          2.0,
+          1.0,
+          1.0
+        ],
+        "beta": [
+          0.2,
+          0.3,
+          1.0
+        ],
+        "merge_threshold": 0.25,
+        "trajectory_objective_reading": "printed_beta2"
+      },
+      "feasible": true,
+      "reason": "validated joint dynamics trajectory",
+      "ax_rms": 0.9073092169485831,
+      "terminal": [
+        124.28977613815698,
+        7.280656278893816,
+        -9.2199658541624,
+        1.124359686381633
+      ],
+      "wall_seconds": 1.2150226000003386,
+      "timings_ms": {
+        "knowledge": 59.0200000006007,
+        "projection": 83.89210000041203,
+        "adjustment": 206.70249999966472,
+        "areas": 235.95730000033655,
+        "corridors": 0.9021000005304813,
+        "dp": 161.44979999990028,
+        "merging": 22.91259999947215,
+        "sqp": 9.054099999957543,
+        "witness_dp": 158.21109999978944,
+        "witness_sqp_merging": 22.80889999929059,
+        "witness_sqp": 74.32770000013988
+      },
+      "source_scene_sha256": "844cd75baaa178a3e395d335b0b58cb6fbd4460c7680c982b7a65c25fb5134b6"
+    }
+  ],
+  "feasible_count": 2,
+  "mean_ax_rms": 1.2273010132935143
+}
