@@ -1,0 +1,2 @@
+LP 2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+chain [(0, 0, 0), (1, 0, 0), (2, 0, 0), (3, 1, 0), (4, 3, 0), (5, 6, 0), (6, 9, 0)] terminal (37.5, -5.3, 38.0, -4.3)

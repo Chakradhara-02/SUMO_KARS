@@ -1,0 +1,56 @@
+..FF.                                                                    [100%]
+================================== FAILURES ===================================
+_______ test_baselines_produce_physically_valid_empty_road_plans[ASTAR] _______
+
+tmp_path = WindowsPath('C:/Users/srini/AppData/Local/Temp/pytest-of-srini/pytest-67/test_baselines_produce_physica1')
+method = 'ASTAR'
+
+    @pytest.mark.parametrize('method',['RS','ASTAR','FRENET'])
+    def test_baselines_produce_physically_valid_empty_road_plans(tmp_path,method):
+        config=settings({'steps':6,'dt':.5,'grid':1.});model=model_for(config);cache=tmp_path/'offline.json';prepare_offline(cache,config)
+        planner=ResearchPlanner(cache,model,6,1.,CostWeights(1,1,1),TrajectoryWeights(.1,.3,1),.25,trajectory_solver='osqp')
+        plan=MatchedPlanner(planner,method).plan(PointState(20,3,-4.8,0),ResearchKnowledge(),box(5,-8.7,100,-.9),LineString([(0,-4.8),(100,-4.8)]))
+>       assert plan.feasible,plan.reason
+E       AssertionError: A* selected chain has no continuous safe witness
+E       assert False
+E        +  where False = ResearchPlan(raw=<networkx.classes.digraph.DiGraph object at 0x00000225CD483A00>, adjustment=Adjustment(graph=<network...ontinuous safe witness', relaxed_sources=(), infrastructure_relaxation_would_trigger=False, viability_diagnostics=None).feasible
+
+tests\test_research_baselines.py:32: AssertionError
+______ test_baselines_produce_physically_valid_empty_road_plans[FRENET] _______
+
+tmp_path = WindowsPath('C:/Users/srini/AppData/Local/Temp/pytest-of-srini/pytest-67/test_baselines_produce_physica2')
+method = 'FRENET'
+
+    @pytest.mark.parametrize('method',['RS','ASTAR','FRENET'])
+    def test_baselines_produce_physically_valid_empty_road_plans(tmp_path,method):
+        config=settings({'steps':6,'dt':.5,'grid':1.});model=model_for(config);cache=tmp_path/'offline.json';prepare_offline(cache,config)
+        planner=ResearchPlanner(cache,model,6,1.,CostWeights(1,1,1),TrajectoryWeights(.1,.3,1),.25,trajectory_solver='osqp')
+>       plan=MatchedPlanner(planner,method).plan(PointState(20,3,-4.8,0),ResearchKnowledge(),box(5,-8.7,100,-.9),LineString([(0,-4.8),(100,-4.8)]))
+
+tests\test_research_baselines.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+kars\research\baselines.py:110: in plan
+    controls=np.column_stack([np.full(n,ax),ay]);states=valid_controls(state,controls,model,rules,allowed)
+kars\research\baselines.py:38: in valid_controls
+    state=model.step(state,control)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <kars.research.dynamics.PointMassModel object at 0x000002258EF293F0>
+state = PointState(x=22.25, vx=0.0, y=-6.40011574074074, vy=-1.979166666666666, time=1.5)
+acceleration = array([-2.        ,  0.81018519]), check_state_bounds = True
+
+    def step(self, state, acceleration, check_state_bounds=True):
+        if not self.inputs.contains(acceleration):
+            raise ValueError('Control outside acceleration bounds')
+        if check_state_bounds and not self.states.contains(state):
+            raise ValueError('Initial velocity outside state bounds')
+        result = PointState.from_vector(self.A @ state.vector() + self.B @ acceleration, state.time+self.dt)
+        if check_state_bounds and not self.states.contains(result):
+>           raise ValueError('Next velocity outside state bounds')
+E           ValueError: Next velocity outside state bounds
+
+kars\research\dynamics.py:100: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_research_baselines.py::test_baselines_produce_physically_valid_empty_road_plans[ASTAR]
+FAILED tests/test_research_baselines.py::test_baselines_produce_physically_valid_empty_road_plans[FRENET]
+2 failed, 3 passed in 4.18s

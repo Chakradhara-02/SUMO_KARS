@@ -1,0 +1,1100 @@
+{
+  "commit": "590fadb1929c111d8aa38e9451ee2f61d86dc46d",
+  "command": [
+    "tools/reports/aggregate.py",
+    "reference5"
+  ],
+  "bootstrap_seed": 2701,
+  "bootstrap_resamples": 2000,
+  "failed_trials_remain_in_rate_denominator": true,
+  "tables": [
+    {
+      "campaign": "reference5",
+      "condition": "construction_ngsim_large_10x4p5",
+      "method": "ASTAR",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_ngsim_large_10x4p5",
+      "method": "FRENET",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_ngsim_large_10x4p5",
+      "method": "KARS",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_ngsim_large_10x4p5",
+      "method": "RS",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_ngsim_large_12x3",
+      "method": "ASTAR",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_ngsim_large_12x3",
+      "method": "FRENET",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_ngsim_large_12x3",
+      "method": "KARS",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_ngsim_large_12x3",
+      "method": "RS",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_ngsim_medium",
+      "method": "ASTAR",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_ngsim_medium",
+      "method": "FRENET",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_ngsim_medium",
+      "method": "KARS",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_ngsim_medium",
+      "method": "RS",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_synthetic_large_10x4p5",
+      "method": "ASTAR",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_synthetic_large_10x4p5",
+      "method": "FRENET",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_synthetic_large_10x4p5",
+      "method": "KARS",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    {
+      "campaign": "reference5",
+      "condition": "construction_synthetic_large_10x4p5",
+      "method": "RS",
+      "n_attempted": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "controller_fallback_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "planning_ms": {
+        "n_replans": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    }
+  ]
+}

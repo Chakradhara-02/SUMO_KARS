@@ -1,0 +1,8 @@
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+KARS DONE
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+RS DONE
+ASTAR DONE
+FRENET DONE
