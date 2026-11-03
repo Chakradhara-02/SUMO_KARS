@@ -289,6 +289,16 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
         if tree.getroot().find("vehicle[@id='lead']") is None:
             ET.SubElement(tree.getroot(),'vehicle',id='lead',type=ego_node.get('type'),route='main',depart='0',
                 departPos=str(start+35),departLane=ego_node.get('departLane'),departSpeed=ego_node.get('departSpeed'))
+    if config.get('paper_consistent_actuation',False):
+        # Explicit reconstructed actuator alignment, ego only. Safety modes stay
+        # unchanged; background IDM/MOBIL types are never altered here.
+        from copy import deepcopy
+        ego_node=tree.getroot().find("vehicle[@id='ego']")
+        original=tree.getroot().find(f"vType[@id='{ego_node.get('type')}']")
+        aligned=deepcopy(original);aligned.set('id','paper_ego_actuation')
+        aligned.set('maxSpeedLat',str(max(map(abs,model.states.velocity_lower[1:]+model.states.velocity_upper[1:]))))
+        aligned.set('lcAccelLat',str(max(abs(model.inputs.lower[1]),abs(model.inputs.upper[1]))))
+        aligned.set('latAlignment','center');tree.getroot().insert(0,aligned);ego_node.set('type','paper_ego_actuation')
     tree.write(routes)
     dt=min(config['dt'],legacy_config['simulation_dt']);label='research_'+str(time.time_ns())
     traci.start([binary('sumo-gui' if gui else 'sumo'),'-c',str(ROOT/'sumo/configs/demo.sumocfg'),'--net-file',str(net),
@@ -401,7 +411,11 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
             violation=supported_rule_violation(state,ego.length,ego.width,semantic,previous_state,previous_restrictions,
                 (0,road_low,1000,road_high),config.get('rule_speed_tolerance',.5))
             previous_state=state;previous_restrictions=semantic
+            footprint=box(ego.x-ego.length,ego.y-ego.width/2,ego.x,ego.y+ego.width/2)
+            clearance=min((footprint.distance(box(v.x-v.length,v.y-v.width/2,v.x,v.y+v.width/2))
+                           for v in vehicles if v.vehicle_id!='ego'),default=None)
             rows.append({**ego.record(),'distance':con.vehicle.getDistance('ego'),'rule_violation':int(violation),
+                'clearance':clearance,
                 'planner_feasible':int(not fallback),'controller_fallback':int(fallback),'planned':int(planned),
                 'command_speed':target_speed,'command_lateral_offset':offset,
                 'pedestrian_active':int(ped is not None),'pedestrian_x':ped['x'] if ped else None,
@@ -446,6 +460,12 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
         'synthetic_alternative':True,'exact_paper_reproduction':False,'sumo_safety_enabled':True,
         'compliance_scope':'speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws'}
     metrics['background_model_commands']=len(background.records) if background else 0
+    metrics['minimum_clearance']=float(data.clearance.min()) if data.clearance.notna().any() else None
+    metrics['planning_time_ms']=[sum(p['research']['timings_ms'].values()) for p in plans]
+    metrics['controller_fallback_count']=sum(p['emergency'] for p in plans)
+    metrics['sumo_intervention_count']=None
+    metrics['sumo_intervention_proxy_count']=int(data.execution_deviation.sum())
+    metrics['sumo_intervention_measurement']='Tracking-deviation proxy only; SUMO does not expose an authoritative intervention counter'
     metrics['ngsim_derived']=ngsim is not None
     metrics['infrastructure_relaxation_would_trigger_count']=sum(
         bool(p['research'].get('infrastructure_relaxation_would_trigger',False)) for p in plans)

@@ -1,0 +1,11 @@
+{
+  "seed": 1211,
+  "criterion": "fewer rejected plans on full recorded fixtures; compare direct OSQP versus SLSQP",
+  "measured_rejections": {
+    "osqp": 0,
+    "slsqp": 3,
+    "hybrid": 0
+  },
+  "fixture_solver_combinations": 66,
+  "selected": "osqp"
+}

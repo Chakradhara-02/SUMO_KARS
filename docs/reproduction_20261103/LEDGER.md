@@ -21,3 +21,5 @@ Read this ledger, git status, and the stage reports. Never overwrite prior trial
 ## Execution entries
 
 - 2026-11-03T05:44:45.359496+00:00 | resume/protocol | DONE | 08b38893603b5dc56fff3d9afe657cdf2f1aa99f | read user attachment; git status; create ledger/directories | docs/reproduction_20261103/LEDGER.md
+- 2026-11-03T05:47:51.880277+00:00 | stage2c/solver | DONE | 6e008053393c5d9754a0fc05a62fdb3b9b1d655c | python tools/stage1_verify.py --phase compare --inputs outputs/reproduction_fix_20261102/diagnosis_before/inputs.json --output docs/reproduction_20261103/stage2c/solver | docs/reproduction_20261103/stage2c/solver_selection.json
+- 2026-11-03T05:47:51.916430+00:00 | stage2c/default-regression | DONE | 6e008053393c5d9754a0fc05a62fdb3b9b1d655c | python -m pytest tests/test_research_closeout.py -q (failed before switch) | docs/reproduction_20261103/stage2c/default_before.txt

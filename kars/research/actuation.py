@@ -9,6 +9,7 @@ def sample_actuator(connection):
         'lateral_speed':lambda:vehicle.getLateralSpeed('ego'),
         'lateral_position_in_lane':lambda:vehicle.getLateralLanePosition('ego'),
         'max_speed_lat':lambda:vehicle.getMaxSpeedLat('ego'),
+        'lateral_alignment':lambda:vehicle.getLateralAlignment('ego'),
         'left_state':lambda:vehicle.getLaneChangeStatePretty('ego',1),
         'right_state':lambda:vehicle.getLaneChangeStatePretty('ego',-1)}
     for key in ('lcAccelLat','lcMaxSpeedLatStanding','lcMaxSpeedLatFactor'):
