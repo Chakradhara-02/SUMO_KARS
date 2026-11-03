@@ -1,0 +1,278 @@
+{
+  "commit": "a5e5fad8ae63179b8c68eac57886b64f38706d4d",
+  "command": [
+    "tools/reports/closeout.py"
+  ],
+  "seed": 1211,
+  "solver": {
+    "seed": 1211,
+    "criterion": "fewer rejected plans on full recorded fixtures; compare direct OSQP versus SLSQP",
+    "measured_rejections": {
+      "osqp": 0,
+      "slsqp": 3,
+      "hybrid": 0
+    },
+    "fixture_solver_combinations": 66,
+    "selected": "osqp"
+  },
+  "actuation": {
+    "default": {
+      "tracking_rms_m": 0.0790127067076115,
+      "tracking_max_m": 0.6734642349702771,
+      "reported_limits": {
+        "speed_mode": 31,
+        "lane_change_mode": 512,
+        "lateral_speed": 0.0,
+        "lateral_position_in_lane": 0.0,
+        "max_speed_lat": 1.0,
+        "lateral_alignment": "center",
+        "left_state": [
+          [],
+          []
+        ],
+        "right_state": [
+          [],
+          []
+        ],
+        "lcAccelLat": "1.00",
+        "lcMaxSpeedLatStanding": "1.00",
+        "lcMaxSpeedLatFactor": "1.00"
+      },
+      "sublane_resolution_m": 0.2,
+      "final": {
+        "x": 125.69478593328202,
+        "y": -9.482199467906756,
+        "speed": 0.0
+      },
+      "metrics": {
+        "scenario": "semi_dynamic",
+        "algorithm": "research",
+        "seed": 1211,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 0.9666666666666667,
+        "controller_intervention_samples": 10,
+        "execution_deviation_samples": 9,
+        "average_speed": 0.8807041444427343,
+        "acceleration_rms": 0.760593450315843,
+        "max_jerk": 31.944814048155095,
+        "final_time": 30.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 300,
+        "minimum_clearance": 0.8065896593167097,
+        "planning_time_ms": [
+          1505.61800000105,
+          2756.8394000008993,
+          1193.5434999986683,
+          2032.815099999425,
+          740.9373999989839,
+          1107.9060000001846,
+          1059.5326999991812,
+          797.5805999994918,
+          1053.5380000001169,
+          765.3176000012536,
+          995.4638999988674,
+          818.4118999988641,
+          810.0082000009934,
+          940.59119999838,
+          896.5650999980426,
+          769.7465000010197,
+          805.594000000383,
+          833.558999998786,
+          859.9377000009554,
+          1249.2621999999756,
+          891.1769000005734,
+          834.8900000000867,
+          1170.5855000000156,
+          823.9205999998376,
+          891.383300000598,
+          900.1476000003095,
+          905.3628000001481,
+          882.2611999985384,
+          877.4665000009918,
+          833.8756999983161
+        ],
+        "controller_fallback_count": 1,
+        "sumo_intervention_count": null,
+        "sumo_intervention_proxy_count": 9,
+        "sumo_intervention_measurement": "Tracking-deviation proxy only; SUMO does not expose an authoritative intervention counter",
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0
+      }
+    },
+    "aligned": {
+      "tracking_rms_m": 0.027069004338464066,
+      "tracking_max_m": 0.25173858905583657,
+      "reported_limits": {
+        "speed_mode": 31,
+        "lane_change_mode": 512,
+        "lateral_speed": 0.0,
+        "lateral_position_in_lane": 0.0,
+        "max_speed_lat": 3.0,
+        "lateral_alignment": "center",
+        "left_state": [
+          [],
+          []
+        ],
+        "right_state": [
+          [],
+          []
+        ],
+        "lcAccelLat": "2.00",
+        "lcMaxSpeedLatStanding": "3.00",
+        "lcMaxSpeedLatFactor": "1.00"
+      },
+      "sublane_resolution_m": 0.2,
+      "final": {
+        "x": 124.9999999942866,
+        "y": -9.19489051236977,
+        "speed": 7.780407901281131e-09
+      },
+      "metrics": {
+        "scenario": "semi_dynamic",
+        "algorithm": "research",
+        "seed": 1211,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 0.7666666666666667,
+        "controller_intervention_samples": 70,
+        "execution_deviation_samples": 137,
+        "average_speed": 0.8575446131428915,
+        "acceleration_rms": 0.7326041446016418,
+        "max_jerk": 32.156016419197336,
+        "final_time": 30.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 300,
+        "minimum_clearance": 0.6867112592435579,
+        "planning_time_ms": [
+          1420.5590000019583,
+          3288.6305999991237,
+          1961.94209999976,
+          1036.8089999983567,
+          1630.5414999997083,
+          2411.786700002267,
+          736.6421000006085,
+          802.5445000002946,
+          878.2360000004701,
+          718.5765000003812,
+          907.0456000008562,
+          751.6217999982473,
+          829.0837999984433,
+          894.1113999999288,
+          743.9243999997416,
+          893.8181000021359,
+          1129.9889999991137,
+          903.2488999991983,
+          928.2670999991751,
+          733.6313999994672,
+          879.2314000002079,
+          941.0800000014206,
+          780.4064000001745,
+          985.3303999989294,
+          744.6180999995704,
+          962.1866000015871,
+          869.5955999992293,
+          939.5904000002702,
+          881.6435999988244,
+          996.8170999991344
+        ],
+        "controller_fallback_count": 7,
+        "sumo_intervention_count": null,
+        "sumo_intervention_proxy_count": 137,
+        "sumo_intervention_measurement": "Tracking-deviation proxy only; SUMO does not expose an authoritative intervention counter",
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0
+      }
+    }
+  },
+  "intent": [
+    {
+      "onset": 1,
+      "max_speed_delta": 0.0,
+      "arms": {
+        "no_intent": {
+          "binding_horizons": "0",
+          "minimum_clearance": 26.190431763932693,
+          "replans": 12
+        },
+        "intent": {
+          "binding_horizons": "0",
+          "minimum_clearance": 18.63826699009538,
+          "replans": 12
+        }
+      },
+      "details": "docs\\reproduction_20261103\\stage2c\\intent\\lead_1.json"
+    },
+    {
+      "onset": 2,
+      "max_speed_delta": 0.0,
+      "arms": {
+        "no_intent": {
+          "binding_horizons": "0",
+          "minimum_clearance": 29.5136,
+          "replans": 12
+        },
+        "intent": {
+          "binding_horizons": "0",
+          "minimum_clearance": 22.63826699009538,
+          "replans": 12
+        }
+      },
+      "details": "docs\\reproduction_20261103\\stage2c\\intent\\lead_2.json"
+    },
+    {
+      "onset": 3,
+      "max_speed_delta": 0.0,
+      "arms": {
+        "no_intent": {
+          "binding_horizons": "0",
+          "minimum_clearance": 29.5136,
+          "replans": 12
+        },
+        "intent": {
+          "binding_horizons": "0",
+          "minimum_clearance": 26.638266990095378,
+          "replans": 12
+        }
+      },
+      "details": "docs\\reproduction_20261103\\stage2c\\intent\\lead_3.json"
+    },
+    {
+      "onset": 4,
+      "max_speed_delta": 0.0,
+      "arms": {
+        "no_intent": {
+          "binding_horizons": "0",
+          "minimum_clearance": 29.5136,
+          "replans": 12
+        },
+        "intent": {
+          "binding_horizons": "0",
+          "minimum_clearance": 29.5136,
+          "replans": 12
+        }
+      },
+      "details": "docs\\reproduction_20261103\\stage2c\\intent\\lead_4.json"
+    }
+  ],
+  "static": {
+    "80_60_max_delta_mps": 0.0,
+    "80_30_max_delta_mps": 2.7747930314784117
+  }
+}

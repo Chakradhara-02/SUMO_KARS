@@ -1,0 +1,40 @@
+........................................................................ [ 27%]
+........................................................................ [ 55%]
+........................................................................ [ 83%]
+...........................................                              [100%]
+============================== warnings summary ===============================
+tests/test_research_experiments.py::test_native_signal_switch_matches_semantic_schedule
+tests/test_research_experiments.py::test_native_lead_braking_occurs_at_declared_onset_with_green_main_movement
+tests/test_research_formulas.py::test_native_pipeline_records_and_uses_selected_formula_reading[three_weights]
+tests/test_research_formulas.py::test_native_pipeline_records_and_uses_selected_formula_reading[printed_beta2]
+tests/test_research_sumo.py::test_actual_sumo_executes_research_pipeline_and_records_separate_outcomes[static]
+tests/test_research_sumo.py::test_actual_sumo_executes_research_pipeline_and_records_separate_outcomes[semi_dynamic]
+tests/test_research_sumo.py::test_actual_sumo_executes_research_pipeline_and_records_separate_outcomes[dynamic]
+tests/test_research_sumo.py::test_native_background_uses_actual_idm_mobil_commands
+  C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\rdflib\plugins\serializers\trig.py:31: DeprecationWarning: Dataset.contexts is deprecated, use Dataset.graphs instead.
+    self.contexts = list(store.contexts())
+
+tests/test_research_experiments.py::test_native_signal_switch_matches_semantic_schedule
+tests/test_research_experiments.py::test_native_lead_braking_occurs_at_declared_onset_with_green_main_movement
+tests/test_research_formulas.py::test_native_pipeline_records_and_uses_selected_formula_reading[three_weights]
+tests/test_research_formulas.py::test_native_pipeline_records_and_uses_selected_formula_reading[printed_beta2]
+tests/test_research_sumo.py::test_actual_sumo_executes_research_pipeline_and_records_separate_outcomes[static]
+tests/test_research_sumo.py::test_actual_sumo_executes_research_pipeline_and_records_separate_outcomes[semi_dynamic]
+tests/test_research_sumo.py::test_actual_sumo_executes_research_pipeline_and_records_separate_outcomes[dynamic]
+tests/test_research_sumo.py::test_native_background_uses_actual_idm_mobil_commands
+  C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\rdflib\plugins\serializers\trig.py:32: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+    self.default_context = store.default_context.identifier
+
+tests/test_research_experiments.py::test_native_signal_switch_matches_semantic_schedule
+tests/test_research_experiments.py::test_native_lead_braking_occurs_at_declared_onset_with_green_main_movement
+tests/test_research_formulas.py::test_native_pipeline_records_and_uses_selected_formula_reading[three_weights]
+tests/test_research_formulas.py::test_native_pipeline_records_and_uses_selected_formula_reading[printed_beta2]
+tests/test_research_sumo.py::test_actual_sumo_executes_research_pipeline_and_records_separate_outcomes[static]
+tests/test_research_sumo.py::test_actual_sumo_executes_research_pipeline_and_records_separate_outcomes[semi_dynamic]
+tests/test_research_sumo.py::test_actual_sumo_executes_research_pipeline_and_records_separate_outcomes[dynamic]
+tests/test_research_sumo.py::test_native_background_uses_actual_idm_mobil_commands
+  C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\rdflib\plugins\serializers\trig.py:33: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+    if store.default_context:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+259 passed, 24 warnings in 111.57s (0:01:51)

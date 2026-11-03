@@ -1,0 +1,33 @@
+{
+  "campaign": "stage2c",
+  "stage": "stage2c",
+  "condition": "lead_2",
+  "method": "no_intent",
+  "seed": 1211,
+  "duration": 12.0,
+  "scenario": "dynamic",
+  "overrides": {
+    "steps": 60,
+    "dt": 0.1,
+    "grid": 1.0,
+    "paper_scenario": true,
+    "experiment": {
+      "kind": "lead_braking",
+      "paper_scenario": true,
+      "onset_seconds": 2
+    },
+    "emergency_relax_infrastructure": false,
+    "record_reachable_graphs": false,
+    "record_actuation": true,
+    "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+    "scene_translation_x": 340.0,
+    "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\sumo\\network\\road.net.xml",
+    "road_lanes": 3,
+    "lane_width": 3.2,
+    "road_ymin": -9.6,
+    "road_ymax": 0.0,
+    "road_center_y": -4.8,
+    "rule_speed_tolerance": 1e-06,
+    "lead_intent_broadcast": false
+  }
+}

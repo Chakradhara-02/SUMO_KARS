@@ -1,0 +1,55 @@
+{
+  "campaign": "stage2c",
+  "stage": "stage2c",
+  "condition": "construction",
+  "method": "default",
+  "seed": 1211,
+  "duration": 30.0,
+  "scenario": "semi_dynamic",
+  "overrides": {
+    "steps": 30,
+    "dt": 0.1,
+    "grid": 1.0,
+    "paper_scenario": true,
+    "experiment": {
+      "kind": "construction",
+      "paper_scenario": true,
+      "length": 6.0,
+      "width": 6.0
+    },
+    "emergency_relax_infrastructure": false,
+    "record_reachable_graphs": false,
+    "record_actuation": true,
+    "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+    "scene_translation_x": 0.0,
+    "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage2c\\network6\\paper.net.xml",
+    "road_lanes": 6,
+    "lane_width": 3.0,
+    "road_ymin": -18.0,
+    "road_ymax": 0.0,
+    "road_center_y": -9.0,
+    "rule_speed_tolerance": 1e-06,
+    "ego_target_lane": 2,
+    "paper_construction": [
+      {
+        "name": "work_truck",
+        "center": [
+          130.0,
+          -7.5
+        ],
+        "length": 6.0,
+        "width": 6.0
+      },
+      {
+        "name": "temporary_barrier",
+        "center": [
+          178.0,
+          -13.5
+        ],
+        "length": 6.0,
+        "width": 6.0
+      }
+    ],
+    "paper_consistent_actuation": false
+  }
+}

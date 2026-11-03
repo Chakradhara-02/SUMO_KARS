@@ -1,0 +1,15 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____________ test_primary_solver_selected_by_rejection_protocol ______________
+
+    def test_primary_solver_selected_by_rejection_protocol():
+>       assert settings()['trajectory_solver']=='osqp'
+E       AssertionError: assert 'hybrid' == 'osqp'
+E         
+E         - osqp
+E         + hybrid
+
+tests\test_research_closeout.py:4: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_research_closeout.py::test_primary_solver_selected_by_rejection_protocol
+1 failed in 3.32s
