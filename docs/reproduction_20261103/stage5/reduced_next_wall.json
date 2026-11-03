@@ -1,0 +1,26 @@
+{
+  "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+  "command": [
+    "tools/reproduce.py",
+    "--reduced",
+    "--campaign",
+    "reduced_next",
+    "--max-slots",
+    "12",
+    "--workers",
+    "12",
+    "--timeout",
+    "90"
+  ],
+  "wall_seconds": 92.93820740000228,
+  "attempted": 12,
+  "requested": 500,
+  "checkpointed": 12,
+  "pending": 488,
+  "requested_trials_per_cell": 5,
+  "statuses": {
+    "DONE": 0,
+    "FAILED": 12,
+    "BLOCKED": 0
+  }
+}

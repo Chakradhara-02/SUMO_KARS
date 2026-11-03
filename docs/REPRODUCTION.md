@@ -14,6 +14,9 @@ This branch reconstructs the published KARS pipeline in SUMO. It does not reprod
 
 - [Resume ledger and registered protocol](reproduction_20261103/LEDGER.md)
 - [Historical formula audit](reports/KARS_FORMULA_USAGE.md) and [historical limits](reports/KARS_REPRODUCTION_LIMITATIONS.md)
+- [End-to-end follow-up, timings and PowerShell commands](reproduction_20261103/stage5/FOLLOWUP.md)
+- [Offline output gallery](OUTPUT_GALLERY.html)
+- [Stage 2 report](reproduction_20261103/stage2/STAGE2.md) and [Stage 2b report](reproduction_20261103/stage2b/STAGE2B.md)
 - [Stage 2c: solver, intent and actuation](reproduction_20261103/stage2c/STAGE2C.md)
 - [Stage 3: parameters](reproduction_20261103/stage3/PARAMETERS.md) and [calibration/evaluation](reproduction_20261103/stage3/STAGE3.md)
 - [Stage 4: matched methods and metrics](reproduction_20261103/stage4/STAGE4.md)
@@ -21,6 +24,7 @@ This branch reconstructs the published KARS pipeline in SUMO. It does not reprod
 - [Stage 6: published comparison](reproduction_20261103/stage6/COMPARISON.md), [performance and validation](reproduction_20261103/stage6/STAGE6.md), [claim audit](reproduction_20261103/stage6/CLAIM_AUDIT.md)
 - [Stage 7: organization and verification](reproduction_20261103/stage7/STAGE7.md)
 - [Per-condition aggregates](../results/aggregate/reference5.json) and [measured diagnostic profiles](../results/figures/reconstruction_profiles.png)
+- [New reduced-pass aggregates](../results/aggregate/reduced_next.csv), [signal-window aggregates](../results/aggregate/signal_windows.csv), [lead-window aggregates](../results/aggregate/lead_diagnostic_next.csv), and [gallery-window aggregates](../results/aggregate/gallery_next.csv)
 
 Use the pinned Python requirements below with an external SUMO installation. Set SUMO_HOME if the executable is not on PATH. Node.js is required for the browser tests. The portable smoke is a synthetic integration check; it does not require the downloaded NGSIM CSV.
 

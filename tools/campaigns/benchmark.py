@@ -16,12 +16,12 @@ def conditions():
         for name,length,width in [('small',6,3),('medium',8,4.5),('large_10x4p5',10,4.5),('large_12x3',12,3)]:
             rows.append(dict(id=f'construction_{source}_{name}',kind='construction',source=source,length=length,width=width,methods=METHODS))
     for kind,delays in [('red_to_green',range(1,7)),('green_to_red',range(1,5)),('lead_braking',range(1,5))]:
-        for delay in delays:rows.append(dict(id=f'{kind}_{delay}',kind=kind,delay=delay,methods=('KARS','RS') if kind=='lead_braking' else METHODS))
+        for delay in delays:rows.append(dict(id=f'{kind}_{delay}',kind=kind,delay=delay,methods=METHODS))
     for speed in (80,60,30):rows.append(dict(id=f'static_{speed}',kind='static_speed',cap_mps=speed/3.6,methods=METHODS))
     return rows
 
 
-def specs(campaign,trials,selected=None):
+def specs(campaign,trials,selected=None,full_route=False):
     rows=[]
     p=ROOT/'outputs/stage2_20261102/final/construction_figure9/manifest.json'
     if not p.is_file():p=ROOT/'docs/reproduction_20261103/stage5/initial_scene/ego_reference.json'
@@ -53,6 +53,7 @@ def specs(campaign,trials,selected=None):
                     duration=duration,scenario='semi_dynamic' if condition['kind']=='construction' else 'dynamic' if c['steps']==60 else 'static',overrides=config,
                     trial_index=trial,obstacle_jitter_m=jitter,route_length_m=route_length,initial_speed_mps=speed,
                     duration_policy='actual route remaining / perturbed initial speed * 1.5 + 30 s'))
+                if full_route:rows[-1]['full_route']=True
     return rows
 
 
@@ -75,14 +76,19 @@ def run_worker(spec,timeout):
                 import signal
                 os.killpg(process.pid,signal.SIGTERM)
             process.wait()
+            progress = folder/'status.json'
+            simulated = json.loads(progress.read_text()).get('time') if progress.exists() else None
             save(checkpoint,{'spec':spec,'status':'FAILED','error':'per-trial wall timeout','wall_seconds':time.perf_counter()-start,
+                'termination':'wall_timeout','simulated_limit_seconds':spec['duration'],'simulated_seconds':simulated,'arrived':None,
                 'commit':commit(),'source_sha256':hashes(),'timeout_seconds':timeout})
-    if not checkpoint.exists():save(checkpoint,{'spec':spec,'status':'FAILED','error':f'worker exit {process.returncode}','commit':commit(),'source_sha256':hashes(),'wall_seconds':time.perf_counter()-start})
+    if not checkpoint.exists():save(checkpoint,{'spec':spec,'status':'FAILED','error':f'worker exit {process.returncode}',
+        'termination':'worker_error','simulated_limit_seconds':spec['duration'],'simulated_seconds':None,'arrived':None,
+        'commit':commit(),'source_sha256':hashes(),'wall_seconds':time.perf_counter()-start})
     return json.loads(checkpoint.read_text())
 
 
 def main(args):
-    out=ROOT/'docs/reproduction_20261103/stage5';rows=specs(args.campaign,args.trials,args.conditions)
+    out=ROOT/'docs/reproduction_20261103/stage5';rows=specs(args.campaign,args.trials,args.conditions,full_route=True)
     for steps in (30,60):
         if not (out/f'offline_{steps}.json').exists():prepare_offline(out/f'offline_{steps}.json',{'steps':steps})
     protocol={'command':sys.argv,'commit':commit(),'source_sha256':hashes(),'workers':args.workers,'timeout_seconds':args.timeout,'trials_per_cell_requested':args.trials,'specs':rows}
@@ -90,16 +96,24 @@ def main(args):
     started=time.perf_counter();results=[]
     # Submit one seed per cell before extending any cell; interruption remains
     # resumable with an unambiguous attempted/completed count.
-    rows.sort(key=lambda r:(r['trial_index'],r['condition'],r['method']))
+    rows.sort(key=lambda r:(r['trial_index'],r['duration'],r['condition'],r['method']))
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures={pool.submit(run_worker,s,args.timeout):s for s in rows}
+        limit = getattr(args, 'max_slots', None)
+        pending = [s for s in rows if not (trial_folder(s)/'checkpoint.json').exists()]
+        selected = pending[:limit] if limit is not None else rows
+        futures={pool.submit(run_worker,s,args.timeout):s for s in selected}
         for f in concurrent.futures.as_completed(futures):
             r=f.result();results.append(r);save(out/(args.campaign+'_progress.json'),{'completed_attempts':len(results),'total_requested':len(rows),
                 'elapsed_seconds':time.perf_counter()-started,'statuses':{status:sum(x['status']==status for x in results) for status in ('DONE','FAILED','BLOCKED')}})
             print(r['spec']['condition'],r['spec']['method'],r['spec']['seed'],r['status'],flush=True)
+    checkpoints = [trial_folder(spec)/'checkpoint.json' for spec in rows]
+    final_rows = [json.loads(path.read_text()) for path in checkpoints if path.exists()]
+    checkpointed = len(final_rows)
     save(out/(args.campaign+'_wall.json'),{'commit':commit(),'command':sys.argv,'wall_seconds':time.perf_counter()-started,'attempted':len(results),'requested':len(rows),
-         'requested_trials_per_cell':args.trials,'statuses':{status:sum(x['status']==status for x in results) for status in ('DONE','FAILED','BLOCKED')}})
-    record('stage5/campaign','DONE' if all(r['status']=='DONE' for r in results) else 'FAILED',subprocess.list2cmdline(sys.argv),str(out/(args.campaign+'_wall.json')))
+         'checkpointed':checkpointed,'pending':len(rows)-checkpointed,
+         'requested_trials_per_cell':args.trials,'statuses':{status:sum(x['status']==status for x in final_rows) for status in ('DONE','FAILED','BLOCKED')}})
+    status = 'PARTIAL' if checkpointed < len(rows) else 'DONE' if all(r['status']=='DONE' for r in final_rows) else 'FAILED'
+    record('stage5/campaign',status,subprocess.list2cmdline(sys.argv),str(out/(args.campaign+'_wall.json')))
     subprocess.run([sys.executable,'tools/reports/aggregate.py',args.campaign],cwd=ROOT,check=True)
     tests('stage5')
 
@@ -107,4 +121,5 @@ def main(args):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--campaign',default='reference5');p.add_argument('--trials',type=int,default=5)
     p.add_argument('--workers',type=int,default=6);p.add_argument('--timeout',type=float,default=180.)
+    p.add_argument('--max-slots',type=int,help='Run at most this many pending slots')
     p.add_argument('--conditions',nargs='+');main(p.parse_args())

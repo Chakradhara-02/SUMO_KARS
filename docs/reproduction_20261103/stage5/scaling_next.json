@@ -1,0 +1,2040 @@
+[
+  {
+    "workers": 1,
+    "wall_seconds": 45.539990000004764,
+    "trials": [
+      {
+        "spec": {
+          "campaign": "scaling_1",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10000,
+          "duration": 234,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  128.0,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  176.0,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 0.9,
+              "background_seed": 10000
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 0,
+          "obstacle_jitter_m": -2.0,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 6.537045600000001,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 45.35896070000308,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 234,
+        "simulated_seconds": 10.3,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      }
+    ]
+  },
+  {
+    "workers": 2,
+    "wall_seconds": 45.72276609999972,
+    "trials": [
+      {
+        "spec": {
+          "campaign": "scaling_2",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10000,
+          "duration": 234,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  128.0,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  176.0,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 0.9,
+              "background_seed": 10000
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 0,
+          "obstacle_jitter_m": -2.0,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 6.537045600000001,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 45.59964620000392,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 234,
+        "simulated_seconds": 5.8,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_2",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10001,
+          "duration": 214,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  131.14285714285714,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  179.14285714285714,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 1.0,
+              "background_seed": 10001
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 1,
+          "obstacle_jitter_m": 1.1428571428571428,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 7.263384,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 45.57885709999391,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 214,
+        "simulated_seconds": 5.6,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      }
+    ]
+  },
+  {
+    "workers": 4,
+    "wall_seconds": 45.67796180000005,
+    "trials": [
+      {
+        "spec": {
+          "campaign": "scaling_4",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10000,
+          "duration": 234,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  128.0,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  176.0,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 0.9,
+              "background_seed": 10000
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 0,
+          "obstacle_jitter_m": -2.0,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 6.537045600000001,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 45.54371450000326,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 234,
+        "simulated_seconds": 4.1,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_4",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10001,
+          "duration": 214,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  131.14285714285714,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  179.14285714285714,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 1.0,
+              "background_seed": 10001
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 1,
+          "obstacle_jitter_m": 1.1428571428571428,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 7.263384,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 45.50189749999845,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 214,
+        "simulated_seconds": 4.0,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_4",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10002,
+          "duration": 197,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  130.0,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  178.0,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 1.1,
+              "background_seed": 10002
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 2,
+          "obstacle_jitter_m": 0.0,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 7.989722400000001,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 45.545742100002826,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 197,
+        "simulated_seconds": 4.2,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_4",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10003,
+          "duration": 217,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  128.85714285714286,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  176.85714285714286,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 0.9857142857142858,
+              "background_seed": 10003
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 3,
+          "obstacle_jitter_m": -1.1428571428571428,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 7.159621371428572,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 45.5113268999994,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 217,
+        "simulated_seconds": 4.6,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      }
+    ]
+  },
+  {
+    "workers": 12,
+    "wall_seconds": 47.25145530000009,
+    "trials": [
+      {
+        "spec": {
+          "campaign": "scaling_12",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10000,
+          "duration": 234,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  128.0,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  176.0,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 0.9,
+              "background_seed": 10000
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 0,
+          "obstacle_jitter_m": -2.0,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 6.537045600000001,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 46.67059879999579,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 234,
+        "simulated_seconds": 2.2,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_12",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10001,
+          "duration": 214,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  131.14285714285714,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  179.14285714285714,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 1.0,
+              "background_seed": 10001
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 1,
+          "obstacle_jitter_m": 1.1428571428571428,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 7.263384,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 46.79415670000162,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 214,
+        "simulated_seconds": 2.4,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_12",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10002,
+          "duration": 197,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  130.0,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  178.0,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 1.1,
+              "background_seed": 10002
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 2,
+          "obstacle_jitter_m": 0.0,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 7.989722400000001,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 46.859225599997444,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 197,
+        "simulated_seconds": 2.3,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_12",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10003,
+          "duration": 217,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  128.85714285714286,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  176.85714285714286,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 0.9857142857142858,
+              "background_seed": 10003
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 3,
+          "obstacle_jitter_m": -1.1428571428571428,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 7.159621371428572,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 46.76986160000524,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 217,
+        "simulated_seconds": 2.2,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_12",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10004,
+          "duration": 200,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  132.0,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  180.0,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 1.0857142857142859,
+              "background_seed": 10004
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 4,
+          "obstacle_jitter_m": 2.0,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 7.885959771428573,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 46.77847390000534,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 200,
+        "simulated_seconds": 2.0,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_12",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10005,
+          "duration": 219,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  130.85714285714286,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  178.85714285714286,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 0.9714285714285714,
+              "background_seed": 10005
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 5,
+          "obstacle_jitter_m": 0.8571428571428572,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 7.055858742857143,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 46.726491300003545,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 219,
+        "simulated_seconds": 2.0,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_12",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10006,
+          "duration": 202,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  129.71428571428572,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  177.71428571428572,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 1.0714285714285714,
+              "background_seed": 10006
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 6,
+          "obstacle_jitter_m": -0.2857142857142858,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 7.782197142857143,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 46.74340140000277,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 202,
+        "simulated_seconds": 2.1,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_12",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10007,
+          "duration": 222,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  128.57142857142858,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  176.57142857142858,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 0.9571428571428572,
+              "background_seed": 10007
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 7,
+          "obstacle_jitter_m": -1.4285714285714286,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 6.952096114285715,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 46.65125799999805,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 222,
+        "simulated_seconds": 2.4,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_12",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10008,
+          "duration": 204,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  131.71428571428572,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  179.71428571428572,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 1.0571428571428572,
+              "background_seed": 10008
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 8,
+          "obstacle_jitter_m": 1.7142857142857144,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 7.678434514285715,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 46.72421609999583,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 204,
+        "simulated_seconds": 2.6,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_12",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10009,
+          "duration": 225,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  130.57142857142858,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  178.57142857142858,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 0.9428571428571428,
+              "background_seed": 10009
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 9,
+          "obstacle_jitter_m": 0.5714285714285716,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 6.848333485714286,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 46.84522740000102,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 225,
+        "simulated_seconds": 2.6,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_12",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10010,
+          "duration": 207,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  129.42857142857142,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  177.42857142857142,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 1.042857142857143,
+              "background_seed": 10010
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 10,
+          "obstacle_jitter_m": -0.5714285714285714,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 7.574671885714286,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 46.579560300000594,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 207,
+        "simulated_seconds": 2.5,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      },
+      {
+        "spec": {
+          "campaign": "scaling_12",
+          "stage": "stage5",
+          "condition": "construction_ngsim_small",
+          "method": "KARS",
+          "seed": 10011,
+          "duration": 228,
+          "scenario": "semi_dynamic",
+          "overrides": {
+            "steps": 30,
+            "dt": 0.1,
+            "grid": 1.0,
+            "paper_scenario": true,
+            "experiment": {
+              "kind": "construction",
+              "paper_scenario": true,
+              "length": 6,
+              "width": 3
+            },
+            "emergency_relax_infrastructure": false,
+            "record_reachable_graphs": false,
+            "record_actuation": true,
+            "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+            "scene_translation_x": 0.0,
+            "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage5\\network6\\paper.net.xml",
+            "road_lanes": 6,
+            "lane_width": 3.0,
+            "road_ymin": -18.0,
+            "road_ymax": 0.0,
+            "road_center_y": -9.0,
+            "rule_speed_tolerance": 1e-06,
+            "ego_target_lane": 2,
+            "paper_construction": [
+              {
+                "name": "work_truck",
+                "center": [
+                  128.28571428571428,
+                  -7.5
+                ],
+                "length": 6,
+                "width": 3
+              },
+              {
+                "name": "temporary_barrier",
+                "center": [
+                  176.28571428571428,
+                  -13.5
+                ],
+                "length": 6,
+                "width": 3
+              }
+            ],
+            "paper_consistent_actuation": true,
+            "knowledge_export": "current",
+            "trial_initialization": {
+              "ego_speed_multiplier": 0.9285714285714286,
+              "background_seed": 10011
+            },
+            "research_method": "KARS",
+            "lead_intent_broadcast": false
+          },
+          "trial_index": 11,
+          "obstacle_jitter_m": -1.7142857142857144,
+          "route_length_m": 988.8,
+          "initial_speed_mps": 6.7445708571428575,
+          "duration_policy": "actual route remaining / perturbed initial speed * 1.5 + 30 s",
+          "full_route": true
+        },
+        "status": "FAILED",
+        "error": "per-trial wall timeout",
+        "wall_seconds": 47.09706159999769,
+        "termination": "wall_timeout",
+        "simulated_limit_seconds": 228,
+        "simulated_seconds": 2.3,
+        "arrived": null,
+        "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+        "source_sha256": {
+          "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+          "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+          "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+          "kars\\research\\baselines.py": "50ef1b97c231e46630afffa8a5f2c40917035319a384e9a9c0be59bdbcd30f6e",
+          "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+          "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+          "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+          "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+          "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+          "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+          "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+          "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+          "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+          "kars\\research\\planner.py": "0610e4abbdcacff6c17780a92b94307c559e710aa8aa5f1aab4ac9a6c1fb3a1b",
+          "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+          "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+          "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+          "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+          "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+          "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+          "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+          "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+          "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
+          "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+          "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+        },
+        "timeout_seconds": 45
+      }
+    ]
+  }
+]

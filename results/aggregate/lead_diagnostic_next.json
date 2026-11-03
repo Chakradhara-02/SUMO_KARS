@@ -1,0 +1,716 @@
+{
+  "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+  "command": [
+    "tools/reports/aggregate.py",
+    "lead_diagnostic_next"
+  ],
+  "bootstrap_seed": 2701,
+  "bootstrap_resamples": 2000,
+  "failed_trials_remain_in_rate_denominator": true,
+  "tables": [
+    {
+      "campaign": "lead_diagnostic_next",
+      "condition": "lead_braking_1",
+      "method": "KARS",
+      "coverage": "attempted",
+      "n_pending": 0,
+      "n_attempted": 1,
+      "n_completed": 1,
+      "n_failed": 0,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 1,
+        "mean": 5.202393562254887,
+        "ci95": [
+          5.202393562254887,
+          5.202393562254887
+        ]
+      },
+      "acceleration_rms": {
+        "n_valid": 1,
+        "mean": 1.540577718599781,
+        "ci95": [
+          1.540577718599781,
+          1.540577718599781
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.44739694058601,
+        "ci95": [
+          34.44739694058601,
+          34.44739694058601
+        ]
+      },
+      "minimum_clearance": {
+        "n_valid": 1,
+        "mean": 0.9449833218240301,
+        "ci95": [
+          0.9449833218240301,
+          0.9449833218240301
+        ]
+      },
+      "controller_fallback_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "planning_ms": {
+        "n_replans": 6,
+        "p50": 10653.323049995379,
+        "p95": 13456.180474986468,
+        "p99": 13490.251534985873
+      }
+    },
+    {
+      "campaign": "lead_diagnostic_next",
+      "condition": "lead_braking_1",
+      "method": "RS",
+      "coverage": "attempted",
+      "n_pending": 0,
+      "n_attempted": 1,
+      "n_completed": 1,
+      "n_failed": 0,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 1,
+        "mean": 5.202393562254887,
+        "ci95": [
+          5.202393562254887,
+          5.202393562254887
+        ]
+      },
+      "acceleration_rms": {
+        "n_valid": 1,
+        "mean": 1.540577718599781,
+        "ci95": [
+          1.540577718599781,
+          1.540577718599781
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.44739694058601,
+        "ci95": [
+          34.44739694058601,
+          34.44739694058601
+        ]
+      },
+      "minimum_clearance": {
+        "n_valid": 1,
+        "mean": 0.9449833218240301,
+        "ci95": [
+          0.9449833218240301,
+          0.9449833218240301
+        ]
+      },
+      "controller_fallback_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "planning_ms": {
+        "n_replans": 6,
+        "p50": 10049.928049997106,
+        "p95": 12386.725400001524,
+        "p99": 12663.95228000656
+      }
+    },
+    {
+      "campaign": "lead_diagnostic_next",
+      "condition": "lead_braking_2",
+      "method": "KARS",
+      "coverage": "attempted",
+      "n_pending": 0,
+      "n_attempted": 1,
+      "n_completed": 1,
+      "n_failed": 0,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 1,
+        "mean": 5.21791101885864,
+        "ci95": [
+          5.21791101885864,
+          5.21791101885864
+        ]
+      },
+      "acceleration_rms": {
+        "n_valid": 1,
+        "mean": 1.5727757295783904,
+        "ci95": [
+          1.5727757295783904,
+          1.5727757295783904
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.725042332267414,
+        "ci95": [
+          34.725042332267414,
+          34.725042332267414
+        ]
+      },
+      "minimum_clearance": {
+        "n_valid": 1,
+        "mean": 0.9449833218240301,
+        "ci95": [
+          0.9449833218240301,
+          0.9449833218240301
+        ]
+      },
+      "controller_fallback_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "planning_ms": {
+        "n_replans": 6,
+        "p50": 14994.558800008235,
+        "p95": 21966.081349990418,
+        "p99": 23047.26042998882
+      }
+    },
+    {
+      "campaign": "lead_diagnostic_next",
+      "condition": "lead_braking_2",
+      "method": "RS",
+      "coverage": "attempted",
+      "n_pending": 0,
+      "n_attempted": 1,
+      "n_completed": 1,
+      "n_failed": 0,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 1,
+        "mean": 5.21791101885864,
+        "ci95": [
+          5.21791101885864,
+          5.21791101885864
+        ]
+      },
+      "acceleration_rms": {
+        "n_valid": 1,
+        "mean": 1.5727757295783904,
+        "ci95": [
+          1.5727757295783904,
+          1.5727757295783904
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.725042332267414,
+        "ci95": [
+          34.725042332267414,
+          34.725042332267414
+        ]
+      },
+      "minimum_clearance": {
+        "n_valid": 1,
+        "mean": 0.9449833218240301,
+        "ci95": [
+          0.9449833218240301,
+          0.9449833218240301
+        ]
+      },
+      "controller_fallback_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "planning_ms": {
+        "n_replans": 6,
+        "p50": 11940.341449997504,
+        "p95": 22817.31144999503,
+        "p99": 24469.970209995518
+      }
+    },
+    {
+      "campaign": "lead_diagnostic_next",
+      "condition": "lead_braking_3",
+      "method": "KARS",
+      "coverage": "attempted",
+      "n_pending": 0,
+      "n_attempted": 1,
+      "n_completed": 1,
+      "n_failed": 0,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 1,
+        "mean": 5.220786543308299,
+        "ci95": [
+          5.220786543308299,
+          5.220786543308299
+        ]
+      },
+      "acceleration_rms": {
+        "n_valid": 1,
+        "mean": 1.5878415901079215,
+        "ci95": [
+          1.5878415901079215,
+          1.5878415901079215
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.81577376529195,
+        "ci95": [
+          34.81577376529195,
+          34.81577376529195
+        ]
+      },
+      "minimum_clearance": {
+        "n_valid": 1,
+        "mean": 0.9449833218240301,
+        "ci95": [
+          0.9449833218240301,
+          0.9449833218240301
+        ]
+      },
+      "controller_fallback_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "planning_ms": {
+        "n_replans": 6,
+        "p50": 12697.82230000419,
+        "p95": 23894.36155000294,
+        "p99": 24029.782950002118
+      }
+    },
+    {
+      "campaign": "lead_diagnostic_next",
+      "condition": "lead_braking_3",
+      "method": "RS",
+      "coverage": "attempted",
+      "n_pending": 0,
+      "n_attempted": 1,
+      "n_completed": 1,
+      "n_failed": 0,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 1,
+        "mean": 5.220786543308299,
+        "ci95": [
+          5.220786543308299,
+          5.220786543308299
+        ]
+      },
+      "acceleration_rms": {
+        "n_valid": 1,
+        "mean": 1.5878415901079215,
+        "ci95": [
+          1.5878415901079215,
+          1.5878415901079215
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.81577376529195,
+        "ci95": [
+          34.81577376529195,
+          34.81577376529195
+        ]
+      },
+      "minimum_clearance": {
+        "n_valid": 1,
+        "mean": 0.9449833218240301,
+        "ci95": [
+          0.9449833218240301,
+          0.9449833218240301
+        ]
+      },
+      "controller_fallback_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "planning_ms": {
+        "n_replans": 6,
+        "p50": 12199.860449989501,
+        "p95": 22358.146624994333,
+        "p99": 23196.42124499187
+      }
+    },
+    {
+      "campaign": "lead_diagnostic_next",
+      "condition": "lead_braking_4",
+      "method": "KARS",
+      "coverage": "attempted",
+      "n_pending": 0,
+      "n_attempted": 1,
+      "n_completed": 1,
+      "n_failed": 0,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 1,
+        "mean": 5.221770058895896,
+        "ci95": [
+          5.221770058895896,
+          5.221770058895896
+        ]
+      },
+      "acceleration_rms": {
+        "n_valid": 1,
+        "mean": 1.5929938701931439,
+        "ci95": [
+          1.5929938701931439,
+          1.5929938701931439
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.83332544303097,
+        "ci95": [
+          34.83332544303097,
+          34.83332544303097
+        ]
+      },
+      "minimum_clearance": {
+        "n_valid": 1,
+        "mean": 0.9449833218240301,
+        "ci95": [
+          0.9449833218240301,
+          0.9449833218240301
+        ]
+      },
+      "controller_fallback_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "planning_ms": {
+        "n_replans": 6,
+        "p50": 6976.020950005477,
+        "p95": 7916.264500003308,
+        "p99": 8104.949220002163
+      }
+    },
+    {
+      "campaign": "lead_diagnostic_next",
+      "condition": "lead_braking_4",
+      "method": "RS",
+      "coverage": "attempted",
+      "n_pending": 0,
+      "n_attempted": 1,
+      "n_completed": 1,
+      "n_failed": 0,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 1,
+        "mean": 5.221770058895896,
+        "ci95": [
+          5.221770058895896,
+          5.221770058895896
+        ]
+      },
+      "acceleration_rms": {
+        "n_valid": 1,
+        "mean": 1.5929938701931439,
+        "ci95": [
+          1.5929938701931439,
+          1.5929938701931439
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.83332544303097,
+        "ci95": [
+          34.83332544303097,
+          34.83332544303097
+        ]
+      },
+      "minimum_clearance": {
+        "n_valid": 1,
+        "mean": 0.9449833218240301,
+        "ci95": [
+          0.9449833218240301,
+          0.9449833218240301
+        ]
+      },
+      "controller_fallback_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "planning_ms": {
+        "n_replans": 6,
+        "p50": 6419.406799996068,
+        "p95": 7575.005999990026,
+        "p99": 7786.336799988567
+      }
+    }
+  ]
+}

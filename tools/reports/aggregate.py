@@ -38,7 +38,20 @@ def main(campaign):
     rows=[json.loads(p.read_text()) for p in (ROOT/'results/raw'/campaign).rglob('checkpoint.json')];groups={}
     for r in rows:
         s=r['spec'];groups.setdefault((s['condition'],s['method']),[]).append(r)
-    tables=[{'campaign':campaign,'condition':c,'method':m,**summarize(v)} for (c,m),v in sorted(groups.items())]
+    protocol = ROOT/'docs/reproduction_20261103/stage5'/f'{campaign}_protocol.json'
+    planned = {}
+    if protocol.exists():
+        for spec in json.loads(protocol.read_text())['specs']:
+            key = spec['condition'], spec['method']
+            planned[key] = planned.get(key, 0) + 1
+            groups.setdefault(key, [])
+    tables=[]
+    for (condition,method), trials in sorted(groups.items()):
+        summary = summarize(trials)
+        tables.append({'campaign':campaign,'condition':condition,'method':method,
+                       'coverage':'attempted' if summary['n_attempted'] else 'not run',
+                       'n_pending':max(0,planned.get((condition,method),len(trials))-len(trials)),
+                       **summary})
     out=ROOT/'results/aggregate'/campaign;save(out.with_suffix('.json'),{'commit':commit(),'command':sys.argv,'bootstrap_seed':2701,'bootstrap_resamples':2000,
         'failed_trials_remain_in_rate_denominator':True,'tables':tables})
     flat=[]

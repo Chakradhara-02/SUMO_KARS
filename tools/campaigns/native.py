@@ -27,18 +27,30 @@ def execute(spec):
     config=spec['overrides'];stage=ROOT/'docs/reproduction_20261103'/spec['stage']
     cache=stage/f"offline_{config.get('steps',30)}.json"
     if not cache.exists():prepare_offline(cache,config)
-    started=time.perf_counter();row={'spec':spec,'commit':commit(),'command':sys.argv,'source_sha256':source}
+    started=time.perf_counter();row={'spec':spec,'commit':commit(),'command':sys.argv,'source_sha256':source,
+        'simulated_limit_seconds':spec['duration'],'simulated_seconds':None,'arrived':None,'termination':'worker_error'}
     save(folder/'inputs.json',row)
     try:
         metrics=run_simulation(spec.get('scenario','static'),'research',seed=spec['seed'],duration=spec['duration'],
-            output=folder,make_plots=False,config_overrides={'research_cache':str(cache),'research_overrides':config})
+            output=folder,make_plots=False,gui=spec.get('gui',False),
+            config_overrides={'research_cache':str(cache),'research_overrides':config})
         import pandas as pd
         samples=pd.read_csv(folder/'ego.csv')
         metrics['sumo_forward_acceleration_rms']=metrics['acceleration_rms'];metrics['sumo_forward_max_jerk']=metrics['max_jerk']
         metrics.update(road_axis_metrics(samples.speed,samples.heading,samples.timestamp))
         metrics['comfort_metric_scope']='road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately'
         save(folder/'metrics.json',metrics)
-        row.update(status='DONE',metrics=metrics)
+        full_route = spec.get('full_route', False)
+        row.update(status='DONE', metrics=metrics,
+                   simulated_limit_seconds=spec['duration'],
+                   simulated_seconds=metrics.get('final_time'),
+                   arrived=bool(metrics['arrived']),
+                   termination=metrics['end_reason'])
+        if full_route and not metrics['compliant_success']:
+            reason = 'arrival with collision or rule violation' if metrics['arrived'] else 'no arrival'
+            if not metrics['arrived'] and samples.speed.iloc[-1] < 0.1:
+                reason += '; ego stationary at final sample'
+            row.update(status='FAILED', error=reason)
     except Exception as error:
         (folder/'error.txt').write_text(traceback.format_exc(),encoding='utf-8');row.update(status='FAILED',error=str(error))
     row['wall_seconds']=time.perf_counter()-started

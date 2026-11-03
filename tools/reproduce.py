@@ -10,7 +10,9 @@ def main():
     parser=argparse.ArgumentParser();m=parser.add_mutually_exclusive_group(required=True)
     m.add_argument('--smoke',action='store_true');m.add_argument('--reduced',action='store_true');m.add_argument('--full',action='store_true')
     parser.add_argument('--campaign');parser.add_argument('--workers',type=int,default=6);parser.add_argument('--timeout',type=float,default=180.)
-    parser.add_argument('--conditions',nargs='+');args=parser.parse_args()
+    parser.add_argument('--conditions',nargs='+')
+    parser.add_argument('--max-slots',type=int,help='Run at most this many pending slots')
+    args=parser.parse_args()
     if args.smoke:
         config={'steps':6,'dt':.2,'grid':1.,'knowledge_export':'current','record_reachable_graphs':False,
                 'emergency_relax_infrastructure':False,'research_method':'KARS'}

@@ -1,0 +1,10 @@
+{
+  "completed_attempts": 12,
+  "total_requested": 500,
+  "elapsed_seconds": 92.78113400000439,
+  "statuses": {
+    "DONE": 0,
+    "FAILED": 12,
+    "BLOCKED": 0
+  }
+}

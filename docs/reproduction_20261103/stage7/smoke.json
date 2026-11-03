@@ -1,16 +1,16 @@
 {
-  "commit": "61acbe04aa7ffa676748bb41e5d9e85c245557fe",
+  "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
   "command": [
     "tools/reproduce.py",
     "--smoke",
     "--campaign",
-    "stage7_workspace"
+    "baseline_next"
   ],
   "result": {
     "spec": {
-      "campaign": "stage7_workspace",
+      "campaign": "baseline_next",
       "stage": "stage7",
-      "condition": "synthetic_integration_smoke",
+      "condition": "smoke",
       "method": "KARS",
       "seed": 1211,
       "duration": 2.0,
@@ -25,12 +25,12 @@
         "research_method": "KARS"
       }
     },
-    "commit": "61acbe04aa7ffa676748bb41e5d9e85c245557fe",
+    "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
     "command": [
       "tools/reproduce.py",
       "--smoke",
       "--campaign",
-      "stage7_workspace"
+      "baseline_next"
     ],
     "source_sha256": {
       "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
@@ -84,8 +84,8 @@
       "background_model_commands": 0,
       "minimum_clearance": 85.0,
       "planning_time_ms": [
-        110.33649999808404,
-        49.03520000516437
+        448.4350999991875,
+        155.23730000131764
       ],
       "controller_fallback_count": 0,
       "sumo_intervention_count": null,
@@ -98,7 +98,11 @@
       "sumo_forward_max_jerk": 3.761671956660618,
       "comfort_metric_scope": "road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately"
     },
-    "wall_seconds": 1.4663121000012325
+    "simulated_limit_seconds": 2.0,
+    "simulated_seconds": 2.0,
+    "arrived": false,
+    "termination": "duration_limit",
+    "wall_seconds": 2.68321129999822
   },
   "scope": "portable synthetic integration smoke, not an arrival/reproduction trial"
 }

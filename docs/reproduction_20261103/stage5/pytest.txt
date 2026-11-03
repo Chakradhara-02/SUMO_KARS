@@ -1,7 +1,7 @@
 ........................................................................ [ 26%]
 ........................................................................ [ 53%]
 ........................................................................ [ 80%]
-...................................................                      [100%]
+.....................................................                    [100%]
 ============================== warnings summary ===============================
 tests/test_research_baselines.py: 2 warnings
 tests/test_research_experiments.py: 2 warnings
@@ -25,4 +25,4 @@ tests/test_research_sumo.py: 4 warnings
     if store.default_context:
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-267 passed, 30 warnings in 193.31s (0:03:13)
+269 passed, 30 warnings in 191.99s (0:03:11)
