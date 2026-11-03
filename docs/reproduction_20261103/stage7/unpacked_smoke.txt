@@ -1,0 +1,44 @@
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+{
+  "status": "DONE",
+  "metrics": {
+    "scenario": "static",
+    "algorithm": "research",
+    "seed": 1211,
+    "arrived": 0,
+    "collision_events": 0,
+    "success": 0,
+    "compliant_success": 0,
+    "rule_violations": 0,
+    "planner_feasible_fraction": 1.0,
+    "controller_intervention_samples": 0,
+    "execution_deviation_samples": 0,
+    "average_speed": 7.962311979127885,
+    "acceleration_rms": 0.3737214888518719,
+    "max_jerk": 3.761671956660617,
+    "final_time": 2.0,
+    "end_reason": "duration_limit",
+    "synthetic_alternative": true,
+    "exact_paper_reproduction": false,
+    "sumo_safety_enabled": true,
+    "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+    "background_model_commands": 0,
+    "minimum_clearance": 85.0,
+    "planning_time_ms": [
+      108.5248999952455,
+      97.60159999859752
+    ],
+    "controller_fallback_count": 0,
+    "sumo_intervention_count": null,
+    "sumo_intervention_proxy_count": 0,
+    "sumo_intervention_measurement": "Tracking-deviation proxy only; SUMO does not expose an authoritative intervention counter",
+    "ngsim_derived": false,
+    "infrastructure_relaxation_would_trigger_count": 0,
+    "collision_free_arrival": 0,
+    "sumo_forward_acceleration_rms": 0.3545433345963422,
+    "sumo_forward_max_jerk": 3.761671956660618,
+    "comfort_metric_scope": "road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately"
+  },
+  "error": null
+}

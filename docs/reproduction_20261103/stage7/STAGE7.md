@@ -15,3 +15,5 @@ python tools/campaigns/package_for_team.py
 ```
 
 The build checks ZIP integrity, runs the unpacked `tools/reproduce.py --smoke` and checks portable scene-spec generation. The artifact and verification JSON live beside this report in the main workspace. The archive contains committed files, not local raw runs, the raw NGSIM CSV, the licensed paper, caches or the venv.
+
+Final archive verification: **passed**, 809 entries, source commit `b93f94432dd889ca278e4ef5bef09b86a31dce4f`, SHA-256 `9e1650712ce886c71c0d1d95b6ee8f1c89caf657b12f9c16d7d130994229dafe`. Both the fresh-unpack native smoke and portable scene generation exited successfully. Earlier Windows long-path failures and their fixes are retained in the ledger.

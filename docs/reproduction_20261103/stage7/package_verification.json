@@ -1,0 +1,119 @@
+{
+  "archive": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage7\\SUMO_KARS_Team_Project.zip",
+  "sha256": "9e1650712ce886c71c0d1d95b6ee8f1c89caf657b12f9c16d7d130994229dafe",
+  "entry_count": 809,
+  "commit": "b93f94432dd889ca278e4ef5bef09b86a31dce4f",
+  "seed": 1211,
+  "unpack_root": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage7\\.package_check\\p2\\SUMO_KARS",
+  "omitted_reference_pdfs": [
+    "SUMO_KARS/docs/references/Traffic-Knowledge-Augmented_Path_Planning_for_Autonomous_Vehicles_in_Internet_of_Things.pdf"
+  ],
+  "smoke_command": [
+    "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage6\\.venv\\Scripts\\python.exe",
+    "tools/reproduce.py",
+    "--smoke"
+  ],
+  "smoke_exit": 0,
+  "portable_scene_probe_exit": 0,
+  "status": "DONE",
+  "smoke": {
+    "commit": "b93f94432dd889ca278e4ef5bef09b86a31dce4f",
+    "command": [
+      "tools/reproduce.py",
+      "--smoke"
+    ],
+    "result": {
+      "spec": {
+        "campaign": "smoke",
+        "stage": "stage7",
+        "condition": "smoke",
+        "method": "KARS",
+        "seed": 1211,
+        "duration": 2.0,
+        "scenario": "static",
+        "overrides": {
+          "steps": 6,
+          "dt": 0.2,
+          "grid": 1.0,
+          "knowledge_export": "current",
+          "record_reachable_graphs": false,
+          "emergency_relax_infrastructure": false,
+          "research_method": "KARS"
+        }
+      },
+      "commit": "b93f94432dd889ca278e4ef5bef09b86a31dce4f",
+      "command": [
+        "tools/reproduce.py",
+        "--smoke"
+      ],
+      "source_sha256": {
+        "kars\\research\\__init__.py": "0be4b8ed41de19d9c5853e635f62d24cd85257d28c239e486161656428c2fa8b",
+        "kars\\research\\actuation.py": "9be9f808199005c9568f105212ab2b02f3518f678d6d994dd85306d0d2f8eb9b",
+        "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+        "kars\\research\\baselines.py": "6f26a65c019e179aaf07ad08fab19e17f8ff6e347c12a2fda62e7cd021ab3597",
+        "kars\\research\\corridors.py": "650ce741edc74d133de6eea752a4642c1b651ff489b74568048e9f4329dfc69d",
+        "kars\\research\\costs.py": "d2096ee1a589e6460fa6161ce7dba2fa89ab77b4e08b7b8135955de638da2dd8",
+        "kars\\research\\dynamics.py": "95849754bf302bf12cb2d3e279acde65b9756f9db6c2d7038b3e24e58bbb294b",
+        "kars\\research\\experiments.py": "b29bc3c22e6d1c2571f9e9d147df804d5b9dbab8501a5b42e7bace168a635c2f",
+        "kars\\research\\intent.py": "e2bc311c1e236085305d1904c301f9e1eca021d0303258392e2651d5d2287d8f",
+        "kars\\research\\knowledge.py": "c44859c17ed9555b8989c42fcaba8b457741667287410682ac8b90f8323df904",
+        "kars\\research\\metrics.py": "b44f34e6cc7c7a876b1aafb1db907dad0dc3865029c430c225171f4dc059e960",
+        "kars\\research\\ngsim.py": "e9f8fea7665da3a27a552793872c653c65a60833f988dfec503190c3cda738e6",
+        "kars\\research\\ontology_validation.py": "26c3a45bd69db0852d4be9236def52b3e236d4cdaa294265082a3c6afee470ed",
+        "kars\\research\\planner.py": "5f919371ab13799e2a60b0965485de2567b338006668a549215c3d1ba2e20bfa",
+        "kars\\research\\quadratic.py": "01eb54566f2e9f133c19d3c93ff804699468f3da64b7dd33c2662d226feff51f",
+        "kars\\research\\reachability.py": "cc9bd6160aef2d441eb4add8c45bdb1fc4761a1f41b19f6fa6d6003dff77399d",
+        "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+        "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+        "kars\\research\\stage2.py": "1d5c901c4245f02e024c59495070939ebacf73c9e15363eeb1d96d11f8c087cd",
+        "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+        "kars\\research\\traffic_models.py": "fdb55322f653597a0abfac1e5c2e4fd55836a8bffbc1816b04fbb0ee560c5250",
+        "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
+        "kars\\research\\trials.py": "edd60a65279b369d3654e76a7e66590cd5dadc241d2e2f960af4e16842eb3021",
+        "kars\\research\\viability.py": "0b2af2c9fc8582ae87938b82156e8f4f663fd887baa81cccd9f8004a55c40b80",
+        "research_config.yaml": "e37e2b1d08553aa0396a692f561376f9b4b588f1d605be422e2712c9cb1640a9"
+      },
+      "status": "DONE",
+      "metrics": {
+        "scenario": "static",
+        "algorithm": "research",
+        "seed": 1211,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 7.962311979127885,
+        "acceleration_rms": 0.3737214888518719,
+        "max_jerk": 3.761671956660617,
+        "final_time": 2.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 0,
+        "minimum_clearance": 85.0,
+        "planning_time_ms": [
+          108.5248999952455,
+          97.60159999859752
+        ],
+        "controller_fallback_count": 0,
+        "sumo_intervention_count": null,
+        "sumo_intervention_proxy_count": 0,
+        "sumo_intervention_measurement": "Tracking-deviation proxy only; SUMO does not expose an authoritative intervention counter",
+        "ngsim_derived": false,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0,
+        "sumo_forward_acceleration_rms": 0.3545433345963422,
+        "sumo_forward_max_jerk": 3.761671956660618,
+        "comfort_metric_scope": "road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately"
+      },
+      "wall_seconds": 2.157494699997187
+    },
+    "scope": "portable synthetic integration smoke, not an arrival/reproduction trial"
+  }
+}
