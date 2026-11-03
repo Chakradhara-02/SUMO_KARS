@@ -89,11 +89,12 @@ def segment_valid(state,control,dt,restrictions,allowed=None):
     Geometry is a point-mass constraint; callers must inflate physical obstacles.
     """
     p=np.array([state.x,state.y]);v=np.array([state.vx,state.vy]);u=np.asarray(control)
-    def probes_for(geometry,origin,velocity,extra=()):
+    def probes_for(geometry,origin,velocity,extra=(),acceleration=None):
+        acceleration=u if acceleration is None else acceleration
         times={0.,float(dt),*extra}
         for a,b in _boundary_segments(geometry):
             normal=np.array([b[1]-a[1],a[0]-b[0]])
-            times.update(_roots(.5*normal@u,normal@velocity,normal@(origin-np.array(a)),dt))
+            times.update(_roots(.5*normal@acceleration,normal@velocity,normal@(origin-np.array(a)),dt))
         ordered=sorted(times)
         return ordered+[(a+b)/2 for a,b in zip(ordered,ordered[1:])]
     if allowed is not None:
@@ -104,11 +105,14 @@ def segment_valid(state,control,dt,restrictions,allowed=None):
         # Transform ego motion into the translating obstacle's reference frame.
         motion=getattr(r,'motion',None)
         velocity=np.asarray(motion if motion is not None else (0.,0.))
-        origin=p-velocity*(state.time-getattr(r,'reference_time',0.));relative=v-velocity
+        actor_acceleration=np.asarray(getattr(r,'acceleration',None) or (0.,0.))
+        delta=state.time-getattr(r,'reference_time',0.)
+        origin=p-velocity*delta-.5*actor_acceleration*delta**2
+        relative=v-velocity-actor_acceleration*delta;relative_acceleration=u-actor_acceleration
         extrema=[0.,float(dt)]
         for i in (0,1):
-            if abs(u[i])>1e-12 and 0<-relative[i]/u[i]<dt:extrema.append(-relative[i]/u[i])
-        positions=np.array([origin+relative*t+.5*u*t*t for t in extrema])
+            if abs(relative_acceleration[i])>1e-12 and 0<-relative[i]/relative_acceleration[i]<dt:extrema.append(-relative[i]/relative_acceleration[i])
+        positions=np.array([origin+relative*t+.5*relative_acceleration*t*t for t in extrema])
         a,b=positions.min(axis=0);c,d=positions.max(axis=0);e,f,g,h=r.region.bounds
         if c<e or g<a or d<f or h<b:continue
         extra=[]
@@ -116,10 +120,10 @@ def segment_valid(state,control,dt,restrictions,allowed=None):
         if r.prohibited_velocity:
             for limit in r.prohibited_velocity:
                 if math.isfinite(limit):extra.extend(_roots(0,u[0],state.vx-limit,dt))
-        for t in probes_for(r.region,origin,relative,extra):
+        for t in probes_for(r.region,origin,relative,extra,relative_acceleration):
             if r.active and not r.active[0]<=state.time+t<r.active[1]:continue
             if r.prohibited_velocity and not r.prohibited_velocity[0]+1e-8<state.vx+u[0]*t<r.prohibited_velocity[1]:continue
-            if r.region.covers(Point(*(origin+relative*t+.5*u*t*t))):return False
+            if r.region.covers(Point(*(origin+relative*t+.5*relative_acceleration*t*t))):return False
     return True
 
 

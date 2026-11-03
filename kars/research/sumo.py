@@ -118,7 +118,7 @@ def static_knowledge(config=None):
     kg.add_speed_zone('road_limit',box(0,low,1000,1),road_cap)
     if not config.get('paper_scenario'):kg.add_speed_zone('speed_zone',box(650,low,800,1),8.)
     if profile.get('kind') not in ('red_to_green','green_to_red','lead_braking') and not (config.get('paper_scenario') and profile.get('kind')=='construction'):
-        cap=profile['cap_mps'] if config.get('paper_scenario') and profile.get('kind')=='static_speed' else 5.
+        cap=profile['cap_mps'] if profile.get('kind')=='static_speed' else 5.
         kg.add_crossing('pedestrian_crossing',box(420,low,450,1),speed_limit=cap,speed_zone_name='crossing_advisory')
         if config.get('paper_scenario') and profile.get('kind')=='static_speed':
             kg.add_speed_zone('crossing_advisory',box(420,low,450,1),cap,
@@ -138,6 +138,9 @@ def observe_knowledge(kg,connection,vehicles,ego,now,config,scenario):
         if vehicle.vehicle_id=='ego':
             kg.add_vehicle('ego',frame.observe(vehicle,now),vehicle.length,vehicle.width,0,config['dt'],ego=True)
             continue
+        if vehicle.vehicle_id=='lead' and config.get('lead_intent_broadcast'):
+            profile=config.get('experiment',{})
+            kg.publish_braking_intent('lead',profile['onset_seconds'],config['idm']['comfortable_braking'],duration=2.,published=now)
         kg.add_vehicle(vehicle.vehicle_id,frame.observe(vehicle,now),vehicle.length,vehicle.width,
                        config['steps'],config['dt'])
     if config.get('paper_construction'):
@@ -316,7 +319,7 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
     atomic_json(output/'manifest.json',manifest)
     if ngsim:
         manifest['ngsim']=ngsim;atomic_json(output/'manifest.json',manifest)
-    rows=[];traffic=[];plans=[];active=None;last_plan=-math.inf;arrived=False;collisions=0;cancelled=False
+    rows=[];traffic=[];plans=[];actuation=[];active=None;last_plan=-math.inf;arrived=False;collisions=0;cancelled=False
     previous_command=None;previous_state=None;previous_restrictions=[];now=0.;snapshot={};initialized=False
     trace=(output/'trace.jsonl').open('w',encoding='utf-8')
     try:
@@ -336,6 +339,12 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
             if 'ego' in con.simulation.getArrivedIDList():arrived=True;break
             vehicles=collect(con,now);ego=next((v for v in vehicles if v.vehicle_id=='ego'),None)
             if ego is None:continue
+            if config.get('record_actuation') and actuation:
+                from .actuation import sample_actuator
+                previous=actuation[-1]
+                previous.update(response_time=now,observed_next_y=ego.y,observed_next_speed=ego.speed,
+                    observed_y_delta=ego.y-previous['observed_y'],remaining_offset=previous['target_y']-ego.y,
+                    observed_next_lateral_speed=con.vehicle.getLateralSpeed('ego'))
             if not initialized:
                 con.vehicle.setSpeedMode('ego',31);con.vehicle.setLaneChangeMode('ego',512)
                 if gui:
@@ -367,6 +376,8 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
                 snapshot['research']['rejected_by_source']=dict(Counter(reason for reasons in active.adjustment.rejected.values() for reason in reasons))
                 snapshot['research']['graph_recording']='full' if config.get('record_reachable_graphs',True) else 'selected_chain_only'
                 snapshot['research']['rdf_generation_ms']=rdf_ms;plans.append(snapshot)
+                from .knowledge import K,RDF
+                snapshot['research']['braking_intent_count']=len(list(kg.dynamic.subjects(RDF.type,K.BrakingIntent)))
             fallback=active is None or not active.feasible
             if fallback:
                 target_speed=max(0.,ego.speed-abs(model.inputs.lower[0])*dt);offset=0.
@@ -374,8 +385,18 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
                 index=min(len(active.trajectory.states)-1,max(1,round((now-last_plan+dt)/model.dt)))
                 target=active.trajectory.states[index]
                 target_speed=math.hypot(target.vx,target.vy);offset=target.y-ego.y
+            if config.get('record_actuation'):
+                from .actuation import sample_actuator
+                entry={'time':now,'observed_y':ego.y,'observed_speed':ego.speed,
+                    'target_y':ego.y+offset,'requested_offset':offset,'command_speed':target_speed,
+                    'command_issued':bool(abs(offset)>.005 and ego.road_id in ('in','out')),
+                    'deadband_suppressed':bool(abs(offset)<=.005),'edge_suppressed':ego.road_id not in ('in','out'),
+                    'fallback':fallback,'horizon_y':active.trajectory.states[-1].y if active and active.feasible else None,
+                    'before':sample_actuator(con)}
             con.vehicle.setSpeed('ego',float(target_speed))
             if abs(offset)>.005 and ego.road_id in ('in','out'):con.vehicle.changeSublane('ego',float(offset))
+            if config.get('record_actuation'):
+                entry['after']=sample_actuator(con);actuation.append(entry)
             semantic=kg.restrictions()
             violation=supported_rule_violation(state,ego.length,ego.width,semantic,previous_state,previous_restrictions,
                 (0,road_low,1000,road_high),config.get('rule_speed_tolerance',.5))
@@ -410,6 +431,7 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
     data=pd.DataFrame(rows)
     if data.empty:raise RuntimeError('Research run produced no ego samples')
     data.to_csv(output/'ego.csv',index=False);pd.DataFrame(traffic).to_csv(output/'traffic.csv',index=False)
+    if config.get('record_actuation'):atomic_json(output/'actuation.json',actuation)
     atomic_json(output/'plans.json',plans);kg.dataset.serialize(output/'knowledge.trig',format='trig')
     from .ontology_validation import validate_instances
     atomic_json(output/'ontology_instances.json',validate_instances(kg))

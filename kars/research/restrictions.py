@@ -9,7 +9,9 @@ def restriction_at(restriction,time):
     delta=time-restriction.reference_time
     if abs(delta)<1e-12:return restriction
     vx,vy=restriction.motion
-    return replace(restriction,region=translate(restriction.region,vx*delta,vy*delta),reference_time=time)
+    ax,ay=restriction.acceleration or (0.,0.)
+    return replace(restriction,region=translate(restriction.region,vx*delta+.5*ax*delta**2,vy*delta+.5*ay*delta**2),
+                   motion=(vx+ax*delta,vy+ay*delta),reference_time=time)
 
 
 def forbidden(cell,time,restriction,region_bounds=None):

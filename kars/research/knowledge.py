@@ -49,6 +49,7 @@ class Restriction:
     # Geometry at reference_time, translated continuously with this velocity.
     motion: tuple[float,float] | None = None
     reference_time: float = 0.
+    acceleration: tuple[float,float] | None = None
 
 
 class ResearchKnowledge:
@@ -149,6 +150,18 @@ class ResearchKnowledge:
         graph.set((speed,K.value,Literal(cap)));graph.set((node,K.hasSpeedLimit,speed))
         self._geometry(graph,node,geometry);self._time(graph,node,active)
 
+    def publish_braking_intent(self,name,onset,deceleration,duration=2.,published=0.):
+        """Explicit reconstruction: a V2V planned-action broadcast in SI units."""
+        if not all(math.isfinite(v) for v in (onset,deceleration,duration,published)) or deceleration<=0 or duration<=0:
+            raise ValueError('Invalid braking intent')
+        message=K[name+'_braking_intent'];vehicle=K[name]
+        self.dynamic.set((vehicle,K.hasBrakingIntent,message))
+        self.dynamic.add((message,RDF.type,K.BrakingIntent))
+        for predicate,value in ((K.onsetTime,onset),(K.plannedDeceleration,deceleration),
+                                (K.brakingDuration,duration),(K.publishedAt,published)):
+            self.dynamic.set((message,predicate,Literal(float(value))))
+        self.dynamic.set((message,K.reconstruction,Literal(True)))
+
     def add_vehicle(self,name,state,length,width,horizon,dt,ego=False):
         from shapely.geometry import box,Point
         vehicle=K[name];position=K[name+'_position'];speed=K[name+'_speed']
@@ -160,6 +173,27 @@ class ResearchKnowledge:
         self._geometry(self.dynamic,position,Point(state.x,state.y))
         if ego:
             self.dynamic.add((vehicle,K.isEgo,Literal(True)));return
+        for old in list(self.dynamic.subjects(K.forecastFor,vehicle)):
+            self.dynamic.remove((old,None,None))
+        query=f'''PREFIX k: <{K}> SELECT ?onset ?deceleration ?duration WHERE {{
+          {vehicle.n3()} k:hasBrakingIntent ?intent .
+          ?intent a k:BrakingIntent; k:onsetTime ?onset; k:plannedDeceleration ?deceleration;
+                  k:brakingDuration ?duration . }}'''
+        # No intent -> preserve the original constant-velocity path exactly.
+        if self.dynamic.value(vehicle,K.hasBrakingIntent) is not None:
+            rows=self.query(query)
+            if len(rows)!=1:raise ValueError('Missing or ambiguous braking intent')
+            from .intent import braking_intervals
+            onset,deceleration,duration=map(float,rows[0])
+            self.dynamic.set((vehicle,K.predictionModel,Literal('V2V braking intent; constant velocity before/after')))
+            for k,(left,right,pose) in enumerate(braking_intervals(state,horizon,dt,onset,deceleration,duration)):
+                x,y,vx,vy,ax,ay=pose;occupancy=K[f'{name}_occupancy_{k}']
+                self.add_obstacle(f'{name}_occupancy_{k}',box(x-length,y-width/2,x,y+width/2),(left,right),'vehicle')
+                for predicate,value in ((K.velocityX,vx),(K.velocityY,vy),(K.accelerationX,ax),
+                                        (K.accelerationY,ay),(K.referenceTime,left)):
+                    self.dynamic.set((occupancy,predicate,Literal(value)))
+                self.dynamic.add((occupancy,K.forecastFor,vehicle))
+            return
         # Input facts are measured state and explicit constant-velocity prediction
         # geometries, not operational Constraint objects. Prediction assumption
         # is recorded and remains distinct from semantic restriction extraction.
@@ -169,6 +203,7 @@ class ResearchKnowledge:
             self.add_obstacle(f'{name}_occupancy_{k}',box(x-length,y-width/2,x,y+width/2),
                               (state.time+t-dt/2,state.time+t+dt/2),'vehicle')
             occupancy=K[f'{name}_occupancy_{k}']
+            self.dynamic.add((occupancy,K.forecastFor,vehicle))
             for predicate,value in ((K.velocityX,state.vx),(K.velocityY,state.vy),(K.referenceTime,state.time+t)):
                 self.dynamic.add((occupancy,predicate,Literal(value)))
 
@@ -234,13 +269,14 @@ class ResearchKnowledge:
             result.append(Restriction('spatial_temporal_speed' if active else 'spatial_speed',
                 from_wkt(str(wkt)),str(source),(float(cap),math.inf),active))
         query=prefixes+'''
-        SELECT DISTINCT ?entity ?type ?shape ?begin ?finish ?role ?phaseBegin ?phaseFinish ?blockType ?vx ?vy ?reference WHERE {
+        SELECT DISTINCT ?entity ?type ?shape ?begin ?finish ?role ?phaseBegin ?phaseFinish ?blockType ?vx ?vy ?reference ?ax ?ay WHERE {
           VALUES ?type { k:RoadBlock k:Vehicle k:PassengerVehicle k:VehicleOccupancy k:PassengerVehicleOccupancy k:Pedestrian k:LaneMarking k:Walkway k:TrafficLightStopArea k:StopSignArea k:YieldStopArea }
           ?entity a ?type; k:hasBoundary/geo:asWKT ?shape .
           OPTIONAL { ?entity k:begin ?begin; k:finish ?finish }
           OPTIONAL { ?entity k:hasCategory ?role }
           OPTIONAL { ?entity k:hasType ?blockType }
           OPTIONAL { ?entity k:velocityX ?vx; k:velocityY ?vy; k:referenceTime ?reference }
+          OPTIONAL { ?entity k:accelerationX ?ax; k:accelerationY ?ay }
           FILTER(?type != k:LaneMarking || NOT EXISTS { ?entity k:prohibitsCrossing false })
           FILTER(?type NOT IN (k:StopSignArea,k:YieldStopArea) || NOT EXISTS { ?entity k:hasEgoClearance true })
           OPTIONAL { ?entity k:hasPhase ?phase .
@@ -250,7 +286,7 @@ class ResearchKnowledge:
                      BIND(COALESCE(?legacyColor,?colorValue) AS ?phaseColor) }
           FILTER(?type != k:TrafficLightStopArea || !BOUND(?phaseColor) || LCASE(STR(?phaseColor)) IN ("r", "y"))
         }'''
-        for source,kind,wkt,begin,finish,role,phase_begin,phase_finish,block_type,vx,vy,reference in self.query(query):
+        for source,kind,wkt,begin,finish,role,phase_begin,phase_finish,block_type,vx,vy,reference,ax,ay in self.query(query):
             if phase_begin is not None:begin,finish=phase_begin,phase_finish
             active=(float(begin),float(finish)) if begin is not None else None
             stop=kind in (K.TrafficLightStopArea,K.StopSignArea,K.YieldStopArea)
@@ -260,5 +296,6 @@ class ResearchKnowledge:
                 from_wkt(str(wkt)),str(source),(0.,math.inf) if stop else None,active,
                 kind in (K.Vehicle,K.PassengerVehicle,K.VehicleOccupancy,K.PassengerVehicleOccupancy,K.Pedestrian,K.Walkway),
                 category,(float(vx),float(vy)) if reference is not None else None,
-                float(reference) if reference is not None else 0.))
+                float(reference) if reference is not None else 0.,
+                (float(ax),float(ay)) if ax is not None else None))
         return result

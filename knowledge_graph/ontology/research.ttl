@@ -59,3 +59,14 @@ k:laneSliceHasWidth a owl:DatatypeProperty .
 k:hasBoundary a owl:ObjectProperty; rdfs:range sf:Geometry .
 k:hasShape a owl:ObjectProperty; rdfs:range sf:Geometry .
 geo:asWKT a owl:DatatypeProperty .
+
+# Reconstruction extension: V2V action intent is not specified in the paper.
+k:BrakingIntent a owl:Class; rdfs:comment "Reconstructed broadcast, SI seconds and m/s^2; finite braking duration then constant-velocity forecast." .
+k:hasBrakingIntent a owl:ObjectProperty; rdfs:range k:BrakingIntent .
+k:forecastFor a owl:ObjectProperty .
+k:onsetTime a owl:DatatypeProperty .
+k:plannedDeceleration a owl:DatatypeProperty .
+k:brakingDuration a owl:DatatypeProperty .
+k:publishedAt a owl:DatatypeProperty .
+k:accelerationX a owl:DatatypeProperty .
+k:accelerationY a owl:DatatypeProperty .
