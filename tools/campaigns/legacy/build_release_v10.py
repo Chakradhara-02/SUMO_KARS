@@ -1,4 +1,4 @@
-"""Build the Roadster release using recorded, scoped verification results."""
+'Build the Roadster release using recorded, scoped verification results.\n\nCommand: python tools/campaigns/legacy/build_release_v10.py'
 from pathlib import Path
 import ast, hashlib, json, shutil, subprocess, sys, zipfile
 import xml.etree.ElementTree as ET

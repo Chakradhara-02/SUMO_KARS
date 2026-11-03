@@ -1,3 +1,4 @@
+'Historical helper: implement driver ux.\n\nCommand: python tools/campaigns/legacy/implement_driver_ux.py'
 from pathlib import Path
 p=Path('kars/models.py');s=p.read_text();p.write_text(s)
 p=Path('kars/city.py');s=p.read_text().replace('tc.VAR_NEXT_TLS,tc.VAR_POSITION3D)','tc.VAR_NEXT_TLS,tc.VAR_POSITION3D,tc.VAR_SIGNALS)').replace('z=data[tc.VAR_POSITION3D][2]))','z=data[tc.VAR_POSITION3D][2],signals=data.get(tc.VAR_SIGNALS,0)))');p.write_text(s)

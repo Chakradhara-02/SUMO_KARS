@@ -1,3 +1,4 @@
+'Historical helper: redesign v4.\n\nCommand: python tools/campaigns/legacy/redesign_v4.py'
 from pathlib import Path
 p=Path('kars/city.py');s=p.read_text();s=s.replace("CITY_NETWORK_VERSION = 'metro_v3'", "CITY_NETWORK_VERSION = 'metro_straight_v4'")
 a=s.index('def city_position');b=s.index('\nfor _point',a)

@@ -1,3 +1,4 @@
+'Historical helper: extract v7 motion.\n\nCommand: python tools/campaigns/legacy/extract_v7_motion.py'
 import json,sys
 from pathlib import Path
 p=Path(sys.argv[1]) if len(sys.argv)>1 else Path('outputs/runs/20261015_224837_682ac3')

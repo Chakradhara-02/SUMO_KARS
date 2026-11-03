@@ -19,14 +19,18 @@ def package(python):
     project=extraction/'SUMO_KARS';log=out/'unpacked_smoke.txt'
     with log.open('w',encoding='utf-8') as stream:
         proc=subprocess.run([str(python),'tools/reproduce.py','--smoke'],cwd=project,stdout=stream,stderr=subprocess.STDOUT,timeout=180)
+    probe="from tools.campaigns.benchmark import specs; x=specs('portable_probe',1,['static_80']); assert len(x)==4 and all('initial_scene' in r['overrides']['ngsim_scene_dir'] for r in x); print(len(x))"
+    with (out/'unpacked_scene_probe.txt').open('w',encoding='utf-8') as stream:
+        portable=subprocess.run([str(python),'-c',probe],cwd=project,stdout=stream,stderr=subprocess.STDOUT,timeout=60)
     verification={'archive':str(archive),'sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'entry_count':len(names),
         'commit':revision,'seed':1211,'unpack_root':str(project),'smoke_command':[str(python),'tools/reproduce.py','--smoke'],
-        'smoke_exit':proc.returncode,'status':'DONE' if proc.returncode==0 else 'FAILED'}
+        'smoke_exit':proc.returncode,'portable_scene_probe_exit':portable.returncode,
+        'status':'DONE' if proc.returncode==0 and portable.returncode==0 else 'FAILED'}
     evidence=project/'docs/reproduction_20261103/stage7/smoke.json'
     if evidence.exists():verification['smoke']=json.loads(evidence.read_text())
     save(out/'package_verification.json',verification);record('stage7/team-package',verification['status'],
         'python tools/campaigns/package_for_team.py',str(out/'package_verification.json'))
-    print(json.dumps({k:v for k,v in verification.items() if k!='smoke'},indent=2));return proc.returncode
+    print(json.dumps({k:v for k,v in verification.items() if k!='smoke'},indent=2));return proc.returncode or portable.returncode
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--python',type=Path,default=Path(sys.executable));sys.exit(package(p.parse_args().python.resolve()))

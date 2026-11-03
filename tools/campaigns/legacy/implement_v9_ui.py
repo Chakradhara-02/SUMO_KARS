@@ -1,3 +1,4 @@
+'Historical helper: implement v9 ui.\n\nCommand: python tools/campaigns/legacy/implement_v9_ui.py'
 from pathlib import Path
 
 root=Path(__file__).parent

@@ -1,4 +1,4 @@
-"""Package the runnable V8 release and its recorded validation."""
+'Package the runnable V8 release and its recorded validation.\n\nCommand: python tools/campaigns/legacy/build_release_v8.py'
 from pathlib import Path
 import ast
 import hashlib

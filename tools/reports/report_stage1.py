@@ -1,4 +1,4 @@
-"""Build a Stage 1 checkpoint solely from this run's recorded measurements."""
+"Build a Stage 1 checkpoint solely from this run's recorded measurements.\n\nCommand: python tools/reports/report_stage1.py"
 import argparse,collections,hashlib,json,statistics,subprocess,sys
 from pathlib import Path
 import xml.etree.ElementTree as ET

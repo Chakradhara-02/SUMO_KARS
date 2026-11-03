@@ -1,4 +1,4 @@
-"""Locate an independent lane-change witness in the retained research graph."""
+'Locate an independent lane-change witness in the retained research graph.\n\nCommand: python tools/probes/stage2b_graph_witness.py'
 import json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))

@@ -1,4 +1,4 @@
-"""Declared planner sensitivity on NGSIM-derived initial scenes, never replay."""
+'Declared planner sensitivity on NGSIM-derived initial scenes, never replay.\n\nCommand: python tools/probes/research_sensitivity.py'
 import argparse,ast,csv,hashlib,itertools,json,sys,time
 from pathlib import Path
 import numpy as np

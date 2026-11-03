@@ -1,3 +1,4 @@
+'Historical helper: bays v5.\n\nCommand: python tools/campaigns/legacy/bays_v5.py'
 from pathlib import Path
 p=Path('kars/city.py');s=p.read_text();s=s.replace("    for name,root in [('metro.nodes.xml',nodes)","""    for place in CITY_POINTS:
         x,y,z=positions[place['id']]

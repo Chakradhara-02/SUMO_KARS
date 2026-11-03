@@ -1,3 +1,4 @@
+'Historical helper: forecasts v5.\n\nCommand: python tools/campaigns/legacy/forecasts_v5.py'
 from pathlib import Path
 p=Path('kars/city_reachability.py');s=p.read_text();s=s.replace("min(22.2,self.lanes[lid]['speed'],previous['speed']+acceleration)","min(22.2,previous['speed']+acceleration)")
 s=s.replace("permitted=previous['valid'] and max(previous['speed'],speed)<=limit+.01", "permitted=previous['valid']")

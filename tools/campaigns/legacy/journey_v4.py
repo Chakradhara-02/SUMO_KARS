@@ -1,3 +1,4 @@
+'Historical helper: journey v4.\n\nCommand: python tools/campaigns/legacy/journey_v4.py'
 from pathlib import Path
 p=Path('kars/city.py');s=p.read_text();s=s.replace("            record={**ego.record()", "            actual_route=list(con.vehicle.getRoute('ego'))[max(0,con.vehicle.getRouteIndex('ego')):]\n            navigation=router.journey(actual_route,con.vehicle.getLanePosition('ego') if not ego.road_id.startswith(':') else 0)\n            if ego.road_id.startswith(':'):navigation['instruction']='Completing junction manoeuvre'\n            record={**ego.record()")
 s=s.replace("'remaining':max(0,trip['distance']-record['distance'])", "**navigation")

@@ -1,4 +1,6 @@
-﻿$ErrorActionPreference = 'Stop'
+# Purpose: Apply Driver Update.
+# Command: powershell -File tools/campaigns/legacy/Apply_Driver_Update.ps1
+$ErrorActionPreference = 'Stop'
 $source = 'C:\Users\vivek\Documents\Codex\2026-10-15\new-chat\SUMO_KARS'
 $target = 'C:\Users\vivek\SUMO_KARS'
 $items = @'

@@ -1,3 +1,4 @@
+'Historical helper: verify browser v5.\n\nCommand: python tools/campaigns/legacy/verify_browser_v5.py'
 import asyncio,base64,json,subprocess,threading,time,urllib.request
 from pathlib import Path
 import websockets

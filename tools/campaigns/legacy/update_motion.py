@@ -1,3 +1,4 @@
+'Historical helper: update motion.\n\nCommand: python tools/campaigns/legacy/update_motion.py'
 from pathlib import Path
 p=Path('simulation_ui/motion.js');s=p.read_text()
 s=s.replace('  let left=samples[0],right=samples.at(-1);','  let left=samples[0],right=samples.at(-1),leftIndex=0;')

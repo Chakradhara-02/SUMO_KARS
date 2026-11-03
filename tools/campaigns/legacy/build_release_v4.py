@@ -1,3 +1,4 @@
+'Historical helper: build release v4.\n\nCommand: python tools/campaigns/legacy/build_release_v4.py'
 from pathlib import Path
 import json,zipfile,subprocess,sys,ast
 root=Path.cwd();output=root.parent/'SUMO_KARS_Straight_City_V4.zip'

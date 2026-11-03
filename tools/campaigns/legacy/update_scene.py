@@ -1,3 +1,4 @@
+'Historical helper: update scene.\n\nCommand: python tools/campaigns/legacy/update_scene.py'
 from pathlib import Path
 p=Path('simulation_ui/scene3d.js');s=p.read_text(encoding='utf-8')
 a=s.index('    if(network.city)for(let x=0;');b=s.index('    for(const junction',a)

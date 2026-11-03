@@ -1,3 +1,4 @@
+'Historical helper: audit parking v8.\n\nCommand: python tools/campaigns/legacy/audit_parking_v8.py'
 import json,math
 from pathlib import Path
 from kars.parking import footprint,overlaps

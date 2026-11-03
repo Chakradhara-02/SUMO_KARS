@@ -1,3 +1,4 @@
+'Historical helper: integrate v5.\n\nCommand: python tools/campaigns/legacy/integrate_v5.py'
 from pathlib import Path
 p=Path('kars/city.py');s=p.read_text();s=s.replace("    from .communication import Channel", "    from .communication import Channel\n    from .city_infrastructure import SignalClock,write_arrival_area,indicator_intent")
 s=s.replace("    label='city_'+str(time.time_ns())", "    bay=trip['arrival_bay'];arrival_file=output/'arrival.add.xml';write_arrival_area(arrival_file,bay)\n    label='city_'+str(time.time_ns())")

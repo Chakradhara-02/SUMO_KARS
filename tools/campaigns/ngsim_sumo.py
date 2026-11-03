@@ -1,4 +1,4 @@
-"""Run a pinned NGSIM initial-condition reconstruction, never assert exact replay."""
+'Run a pinned NGSIM initial-condition reconstruction, never assert exact replay.\n\nCommand: python tools/campaigns/ngsim_sumo.py'
 import argparse,json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))

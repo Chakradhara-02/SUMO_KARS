@@ -1,3 +1,4 @@
+'Historical helper: package repair.\n\nCommand: python tools/campaigns/legacy/package_repair.py'
 from pathlib import Path
 import ast,hashlib,json
 root=Path.cwd();target=Path(r'C:\Users\vivek\SUMO_KARS')

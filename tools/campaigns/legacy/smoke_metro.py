@@ -1,3 +1,4 @@
+'Historical helper: smoke metro.\n\nCommand: python tools/campaigns/legacy/smoke_metro.py'
 from pathlib import Path
 import subprocess,xml.etree.ElementTree as ET
 from kars.city import build_city_network,city_route

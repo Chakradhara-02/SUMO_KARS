@@ -1,3 +1,4 @@
+'Historical helper: prepare release v9.\n\nCommand: python tools/campaigns/legacy/prepare_release_v9.py'
 from pathlib import Path
 root=Path(__file__).parent
 base=(root/'build_release_v8.py').read_text(encoding='utf-8')

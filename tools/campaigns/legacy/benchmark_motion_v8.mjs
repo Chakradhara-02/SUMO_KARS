@@ -1,3 +1,5 @@
+// Purpose: benchmark motion v8.
+// Command: node tools/campaigns/legacy/benchmark_motion_v8.mjs
 import fs from 'node:fs';
 import {interpolateActors as current} from './simulation_ui/motion.js';
 import {interpolateActors as previous} from '../release_check_v7/SUMO_KARS_Bridge_City_V7/simulation_ui/motion.js';

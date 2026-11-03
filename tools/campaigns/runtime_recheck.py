@@ -1,4 +1,4 @@
-"""Repeat the first timed-out KARS scene at the unchanged deadline after repair."""
+'Repeat the first timed-out KARS scene at the unchanged deadline after repair.\n\nCommand: python tools/campaigns/runtime_recheck.py'
 import json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))

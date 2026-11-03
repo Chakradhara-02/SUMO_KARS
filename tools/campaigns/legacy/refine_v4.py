@@ -1,3 +1,4 @@
+'Historical helper: refine v4.\n\nCommand: python tools/campaigns/legacy/refine_v4.py'
 from pathlib import Path
 p=Path('kars/city_routing.py');s=p.read_text();s=s.replace('        self.graph = nx.DiGraph()', '''        self.transitions={}
         lanes={lane.get('id'):lane for edge in root.findall('edge') for lane in edge.findall('lane')}

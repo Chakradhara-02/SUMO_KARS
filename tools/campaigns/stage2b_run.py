@@ -1,4 +1,4 @@
-"""Fixed Stage 2b comparisons. No parameter fitting, replay, or safety overrides."""
+'Fixed Stage 2b comparisons. No parameter fitting, replay, or safety overrides.\n\nCommand: python tools/campaigns/stage2b_run.py'
 import argparse,concurrent.futures,hashlib,json,os,subprocess,sys,time,traceback
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))

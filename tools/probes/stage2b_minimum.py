@@ -1,9 +1,4 @@
-"""Independent lane-change lookahead with maximal legal grid-held braking.
-
-This is a feasibility bound/witness, never a SUMO replay or a planner patch.
-Minimum means infimum before the inflated first obstacle, a settled 3 m right
-shift within 3 s, zero initial lateral velocity, and the unchanged input bounds.
-"""
+'Independent lane-change lookahead with maximal legal grid-held braking.\n\nThis is a feasibility bound/witness, never a SUMO replay or a planner patch.\nMinimum means infimum before the inflated first obstacle, a settled 3 m right\nshift within 3 s, zero initial lateral velocity, and the unchanged input bounds.\n\n\nCommand: python tools/probes/stage2b_minimum.py'
 import json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))

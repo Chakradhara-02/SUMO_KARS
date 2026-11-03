@@ -1,3 +1,4 @@
+'Historical helper: infrastructure v5.\n\nCommand: python tools/campaigns/legacy/infrastructure_v5.py'
 from pathlib import Path
 p=Path('kars/city.py');s=p.read_text().replace("CITY_NETWORK_VERSION = 'metro_straight_v4'","CITY_NETWORK_VERSION = 'metro_signals_v5'")
 s=s.replace('0<x<4 and 0<y<4)', 'True)')

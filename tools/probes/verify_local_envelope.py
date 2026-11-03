@@ -1,4 +1,4 @@
-"""Headless browser check with a controlled nearby blocker; no live run changes."""
+'Headless browser check with a controlled nearby blocker; no live run changes.\n\nCommand: python tools/probes/verify_local_envelope.py'
 import asyncio,base64,json,math,subprocess,threading,time,urllib.request,tempfile
 from pathlib import Path
 import sys

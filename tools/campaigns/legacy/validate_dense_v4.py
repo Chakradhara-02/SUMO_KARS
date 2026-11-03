@@ -1,3 +1,4 @@
+'Historical helper: validate dense v4.\n\nCommand: python tools/campaigns/legacy/validate_dense_v4.py'
 from pathlib import Path
 import random,subprocess,xml.etree.ElementTree as ET
 import sumolib

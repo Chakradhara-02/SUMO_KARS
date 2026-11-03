@@ -1,4 +1,4 @@
-"""Run graph-only semantic mutations and an independent continuous-state probe."""
+'Run graph-only semantic mutations and an independent continuous-state probe.\n\nCommand: python tools/probes/research_probes.py'
 import argparse,json,math,sys,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))

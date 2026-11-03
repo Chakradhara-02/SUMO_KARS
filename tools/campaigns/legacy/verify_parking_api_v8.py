@@ -1,3 +1,4 @@
+'Historical helper: verify parking api v8.\n\nCommand: python tools/campaigns/legacy/verify_parking_api_v8.py'
 import json,time,threading,urllib.request,urllib.error,gzip
 from pathlib import Path
 from kars.console import RunManager,LocalServer,make_handler

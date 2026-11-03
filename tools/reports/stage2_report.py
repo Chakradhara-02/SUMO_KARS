@@ -1,4 +1,4 @@
-"""Qualitative Stage 2 assessment from observed CSVs, never fitted to the paper."""
+'Qualitative Stage 2 assessment from observed CSVs, never fitted to the paper.\n\nCommand: python tools/reports/stage2_report.py'
 import argparse,collections,hashlib,json,sys
 from pathlib import Path
 import xml.etree.ElementTree as ET

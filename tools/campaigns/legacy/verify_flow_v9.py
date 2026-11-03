@@ -1,3 +1,4 @@
+'Historical helper: verify flow v9.\n\nCommand: python tools/campaigns/legacy/verify_flow_v9.py'
 import json,math
 from pathlib import Path
 import xml.etree.ElementTree as ET

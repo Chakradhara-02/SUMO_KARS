@@ -1,3 +1,4 @@
+'Historical helper: road fix.\n\nCommand: python tools/campaigns/legacy/road_fix.py'
 from pathlib import Path
 p=Path('kars/city.py');s=p.read_text().replace("CITY_NETWORK_VERSION = 'metro_v2'", "CITY_NETWORK_VERSION = 'metro_v3'")
 s=s.replace('            u,v=positions[start],positions[end]', '            u,v=positions[a],positions[b]')

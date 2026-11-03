@@ -1,4 +1,4 @@
-"""Precompute obstacle-independent bicycle motion primitives before app runtime."""
+'Precompute obstacle-independent bicycle motion primitives before app runtime.\n\nCommand: python tools/probes/build_offline_reachability.py'
 from pathlib import Path
 import json,math
 ROOT=Path(__file__).resolve().parents[2]

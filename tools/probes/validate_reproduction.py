@@ -1,4 +1,4 @@
-"""Independent numerical/checkpoint probes, not a paper-fidelity percentage."""
+'Independent numerical/checkpoint probes, not a paper-fidelity percentage.\n\nCommand: python tools/probes/validate_reproduction.py'
 from pathlib import Path
 import argparse,itertools,json,platform,os,sys,hashlib,tempfile,importlib.metadata,subprocess,shutil
 import numpy as np

@@ -1,3 +1,4 @@
+'Historical helper: Apply Repair.\n\nCommand: python tools/campaigns/legacy/Apply_Repair.py'
 from pathlib import Path
 import datetime, hashlib, json, shutil, subprocess, sys
 SOURCE=Path('C:\\Users\\vivek\\Documents\\Codex\\2026-10-15\\new-chat\\SUMO_KARS')

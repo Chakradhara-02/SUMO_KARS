@@ -1,4 +1,4 @@
-"""Run fixed source-derived initial scenes in a specified Git checkout."""
+'Run fixed source-derived initial scenes in a specified Git checkout.\n\nCommand: python tools/probes/check_research_native_equivalence.py'
 import argparse,json,sys
 from pathlib import Path
 

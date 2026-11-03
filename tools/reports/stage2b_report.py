@@ -1,4 +1,4 @@
-"""Measured Stage 2b evidence and plots; never selects outcomes by success."""
+'Measured Stage 2b evidence and plots; never selects outcomes by success.\n\nCommand: python tools/reports/stage2b_report.py'
 import hashlib,json,sys,shutil,xml.etree.ElementTree as ET
 from pathlib import Path
 import numpy as np

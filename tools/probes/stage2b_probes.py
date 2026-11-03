@@ -1,4 +1,4 @@
-"""Stage 2b plan-only diagnostics; no TraCI connection or simulation is used."""
+'Stage 2b plan-only diagnostics; no TraCI connection or simulation is used.\n\nCommand: python tools/probes/stage2b_probes.py'
 import argparse,hashlib,json,sys,time,itertools
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))

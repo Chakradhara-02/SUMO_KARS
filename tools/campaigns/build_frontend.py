@@ -1,4 +1,4 @@
-"""Build the UI and its separately bundled background planner."""
+'Build the UI and its separately bundled background planner.\n\nCommand: python tools/campaigns/build_frontend.py'
 from pathlib import Path
 import shutil,subprocess
 root=Path(__file__).resolve().parents[2]

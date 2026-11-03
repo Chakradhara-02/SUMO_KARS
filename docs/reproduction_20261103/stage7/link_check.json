@@ -1,0 +1,18 @@
+{
+  "commit": "61acbe04aa7ffa676748bb41e5d9e85c245557fe",
+  "files": [
+    "README.md",
+    "START_HERE.md",
+    "docs\\REPRODUCTION.md",
+    "docs\\CITY_AND_LEGACY.md",
+    "docs\\reports\\KARS_EXPERIMENTAL_RESULTS.md",
+    "docs\\reports\\KARS_FORMULA_USAGE.md",
+    "docs\\reports\\KARS_MATHEMATICAL_VALIDATION.md",
+    "docs\\reports\\KARS_PAPER_ALIGNMENT.md",
+    "docs\\reports\\KARS_REPRODUCTION_LIMITATIONS.md",
+    "docs\\reports\\KARS_REPRODUCTION_PLAN.md",
+    "docs\\reports\\KARS_RESEARCH_FOLLOWUP.md"
+  ],
+  "checked": 39,
+  "broken": []
+}

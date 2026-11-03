@@ -1,3 +1,4 @@
+'Historical helper: verify launch v10.\n\nCommand: python tools/campaigns/legacy/verify_launch_v10.py'
 import json,subprocess,sys,time,urllib.request
 from pathlib import Path
 url='http://127.0.0.1:8784/api/version'

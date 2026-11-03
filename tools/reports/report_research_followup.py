@@ -1,4 +1,4 @@
-"""Assemble measured evidence; refuses unequal fixed-scene plans."""
+'Assemble measured evidence; refuses unequal fixed-scene plans.\n\nCommand: python tools/reports/report_research_followup.py'
 import hashlib,json,sys,xml.etree.ElementTree as ET
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))

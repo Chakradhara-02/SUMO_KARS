@@ -1,4 +1,4 @@
-"""Fixed initial-scene profiling; no trajectory replay or solver/math changes."""
+'Fixed initial-scene profiling; no trajectory replay or solver/math changes.\n\nCommand: python tools/probes/profile_research.py'
 import argparse,cProfile,hashlib,io,json,pstats,sys,time,statistics,os
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))

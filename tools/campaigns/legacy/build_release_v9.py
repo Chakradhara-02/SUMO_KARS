@@ -1,4 +1,4 @@
-"""Package the verified Flow City V9 project."""
+'Package the verified Flow City V9 project.\n\nCommand: python tools/campaigns/legacy/build_release_v9.py'
 from pathlib import Path
 import ast,hashlib,json,shutil,subprocess,sys,zipfile
 import xml.etree.ElementTree as ET

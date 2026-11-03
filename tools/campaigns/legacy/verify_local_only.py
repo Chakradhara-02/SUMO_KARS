@@ -1,4 +1,4 @@
-"""Internal verification runner: deny non-loopback Python socket connections."""
+'Internal verification runner: deny non-loopback Python socket connections.\n\nCommand: python tools/campaigns/legacy/verify_local_only.py'
 import ipaddress
 import os
 import runpy

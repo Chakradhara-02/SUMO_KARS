@@ -1,8 +1,4 @@
-"""Session-reproducible Stage 1 diagnostics, never a paper-equivalence claim.
-
-Run with --source-root pointing at the frozen audit copy for before evidence.
-All solver inputs, LP starts and solver exits are saved to the output folder.
-"""
+'Session-reproducible Stage 1 diagnostics, never a paper-equivalence claim.\n\nRun with --source-root pointing at the frozen audit copy for before evidence.\nAll solver inputs, LP starts and solver exits are saved to the output folder.\n\n\nCommand: python tools/probes/stage1_verify.py'
 import argparse,hashlib,json,sys,time
 from pathlib import Path
 from contextlib import contextmanager

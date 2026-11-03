@@ -1,8 +1,4 @@
-"""Independent condition workers; atomically harvest before serial runner starts.
-
-This is process orchestration, not planner parallelism. Never replace a
-started condition or select results by success. All worker outcomes are kept.
-"""
+'Independent condition workers; atomically harvest before serial runner starts.\n\nThis is process orchestration, not planner parallelism. Never replace a\nstarted condition or select results by success. All worker outcomes are kept.\n\n\nCommand: python tools/campaigns/stage2_parallel.py'
 import argparse,concurrent.futures,json,os,shutil,subprocess,sys,time,uuid
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]

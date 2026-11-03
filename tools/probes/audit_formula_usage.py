@@ -1,4 +1,4 @@
-"""Reproduce the 31-equation traceability guide and numerical/semantic probes."""
+'Reproduce the 31-equation traceability guide and numerical/semantic probes.\n\nCommand: python tools/probes/audit_formula_usage.py'
 import argparse,inspect,itertools,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))

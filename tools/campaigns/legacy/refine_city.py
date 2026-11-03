@@ -1,3 +1,4 @@
+'Historical helper: refine city.\n\nCommand: python tools/campaigns/legacy/refine_city.py'
 from pathlib import Path
 p=Path('tests/motion.test.mjs');s=p.read_text();s=s.replace("assert(Math.abs(mid.x-10)<1e-6);assert(Math.abs(mid.y-1.6)<1e-6);", "const yaw=mid.heading*Math.PI/180,axle=4.7*.78;\n assert(Math.abs((mid.x-Math.sin(yaw)*axle)-(10-axle))<1e-6);\n assert(Math.abs((mid.y-Math.cos(yaw)*axle)-1.6)<1e-6);")
 s += '''

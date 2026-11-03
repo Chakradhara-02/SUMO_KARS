@@ -1,3 +1,4 @@
+'Historical helper: visual v5.\n\nCommand: python tools/campaigns/legacy/visual_v5.py'
 from pathlib import Path
 p=Path('kars/city_infrastructure.py');s=p.read_text().replace("angle=str(90-bay['heading'])", "angle=str((180-bay['heading'])%360)");p.write_text(s)
 p=Path('kars/city.py');s=p.read_text();s=s.replace("'destination':next(p for p in CITY_POINTS if p['id']==destination)","'destination':{**next(p for p in CITY_POINTS if p['id']==destination),'x':bay['x'],'y':bay['y'],'z':bay['z']}")

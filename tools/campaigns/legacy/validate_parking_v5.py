@@ -1,3 +1,4 @@
+'Historical helper: validate parking v5.\n\nCommand: python tools/campaigns/legacy/validate_parking_v5.py'
 from pathlib import Path
 import subprocess,xml.etree.ElementTree as ET
 from kars.city import city_route,build_city_network

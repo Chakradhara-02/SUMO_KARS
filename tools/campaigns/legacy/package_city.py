@@ -1,3 +1,4 @@
+'Historical helper: package city.\n\nCommand: python tools/campaigns/legacy/package_city.py'
 from pathlib import Path
 import hashlib
 import json

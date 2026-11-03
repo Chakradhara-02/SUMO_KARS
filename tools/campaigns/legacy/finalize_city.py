@@ -1,3 +1,4 @@
+'Historical helper: finalize city.\n\nCommand: python tools/campaigns/legacy/finalize_city.py'
 from pathlib import Path
 p=Path('tests/test_city_reachability.py');s=p.read_text().replace('from kars.city import build_city_network','from kars.models import ROOT\n\n# Fixed grid fixture for tests that assert exact historical coordinates.\ndef build_city_network():\n    return ROOT/\'sumo/network/city/indian_city.net.xml\'');p.write_text(s)
 p=Path('kars/city.py');s=p.read_text().replace("('city_car',13.9", "('city_car',22.2").replace("('city_bus',11,", "('city_bus',18,").replace("('city_truck',10,", "('city_truck',16,").replace("('city_bike',12,", "('city_bike',18,")

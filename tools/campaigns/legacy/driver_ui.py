@@ -1,3 +1,4 @@
+'Historical helper: driver ui.\n\nCommand: python tools/campaigns/legacy/driver_ui.py'
 from pathlib import Path
 p=Path('simulation_ui/app.js');s=p.read_text(encoding='utf-8');s="import {DriverAudio,assistance,turnSignals} from './driver-assist.js';\n"+s
 s=s.replace("let parameters={", "const driverAudio=new DriverAudio();\nlet parameters={")

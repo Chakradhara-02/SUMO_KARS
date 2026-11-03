@@ -1,3 +1,4 @@
+'Historical helper: audit v6 motion.\n\nCommand: python tools/campaigns/legacy/audit_v6_motion.py'
 from pathlib import Path
 import json,math,xml.etree.ElementTree as ET
 root=Path.cwd();net=ET.parse(root/'sumo/network/city/metro_protected_v6.net.xml').getroot();edges={e.get('id'):e for e in net.findall('edge')}

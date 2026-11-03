@@ -1,3 +1,4 @@
+'Historical helper: prepare release v4.\n\nCommand: python tools/campaigns/legacy/prepare_release_v4.py'
 from pathlib import Path
 import json,hashlib,zipfile
 root=Path.cwd();original=Path(r'C:\Users\vivek\SUMO_KARS')

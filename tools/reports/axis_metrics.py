@@ -1,4 +1,4 @@
-"""Measured road-axis comfort statistics; imported by native and comparison commands."""
+'Measured road-axis comfort statistics; imported by native and comparison commands.\n\nCommand: python tools/reports/axis_metrics.py'
 import numpy as np
 
 def road_axis_metrics(speed,heading,timestamps):

@@ -1,3 +1,4 @@
+'Historical helper: verify reversing browser v8.\n\nCommand: python tools/campaigns/legacy/verify_reversing_browser_v8.py'
 import asyncio,base64,json,subprocess,threading,time,urllib.request
 from pathlib import Path
 import websockets

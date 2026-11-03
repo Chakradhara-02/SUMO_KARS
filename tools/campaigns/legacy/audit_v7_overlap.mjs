@@ -1,3 +1,5 @@
+// Purpose: audit v7 overlap.
+// Command: node tools/campaigns/legacy/audit_v7_overlap.mjs
 import fs from 'node:fs';
 import {interpolateActors} from './simulation_ui/motion.js';
 const samples=JSON.parse(fs.readFileSync(process.argv[2]||'outputs/v7_saved_motion.json','utf8'));

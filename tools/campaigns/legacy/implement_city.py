@@ -1,3 +1,4 @@
+'Historical helper: implement city.\n\nCommand: python tools/campaigns/legacy/implement_city.py'
 from pathlib import Path
 p=Path('kars/city.py');s=p.read_text()
 a=s.index('def build_city_network():');b=s.index('\n\ndef city_route',a)

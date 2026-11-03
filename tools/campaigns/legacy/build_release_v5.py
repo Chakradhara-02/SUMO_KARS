@@ -1,3 +1,4 @@
+'Historical helper: build release v5.\n\nCommand: python tools/campaigns/legacy/build_release_v5.py'
 from pathlib import Path
 import ast,hashlib,json,subprocess,sys,zipfile
 root=Path.cwd();original=Path(r'C:\Users\vivek\SUMO_KARS')

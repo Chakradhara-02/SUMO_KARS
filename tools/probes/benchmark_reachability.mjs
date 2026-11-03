@@ -1,3 +1,5 @@
+// Purpose: benchmark reachability.
+// Command: node tools/probes/benchmark_reachability.mjs
 import fs from 'node:fs';
 import {performance} from 'node:perf_hooks';
 import {localReachability} from '../../simulation_ui/local-reachability.js';

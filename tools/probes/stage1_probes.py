@@ -1,4 +1,4 @@
-"""Re-run independent Stage 1 probes and save measured, scoped evidence."""
+'Re-run independent Stage 1 probes and save measured, scoped evidence.\n\nCommand: python tools/probes/stage1_probes.py'
 import argparse,json,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]

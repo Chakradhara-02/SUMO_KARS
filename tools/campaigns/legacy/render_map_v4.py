@@ -1,3 +1,4 @@
+'Historical helper: render map v4.\n\nCommand: python tools/campaigns/legacy/render_map_v4.py'
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import matplotlib

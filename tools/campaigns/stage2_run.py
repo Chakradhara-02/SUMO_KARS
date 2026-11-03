@@ -1,8 +1,4 @@
-"""Headless, checkpointed qualitative Stage 2 runs on one pinned initial scene.
-
-Explicit event windows are not arrival trials. Full trial campaigns and
-independent method comparisons remain Stage 5.
-"""
+'Headless, checkpointed qualitative Stage 2 runs on one pinned initial scene.\n\nExplicit event windows are not arrival trials. Full trial campaigns and\nindependent method comparisons remain Stage 5.\n\n\nCommand: python tools/campaigns/stage2_run.py'
 import argparse,hashlib,json,os,sys,time,traceback
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
