@@ -1,6 +1,8 @@
 # KARS performance, verification probes and sensitivity follow-up
 
-Current checkpoint: [Stage 1 reconstruction report](docs/reproduction_20261102/STAGE1.md).
+Current scenario checkpoint: [Stage 2 reconstruction report](docs/reproduction_20261103/stage2/STAGE2.md),
+which retains the failing static/construction behavior. Solver checkpoint:
+[Stage 1 reconstruction report](docs/reproduction_20261102/STAGE1.md).
 It records the measured solver fixes, optional viability refinement and
 remaining limits. The findings below are the earlier follow-up record, not a
 claim that the latest code retains every original defect or reproduces the

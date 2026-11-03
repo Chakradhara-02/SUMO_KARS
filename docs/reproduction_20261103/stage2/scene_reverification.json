@@ -1,0 +1,9 @@
+{
+  "comparison": "fresh re-extraction versus checkpoint scene",
+  "same_selected_data": true,
+  "rows": 93,
+  "vehicles": 3,
+  "sha256_existing": "b2886c0c16394adef3ef6ad94c788c94583c05ffe9252a8bff9af837ec0a1798",
+  "sha256_reextracted": "b2886c0c16394adef3ef6ad94c788c94583c05ffe9252a8bff9af837ec0a1798",
+  "command": "python tools/ngsim_dataset.py C:/Users/srini/Downloads/export.csv --output outputs/stage2_20261103/verified_ngsim --location peachtree --origin 1163030300 --vehicle 21 --start-frame 88 --frames 31 --section 1 --direction 2"
+}

@@ -1,0 +1,50 @@
+{
+  "command": "python tools/stage2_run.py --output outputs/stage2_20261103/smoke --scene outputs/stage2_20261103/verified_ngsim/selected_window --conditions red_to_green_1s --duration 1.3",
+  "seed": 1211,
+  "fresh_native_checkpoint": {
+    "id": "red_to_green_1s",
+    "seed": 1211,
+    "duration_seconds": 1.3,
+    "status": "MEASURED",
+    "wall_seconds": 21.83195180000007,
+    "metrics": {
+      "scenario": "dynamic",
+      "algorithm": "research",
+      "seed": 1211,
+      "arrived": 0,
+      "collision_events": 0,
+      "success": 0,
+      "compliant_success": 0,
+      "rule_violations": 0,
+      "planner_feasible_fraction": 1.0,
+      "controller_intervention_samples": 0,
+      "execution_deviation_samples": 0,
+      "average_speed": 6.354635517430266,
+      "acceleration_rms": 1.6717922505186307,
+      "max_jerk": 34.0892472471206,
+      "final_time": 1.3,
+      "end_reason": "duration_limit",
+      "synthetic_alternative": true,
+      "exact_paper_reproduction": false,
+      "sumo_safety_enabled": true,
+      "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+      "background_model_commands": 13,
+      "ngsim_derived": true,
+      "infrastructure_relaxation_would_trigger_count": 0,
+      "collision_free_arrival": 0
+    }
+  },
+  "observations": 13,
+  "first_window_max_differences": {
+    "x": 0.0,
+    "y": 0.0,
+    "speed": 0.0
+  },
+  "before_colors": [
+    "r"
+  ],
+  "after_colors": [
+    "G"
+  ],
+  "scope": "fresh reduced native NGSIM-derived run; does not replace full event windows"
+}

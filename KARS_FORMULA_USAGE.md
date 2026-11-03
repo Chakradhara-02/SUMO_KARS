@@ -1,11 +1,13 @@
 # Which paper equations does this implementation use?
 
-Current checkpoint: [Stage 1 reconstruction report](docs/reproduction_20261102/STAGE1.md).
+Current scenario checkpoint: [Stage 2 reconstruction report](docs/reproduction_20261103/stage2/STAGE2.md),
+evaluated with explicit static/construction behavior failures. Solver checkpoint:
+[Stage 1 reconstruction report](docs/reproduction_20261102/STAGE1.md).
 That measured report supersedes the earlier corridor/solver limitations below:
 branching candidates, switchable corridor revision, an optional viability
 prepass, and independently checked SQP/QP solves are now implemented. The
-equation table describes usage, not exact author equivalence. Stages 2-6 and
-matched experiment results remain pending; the earlier source line numbers
+equation table describes usage, not exact author equivalence. Stages 3-6 and
+matched multi-trial experiment results remain pending; the earlier source line numbers
 refer to the original formula-verification checkpoint.
 
 Scope: the experimental **research** algorithm on research-reproduction. City/legacy `kars`, `rs` and `astar` have different models; this table does not certify them. Select `--algorithm research` to execute this pipeline.
