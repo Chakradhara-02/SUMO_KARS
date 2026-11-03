@@ -1,15 +1,15 @@
 {
   "archive": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage7\\SUMO_KARS_Team_Project.zip",
-  "sha256": "9e1650712ce886c71c0d1d95b6ee8f1c89caf657b12f9c16d7d130994229dafe",
-  "entry_count": 809,
-  "commit": "b93f94432dd889ca278e4ef5bef09b86a31dce4f",
+  "sha256": "314dffe0b48baf17ea28edd0a597ee4d70d0ba2570a5fddcfd7c5b9d6fd02577",
+  "entry_count": 846,
+  "commit": "5391c122b93b8be91adbc4812ceba0835f714203",
   "seed": 1211,
-  "unpack_root": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage7\\.package_check\\p2\\SUMO_KARS",
+  "unpack_root": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage7\\.package_check\\p3\\SUMO_KARS",
   "omitted_reference_pdfs": [
     "SUMO_KARS/docs/references/Traffic-Knowledge-Augmented_Path_Planning_for_Autonomous_Vehicles_in_Internet_of_Things.pdf"
   ],
   "smoke_command": [
-    "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage6\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\srini\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
     "tools/reproduce.py",
     "--smoke"
   ],
@@ -17,7 +17,7 @@
   "portable_scene_probe_exit": 0,
   "status": "DONE",
   "smoke": {
-    "commit": "b93f94432dd889ca278e4ef5bef09b86a31dce4f",
+    "commit": "5391c122b93b8be91adbc4812ceba0835f714203",
     "command": [
       "tools/reproduce.py",
       "--smoke"
@@ -41,7 +41,7 @@
           "research_method": "KARS"
         }
       },
-      "commit": "b93f94432dd889ca278e4ef5bef09b86a31dce4f",
+      "commit": "5391c122b93b8be91adbc4812ceba0835f714203",
       "command": [
         "tools/reproduce.py",
         "--smoke"
@@ -73,6 +73,10 @@
         "kars\\research\\viability.py": "0b2af2c9fc8582ae87938b82156e8f4f663fd887baa81cccd9f8004a55c40b80",
         "research_config.yaml": "e37e2b1d08553aa0396a692f561376f9b4b588f1d605be422e2712c9cb1640a9"
       },
+      "simulated_limit_seconds": 2.0,
+      "simulated_seconds": 2.0,
+      "arrived": false,
+      "termination": "duration_limit",
       "status": "DONE",
       "metrics": {
         "scenario": "static",
@@ -98,8 +102,8 @@
         "background_model_commands": 0,
         "minimum_clearance": 85.0,
         "planning_time_ms": [
-          108.5248999952455,
-          97.60159999859752
+          508.13099998777034,
+          460.57769999606535
         ],
         "controller_fallback_count": 0,
         "sumo_intervention_count": null,
@@ -112,7 +116,7 @@
         "sumo_forward_max_jerk": 3.761671956660618,
         "comfort_metric_scope": "road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately"
       },
-      "wall_seconds": 2.157494699997187
+      "wall_seconds": 10.749720699997852
     },
     "scope": "portable synthetic integration smoke, not an arrival/reproduction trial"
   }
