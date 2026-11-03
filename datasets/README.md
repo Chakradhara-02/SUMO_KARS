@@ -12,8 +12,8 @@ Five frame/time origins separate collection timelines. Reused vehicle IDs must n
 The raw export is not edited or committed. metadata/ngsim_columns.json preserves official field descriptions. outputs/ngsim_validated/profile.json and quarantine.csv contain actual checks. notebooks/NGSIM_DATA_QUALITY.ipynb is an unexecuted inspectable companion to the same tested importer; the CLI checks were executed.
 
 ```powershell
-python tools/ngsim_dataset.py "C:\Users\srini\Downloads\export.csv" --output outputs/ngsim_validated
-python tools/ngsim_dataset.py "C:\Users\srini\Downloads\export.csv" --output outputs/ngsim_peachtree_window --location peachtree --origin 1163030300 --vehicle 75 --start-frame 443 --frames 31 --section 1 --direction 2
+python tools/campaigns/ngsim_dataset.py "C:\Users\srini\Downloads\export.csv" --output outputs/ngsim_validated
+python tools/campaigns/ngsim_dataset.py "C:\Users\srini\Downloads\export.csv" --output outputs/ngsim_peachtree_window --location peachtree --origin 1163030300 --vehicle 75 --start-frame 443 --frames 31 --section 1 --direction 2
 ```
 
 Extraction explicitly records the raw file hash, source record numbers, origin/rotation, SI conversion, selected frames and velocity policy. Straight local tangent inference is a declared map reconstruction, not recovery of the paper's original road map. Initial scalar speed comes from the source velocity field; transverse velocity comes from transformed position differences without clipping or hidden smoothing. Measurement inconsistency remains visible.

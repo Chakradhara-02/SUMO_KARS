@@ -33,7 +33,7 @@ node --test tests/*.test.mjs
 ```
 
 ```powershell
-python tools/probes/build_offline_reachability.py
+python tools/probes/build_research_cache.py
 python tools/reproduce.py --reduced --campaign reference5_v2
 python tools/reproduce.py --full --campaign reference15
 ```
