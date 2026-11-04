@@ -29,7 +29,7 @@ The archived `continuous_corridor` is the selected planning area by layer. `cont
 
 ## Route outcome policy
 
-The posted speed on each routed edge and remaining distance give the reference time. Add a registered 30 s delay allowance. Arrival is the SUMO destination event. A finished trial at the simulated limit with no arrival is an observed non-arrival. An external wall kill or cooperative wall stop is computationally censored. Worker or simulator errors are separate and excluded from scientific rate denominators. The solver budgets remain the planner deadlines already in the planner configuration.
+The posted speed on each routed edge and remaining distance give the reference time. Add a registered 30 s delay allowance. Arrival is the SUMO destination event. A finished trial at the simulated limit with no arrival is an observed non-arrival. An external wall kill or cooperative wall stop is computationally censored. Worker or simulator errors are separate and excluded from scientific rate denominators. The planner has no separate wall-clock deadline per replan. Existing solver limits were preserved.
 
 The original 460-slot campaign had 12 computationally censored trials, four SUMO connection failures and 444 unexecuted slots. The next 500-slot pass had 12 computationally censored trials and 488 unexecuted slots. These are two historical attempts. Their diagnostic windows do not contribute to full-route rates.
 
