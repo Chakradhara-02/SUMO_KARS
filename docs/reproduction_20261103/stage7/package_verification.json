@@ -1,10 +1,10 @@
 {
   "archive": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage7\\SUMO_KARS_Team_Project.zip",
-  "sha256": "b01bf30ff2abf94c174e8a58ebf196dbf402bd47772bb5a5f20c4e316236f627",
+  "sha256": "8f7badbf99feb85ba3f0a1c10416c0feb2c7a22c3cd18b440b68d8c2d9e51425",
   "entry_count": 870,
-  "commit": "b4ae0cc9bfd26b6de373774a8fe39e522bea4b70",
+  "commit": "0db48b726c0aac869911e3373f2ce875ecd261b7",
   "seed": 1211,
-  "unpack_root": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage7\\.package_check\\p4\\SUMO_KARS",
+  "unpack_root": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage7\\.package_check\\p5\\SUMO_KARS",
   "omitted_reference_pdfs": [
     "SUMO_KARS/docs/references/Traffic-Knowledge-Augmented_Path_Planning_for_Autonomous_Vehicles_in_Internet_of_Things.pdf"
   ],
@@ -17,7 +17,7 @@
   "portable_scene_probe_exit": 0,
   "status": "DONE",
   "smoke": {
-    "commit": "b4ae0cc9bfd26b6de373774a8fe39e522bea4b70",
+    "commit": "0db48b726c0aac869911e3373f2ce875ecd261b7",
     "command": [
       "tools/reproduce.py",
       "--smoke"
@@ -41,7 +41,7 @@
           "research_method": "KARS"
         }
       },
-      "commit": "b4ae0cc9bfd26b6de373774a8fe39e522bea4b70",
+      "commit": "0db48b726c0aac869911e3373f2ce875ecd261b7",
       "command": [
         "tools/reproduce.py",
         "--smoke"
@@ -102,8 +102,8 @@
         "background_model_commands": 0,
         "minimum_clearance": 85.0,
         "planning_time_ms": [
-          472.0901999680791,
-          95.43750001466833
+          459.8586000211071,
+          226.31749996799044
         ],
         "controller_fallback_count": 0,
         "sumo_intervention_count": null,
@@ -116,7 +116,7 @@
         "sumo_forward_max_jerk": 3.761671956660618,
         "comfort_metric_scope": "road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately"
       },
-      "wall_seconds": 3.119947900006082
+      "wall_seconds": 3.176803500013193
     },
     "scope": "portable synthetic integration smoke, not an arrival/reproduction trial"
   }

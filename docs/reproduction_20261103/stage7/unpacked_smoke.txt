@@ -26,8 +26,8 @@ Polishing not needed - no active set detected at optimal point
     "background_model_commands": 0,
     "minimum_clearance": 85.0,
     "planning_time_ms": [
-      472.0901999680791,
-      95.43750001466833
+      459.8586000211071,
+      226.31749996799044
     ],
     "controller_fallback_count": 0,
     "sumo_intervention_count": null,
