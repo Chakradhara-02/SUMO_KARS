@@ -1,5 +1,5 @@
 {
-  "commit": "9fa272ef61822aac9c3c09777772cce87dad3819",
+  "commit": "2939a05a96d420c43cbe08a223ebe28b4138907d",
   "command": [
     "tools/reports/paper_comparison.py",
     "reference5"
@@ -343,6 +343,142 @@
         "max_jerk": 33.31291649711526,
         "x_at_3s": 455.48211129673473,
         "x_at_6s": 470.34062701156705,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "lead_braking_1",
+      "method": "KARS",
+      "seed": 10000,
+      "source_campaign": "lead_diagnostic_next",
+      "source_commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.202393562254887,
+        "acceleration_rms": 1.540577718599781,
+        "max_jerk": 34.44739694058601,
+        "x_at_3s": 455.5241237529163,
+        "x_at_6s": 470.5606568135292,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "lead_braking_1",
+      "method": "RS",
+      "seed": 10000,
+      "source_campaign": "lead_diagnostic_next",
+      "source_commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.202393562254887,
+        "acceleration_rms": 1.540577718599781,
+        "max_jerk": 34.44739694058601,
+        "x_at_3s": 455.5241237529163,
+        "x_at_6s": 470.5606568135292,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "lead_braking_2",
+      "method": "KARS",
+      "seed": 10000,
+      "source_campaign": "lead_diagnostic_next",
+      "source_commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.21791101885864,
+        "acceleration_rms": 1.5727757295783904,
+        "max_jerk": 34.725042332267414,
+        "x_at_3s": 455.53658255238906,
+        "x_at_6s": 470.653761553152,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "lead_braking_2",
+      "method": "RS",
+      "seed": 10000,
+      "source_campaign": "lead_diagnostic_next",
+      "source_commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.21791101885864,
+        "acceleration_rms": 1.5727757295783904,
+        "max_jerk": 34.725042332267414,
+        "x_at_3s": 455.53658255238906,
+        "x_at_6s": 470.653761553152,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "lead_braking_3",
+      "method": "KARS",
+      "seed": 10000,
+      "source_campaign": "lead_diagnostic_next",
+      "source_commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.220786543308299,
+        "acceleration_rms": 1.5878415901079208,
+        "max_jerk": 34.81577376529186,
+        "x_at_3s": 455.53722089271236,
+        "x_at_6s": 470.6710146998498,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "lead_braking_3",
+      "method": "RS",
+      "seed": 10000,
+      "source_campaign": "lead_diagnostic_next",
+      "source_commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.220786543308299,
+        "acceleration_rms": 1.5878415901079208,
+        "max_jerk": 34.81577376529186,
+        "x_at_3s": 455.53722089271236,
+        "x_at_6s": 470.6710146998498,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "lead_braking_4",
+      "method": "KARS",
+      "seed": 10000,
+      "source_campaign": "lead_diagnostic_next",
+      "source_commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.221770058895896,
+        "acceleration_rms": 1.5929938701931436,
+        "max_jerk": 34.83332544303097,
+        "x_at_3s": 455.53722089271236,
+        "x_at_6s": 470.67691579337543,
+        "initial_x": 440.0,
+        "initial_speed": 6.537045600000001
+      }
+    },
+    {
+      "condition": "lead_braking_4",
+      "method": "RS",
+      "seed": 10000,
+      "source_campaign": "lead_diagnostic_next",
+      "source_commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+      "trial_status": "DONE",
+      "event_window": {
+        "average_speed": 5.221770058895896,
+        "acceleration_rms": 1.5929938701931436,
+        "max_jerk": 34.83332544303097,
+        "x_at_3s": 455.53722089271236,
+        "x_at_6s": 470.67691579337543,
         "initial_x": 440.0,
         "initial_speed": 6.537045600000001
       }

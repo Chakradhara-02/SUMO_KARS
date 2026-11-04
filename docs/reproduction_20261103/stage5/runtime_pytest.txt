@@ -1,0 +1,28 @@
+........................................................................ [ 25%]
+........................................................................ [ 51%]
+........................................................................ [ 77%]
+.............................................................            [100%]
+============================== warnings summary ===============================
+tests/test_research_baselines.py: 2 warnings
+tests/test_research_experiments.py: 2 warnings
+tests/test_research_formulas.py: 2 warnings
+tests/test_research_sumo.py: 4 warnings
+  C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\rdflib\plugins\serializers\trig.py:31: DeprecationWarning: Dataset.contexts is deprecated, use Dataset.graphs instead.
+    self.contexts = list(store.contexts())
+
+tests/test_research_baselines.py: 2 warnings
+tests/test_research_experiments.py: 2 warnings
+tests/test_research_formulas.py: 2 warnings
+tests/test_research_sumo.py: 4 warnings
+  C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\rdflib\plugins\serializers\trig.py:32: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+    self.default_context = store.default_context.identifier
+
+tests/test_research_baselines.py: 2 warnings
+tests/test_research_experiments.py: 2 warnings
+tests/test_research_formulas.py: 2 warnings
+tests/test_research_sumo.py: 4 warnings
+  C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\site-packages\rdflib\plugins\serializers\trig.py:33: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+    if store.default_context:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+277 passed, 30 warnings in 189.66s (0:03:09)

@@ -1,5 +1,7 @@
 # Stage 5 end-to-end follow-up
 
+This records the earlier bounded pass. See the [runtime follow-up](RUNTIME_VALIDATION.md) for the updated censoring policy and subsequent measurements.
+
 The five-trial design requested 500 slots across 25 conditions and four methods. Twelve slots ran, all hit the wall limit, and 488 remain pending. Neither the five-trial nor the fifteen-trial scale was achieved. The original 460-slot campaign remains separate, with 16 failed and 444 pending. The [offline gallery](../../OUTPUT_GALLERY.html) lists each original failure and each new attempted slot.
 
 ## Baseline and provenance

@@ -3,6 +3,7 @@ import argparse,json,sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from scipy.stats import binomtest
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tools.campaigns.common import save,record,commit
 
@@ -21,10 +22,24 @@ def mean_ci(values):
     return {'n_valid':len(a),'mean':float(a.mean()),'ci95':np.quantile(means,[.025,.975]).tolist()}
 
 
+def is_censored(row):
+    return (row['status']=='CENSORED' or row.get('termination')=='wall_timeout'
+            or 'wall timeout' in (row.get('error') or ''))
+
+
+def observed(row):
+    return (bool(row.get('metrics')) and not is_censored(row) and row.get('termination')!='worker_error'
+            and row['status'] in ('DONE','FAILED'))
+
+
 def summarize(rows):
-    active=[r for r in rows if r['status']!='BLOCKED'];n=len(active)
-    result={'n_attempted':n,'n_completed':sum(r['status']=='DONE' for r in active),'n_failed':sum(r['status']=='FAILED' for r in active),
-        'n_blocked':len(rows)-n}
+    censored=[r for r in rows if is_censored(r)]
+    active=[r for r in rows if observed(r)]
+    n=len(active)
+    blocked=sum(r['status']=='BLOCKED' for r in rows)
+    result={'n_attempted':len(rows)-blocked,'n_observed':n,'n_completed':sum(r['status']=='DONE' for r in active),
+        'n_failed':sum(r['status']=='FAILED' for r in active),'n_censored':len(censored),
+        'n_worker_errors':len(rows)-blocked-len(censored)-n,'n_blocked':blocked}
     for name,key in [('strict_success','compliant_success'),('collision_free_arrival','collision_free_arrival')]:
         k=sum(int(r.get('metrics',{}).get(key,0)) for r in active);result[name]={'k':k,'n':n,'rate':k/n if n else None,'ci95':wilson(k,n)}
     for key in ['average_speed','acceleration_rms','max_jerk','minimum_clearance','controller_fallback_count','sumo_intervention_count','sumo_intervention_proxy_count']:
@@ -32,6 +47,32 @@ def summarize(rows):
     timings=[t for r in active for t in r.get('metrics',{}).get('planning_time_ms',[])]
     result['planning_ms']={'n_replans':len(timings),**{f'p{p}':float(np.percentile(timings,p)) if timings else None for p in (50,95,99)}}
     return result
+
+
+def paired(groups):
+    results=[]
+    for condition, method in sorted(groups):
+        if method=='KARS' or (condition,'KARS') not in groups:
+            continue
+        matched=[]
+        kars={r['spec']['seed']:r['metrics'] for r in groups[condition,'KARS']
+              if observed(r) and r['spec'].get('full_route')}
+        for row in groups[condition,method]:
+            seed=row['spec']['seed']
+            if seed in kars and observed(row) and row['spec'].get('full_route'):
+                matched.append((kars[seed],row['metrics']))
+        row={'condition':condition,'comparison':f'KARS minus {method}','n_pairs':len(matched)}
+        for key in ('compliant_success','collision_free_arrival'):
+            kars_only=sum(bool(a[key]) and not b[key] for a,b in matched)
+            other_only=sum(bool(b[key]) and not a[key] for a,b in matched)
+            discordant=kars_only+other_only
+            row[key]={'kars_only':kars_only,'other_only':other_only,
+                      'exact_p':float(binomtest(kars_only,discordant,.5).pvalue) if discordant
+                                else 1. if matched else None}
+        for key in ('average_speed','acceleration_rms','max_jerk','minimum_clearance'):
+            row[key]=mean_ci([a[key]-b[key] for a,b in matched if a.get(key) is not None and b.get(key) is not None])
+        results.append(row)
+    return results
 
 
 def main(campaign):
@@ -49,11 +90,11 @@ def main(campaign):
     for (condition,method), trials in sorted(groups.items()):
         summary = summarize(trials)
         tables.append({'campaign':campaign,'condition':condition,'method':method,
-                       'coverage':'attempted' if summary['n_attempted'] else 'not run',
+                       'coverage':'observed' if summary['n_observed'] else 'no scientific outcome' if summary['n_attempted'] else 'not run',
                        'n_pending':max(0,planned.get((condition,method),len(trials))-len(trials)),
                        **summary})
     out=ROOT/'results/aggregate'/campaign;save(out.with_suffix('.json'),{'commit':commit(),'command':sys.argv,'bootstrap_seed':2701,'bootstrap_resamples':2000,
-        'failed_trials_remain_in_rate_denominator':True,'tables':tables})
+        'wall_censored_and_worker_errors_excluded_from_rate_denominator':True,'tables':tables,'paired':paired(groups)})
     flat=[]
     for row in tables:
         recordrow={}

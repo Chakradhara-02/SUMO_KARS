@@ -35,10 +35,15 @@ def test_baselines_produce_physically_valid_empty_road_plans(tmp_path,method):
     assert all(np.max(abs(b.vector()-model.A@a.vector()-model.B@u))<1e-8 for a,b,u in zip(plan.trajectory.states,plan.trajectory.states[1:],plan.trajectory.controls))
 
 
-def test_failed_trials_count_blocked_conditions_do_not():
+def test_scientific_failures_count_but_censoring_and_worker_errors_do_not():
     r=summarize([{'status':'DONE','metrics':{'compliant_success':1,'collision_free_arrival':1,'average_speed':2}},
-                 {'status':'FAILED'},{'status':'BLOCKED'}])
-    assert r['n_attempted']==2 and r['n_blocked']==1
+                 {'status':'FAILED','metrics':{'compliant_success':0,'collision_free_arrival':0}},
+                 {'status':'FAILED','termination':'worker_error'},
+                 {'status':'FAILED','error':'per-trial wall timeout'},
+                 {'status':'CENSORED','metrics':{'compliant_success':0}},
+                 {'status':'BLOCKED'}])
+    assert r['n_attempted']==5 and r['n_observed']==2 and r['n_blocked']==1
+    assert r['n_censored']==2 and r['n_worker_errors']==1 and r['n_failed']==1
     assert r['strict_success']['rate']==.5 and r['average_speed']['n_valid']==1
     assert wilson(0,0) is None and wilson(0,5)[0]==0
 

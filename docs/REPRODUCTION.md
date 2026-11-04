@@ -15,6 +15,7 @@ This branch reconstructs the published KARS pipeline in SUMO. It does not reprod
 - [Resume ledger and registered protocol](reproduction_20261103/LEDGER.md)
 - [Historical formula audit](reports/KARS_FORMULA_USAGE.md) and [historical limits](reports/KARS_REPRODUCTION_LIMITATIONS.md)
 - [End-to-end follow-up, timings and PowerShell commands](reproduction_20261103/stage5/FOLLOWUP.md)
+- [Runtime equivalence, continuous verification and route checkpoint](reproduction_20261103/stage5/RUNTIME_VALIDATION.md)
 - [Offline output gallery](OUTPUT_GALLERY.html)
 - [Stage 2 report](reproduction_20261103/stage2/STAGE2.md) and [Stage 2b report](reproduction_20261103/stage2b/STAGE2B.md)
 - [Stage 2c: solver, intent and actuation](reproduction_20261103/stage2c/STAGE2C.md)
@@ -42,6 +43,6 @@ python tools/reproduce.py --reduced --campaign reference5_v2
 python tools/reproduce.py --full --campaign reference15
 ```
 
-Reduced requests five trials per cell; full requests fifteen. Per-trial failures checkpoint and remain in denominators; blocked or pending slots do not. Reusing an ID requires identical source and trial specification. The original `reference5` campaign is frozen at the commit recorded in its protocol and must be resumed with that source; the corrected branch uses a new ID. The entry point supports `--conditions`, `--workers` and `--timeout` for explicitly labeled runs. A portable, source-hashed initial snapshot is included. Only initial rows are used; subsequent background motion is IDM/MOBIL. No trajectory replay is used.
+Reduced requests five trials per cell and full requests fifteen. Scientific failures remain in rate denominators. Wall-censored runs, worker errors and pending slots are separate. Reusing an ID requires identical source and trial specification. The original `reference5` campaign is frozen at the commit recorded in its protocol. Corrected specifications use a fresh campaign ID. The entry point supports `--conditions`, `--workers` and `--timeout`. Only initial rows from the portable, source-hashed snapshot are used. Subsequent background motion is IDM/MOBIL.
 
 See [city instructions](../START_HERE.md) for the browser demo.

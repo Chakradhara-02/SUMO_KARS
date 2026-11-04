@@ -1,14 +1,14 @@
 {
-  "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+  "commit": "2939a05a96d420c43cbe08a223ebe28b4138907d",
   "command": [
     "tools/reproduce.py",
     "--smoke",
     "--campaign",
-    "baseline_next"
+    "runtime_smoke"
   ],
   "result": {
     "spec": {
-      "campaign": "baseline_next",
+      "campaign": "runtime_smoke",
       "stage": "stage7",
       "condition": "smoke",
       "method": "KARS",
@@ -25,12 +25,12 @@
         "research_method": "KARS"
       }
     },
-    "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+    "commit": "2939a05a96d420c43cbe08a223ebe28b4138907d",
     "command": [
       "tools/reproduce.py",
       "--smoke",
       "--campaign",
-      "baseline_next"
+      "runtime_smoke"
     ],
     "source_sha256": {
       "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
@@ -42,7 +42,7 @@
       "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
       "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
       "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
-      "kars\\research\\knowledge.py": "df556f9b22d217192a664934f831a6a0c5e4f1532e479e40ab3321e2e6ed8901",
+      "kars\\research\\knowledge.py": "4104e18d2be729907aa3c4ee68116ab1c42f1e113e2ed6afabf2707caa58ab90",
       "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
       "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
       "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
@@ -52,13 +52,17 @@
       "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
       "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
       "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
-      "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+      "kars\\research\\sumo.py": "77602bcc4ba55c45d256b30ac1827e262c293026932263148f9187fabed74c96",
       "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
       "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
       "kars\\research\\trials.py": "f86c3319d8141524bce0af2d14899059a6a071f8771fd20cc1548d1967f366b5",
       "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
       "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
     },
+    "simulated_limit_seconds": 2.0,
+    "simulated_seconds": 2.0,
+    "arrived": false,
+    "termination": "duration_limit",
     "status": "DONE",
     "metrics": {
       "scenario": "static",
@@ -84,8 +88,8 @@
       "background_model_commands": 0,
       "minimum_clearance": 85.0,
       "planning_time_ms": [
-        448.4350999991875,
-        155.23730000131764
+        825.3019000112545,
+        261.9993000116665
       ],
       "controller_fallback_count": 0,
       "sumo_intervention_count": null,
@@ -98,11 +102,7 @@
       "sumo_forward_max_jerk": 3.761671956660618,
       "comfort_metric_scope": "road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately"
     },
-    "simulated_limit_seconds": 2.0,
-    "simulated_seconds": 2.0,
-    "arrived": false,
-    "termination": "duration_limit",
-    "wall_seconds": 2.68321129999822
+    "wall_seconds": 4.17841480000061
   },
   "scope": "portable synthetic integration smoke, not an arrival/reproduction trial"
 }

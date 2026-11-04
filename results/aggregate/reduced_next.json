@@ -1,12 +1,12 @@
 {
-  "commit": "fd4b5088061e73d1ae4ccd465dc9188657739a23",
+  "commit": "2939a05a96d420c43cbe08a223ebe28b4138907d",
   "command": [
     "tools/reports/aggregate.py",
     "reduced_next"
   ],
   "bootstrap_seed": 2701,
   "bootstrap_resamples": 2000,
-  "failed_trials_remain_in_rate_denominator": true,
+  "wall_censored_and_worker_errors_excluded_from_rate_denominator": true,
   "tables": [
     {
       "campaign": "reduced_next",
@@ -15,8 +15,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -79,8 +82,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -143,8 +149,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -207,8 +216,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -271,8 +283,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -335,8 +350,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -399,8 +417,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -463,8 +484,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -527,8 +551,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -591,8 +618,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -655,8 +685,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -719,8 +752,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -783,8 +819,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -847,8 +886,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -911,8 +953,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -975,8 +1020,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1039,8 +1087,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1103,8 +1154,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1167,8 +1221,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1231,8 +1288,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1295,8 +1355,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1359,8 +1422,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1423,8 +1489,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1487,8 +1556,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1551,8 +1623,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1615,8 +1690,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1679,8 +1757,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1743,8 +1824,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1807,8 +1891,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1871,8 +1958,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1935,8 +2025,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -1999,8 +2092,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -2060,29 +2156,26 @@
       "campaign": "reduced_next",
       "condition": "green_to_red_1",
       "method": "ASTAR",
-      "coverage": "attempted",
+      "coverage": "no scientific outcome",
       "n_pending": 4,
       "n_attempted": 1,
+      "n_observed": 0,
       "n_completed": 0,
-      "n_failed": 1,
+      "n_failed": 0,
+      "n_censored": 1,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "collision_free_arrival": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "average_speed": {
         "n_valid": 0,
@@ -2130,29 +2223,26 @@
       "campaign": "reduced_next",
       "condition": "green_to_red_1",
       "method": "FRENET",
-      "coverage": "attempted",
+      "coverage": "no scientific outcome",
       "n_pending": 4,
       "n_attempted": 1,
+      "n_observed": 0,
       "n_completed": 0,
-      "n_failed": 1,
+      "n_failed": 0,
+      "n_censored": 1,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "collision_free_arrival": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "average_speed": {
         "n_valid": 0,
@@ -2200,29 +2290,26 @@
       "campaign": "reduced_next",
       "condition": "green_to_red_1",
       "method": "KARS",
-      "coverage": "attempted",
+      "coverage": "no scientific outcome",
       "n_pending": 4,
       "n_attempted": 1,
+      "n_observed": 0,
       "n_completed": 0,
-      "n_failed": 1,
+      "n_failed": 0,
+      "n_censored": 1,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "collision_free_arrival": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "average_speed": {
         "n_valid": 0,
@@ -2270,29 +2357,26 @@
       "campaign": "reduced_next",
       "condition": "green_to_red_1",
       "method": "RS",
-      "coverage": "attempted",
+      "coverage": "no scientific outcome",
       "n_pending": 4,
       "n_attempted": 1,
+      "n_observed": 0,
       "n_completed": 0,
-      "n_failed": 1,
+      "n_failed": 0,
+      "n_censored": 1,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "collision_free_arrival": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "average_speed": {
         "n_valid": 0,
@@ -2340,29 +2424,26 @@
       "campaign": "reduced_next",
       "condition": "green_to_red_2",
       "method": "ASTAR",
-      "coverage": "attempted",
+      "coverage": "no scientific outcome",
       "n_pending": 4,
       "n_attempted": 1,
+      "n_observed": 0,
       "n_completed": 0,
-      "n_failed": 1,
+      "n_failed": 0,
+      "n_censored": 1,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "collision_free_arrival": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "average_speed": {
         "n_valid": 0,
@@ -2410,29 +2491,26 @@
       "campaign": "reduced_next",
       "condition": "green_to_red_2",
       "method": "FRENET",
-      "coverage": "attempted",
+      "coverage": "no scientific outcome",
       "n_pending": 4,
       "n_attempted": 1,
+      "n_observed": 0,
       "n_completed": 0,
-      "n_failed": 1,
+      "n_failed": 0,
+      "n_censored": 1,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "collision_free_arrival": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "average_speed": {
         "n_valid": 0,
@@ -2480,29 +2558,26 @@
       "campaign": "reduced_next",
       "condition": "green_to_red_2",
       "method": "KARS",
-      "coverage": "attempted",
+      "coverage": "no scientific outcome",
       "n_pending": 4,
       "n_attempted": 1,
+      "n_observed": 0,
       "n_completed": 0,
-      "n_failed": 1,
+      "n_failed": 0,
+      "n_censored": 1,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "collision_free_arrival": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "average_speed": {
         "n_valid": 0,
@@ -2550,29 +2625,26 @@
       "campaign": "reduced_next",
       "condition": "green_to_red_2",
       "method": "RS",
-      "coverage": "attempted",
+      "coverage": "no scientific outcome",
       "n_pending": 4,
       "n_attempted": 1,
+      "n_observed": 0,
       "n_completed": 0,
-      "n_failed": 1,
+      "n_failed": 0,
+      "n_censored": 1,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "collision_free_arrival": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "average_speed": {
         "n_valid": 0,
@@ -2620,29 +2692,26 @@
       "campaign": "reduced_next",
       "condition": "green_to_red_3",
       "method": "ASTAR",
-      "coverage": "attempted",
+      "coverage": "no scientific outcome",
       "n_pending": 4,
       "n_attempted": 1,
+      "n_observed": 0,
       "n_completed": 0,
-      "n_failed": 1,
+      "n_failed": 0,
+      "n_censored": 1,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "collision_free_arrival": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "average_speed": {
         "n_valid": 0,
@@ -2690,29 +2759,26 @@
       "campaign": "reduced_next",
       "condition": "green_to_red_3",
       "method": "FRENET",
-      "coverage": "attempted",
+      "coverage": "no scientific outcome",
       "n_pending": 4,
       "n_attempted": 1,
+      "n_observed": 0,
       "n_completed": 0,
-      "n_failed": 1,
+      "n_failed": 0,
+      "n_censored": 1,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "collision_free_arrival": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "average_speed": {
         "n_valid": 0,
@@ -2760,29 +2826,26 @@
       "campaign": "reduced_next",
       "condition": "green_to_red_3",
       "method": "KARS",
-      "coverage": "attempted",
+      "coverage": "no scientific outcome",
       "n_pending": 4,
       "n_attempted": 1,
+      "n_observed": 0,
       "n_completed": 0,
-      "n_failed": 1,
+      "n_failed": 0,
+      "n_censored": 1,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "collision_free_arrival": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "average_speed": {
         "n_valid": 0,
@@ -2830,29 +2893,26 @@
       "campaign": "reduced_next",
       "condition": "green_to_red_3",
       "method": "RS",
-      "coverage": "attempted",
+      "coverage": "no scientific outcome",
       "n_pending": 4,
       "n_attempted": 1,
+      "n_observed": 0,
       "n_completed": 0,
-      "n_failed": 1,
+      "n_failed": 0,
+      "n_censored": 1,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "collision_free_arrival": {
         "k": 0,
-        "n": 1,
-        "rate": 0.0,
-        "ci95": [
-          0.0,
-          0.7934506856227626
-        ]
+        "n": 0,
+        "rate": null,
+        "ci95": null
       },
       "average_speed": {
         "n_valid": 0,
@@ -2903,8 +2963,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -2967,8 +3030,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3031,8 +3097,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3095,8 +3164,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3159,8 +3231,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3223,8 +3298,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3287,8 +3365,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3351,8 +3432,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3415,8 +3499,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3479,8 +3566,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3543,8 +3633,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3607,8 +3700,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3671,8 +3767,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3735,8 +3834,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3799,8 +3901,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3863,8 +3968,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3927,8 +4035,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -3991,8 +4102,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4055,8 +4169,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4119,8 +4236,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4183,8 +4303,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4247,8 +4370,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4311,8 +4437,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4375,8 +4504,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4439,8 +4571,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4503,8 +4638,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4567,8 +4705,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4631,8 +4772,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4695,8 +4839,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4759,8 +4906,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4823,8 +4973,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4887,8 +5040,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -4951,8 +5107,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5015,8 +5174,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5079,8 +5241,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5143,8 +5308,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5207,8 +5375,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5271,8 +5442,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5335,8 +5509,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5399,8 +5576,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5463,8 +5643,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5527,8 +5710,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5591,8 +5777,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5655,8 +5844,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5719,8 +5911,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5783,8 +5978,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5847,8 +6045,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5911,8 +6112,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -5975,8 +6179,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -6039,8 +6246,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -6103,8 +6313,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -6167,8 +6380,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -6231,8 +6447,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -6295,8 +6514,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -6359,8 +6581,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -6423,8 +6648,11 @@
       "coverage": "not run",
       "n_pending": 5,
       "n_attempted": 0,
+      "n_observed": 0,
       "n_completed": 0,
       "n_failed": 0,
+      "n_censored": 0,
+      "n_worker_errors": 0,
       "n_blocked": 0,
       "strict_success": {
         "k": 0,
@@ -6478,6 +6706,2633 @@
         "p50": null,
         "p95": null,
         "p99": null
+      }
+    }
+  ],
+  "paired": [
+    {
+      "condition": "construction_ngsim_large_10x4p5",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_ngsim_large_10x4p5",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_ngsim_large_10x4p5",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_ngsim_large_12x3",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_ngsim_large_12x3",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_ngsim_large_12x3",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_ngsim_medium",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_ngsim_medium",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_ngsim_medium",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_ngsim_small",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_ngsim_small",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_ngsim_small",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_synthetic_large_10x4p5",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_synthetic_large_10x4p5",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_synthetic_large_10x4p5",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_synthetic_large_12x3",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_synthetic_large_12x3",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_synthetic_large_12x3",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_synthetic_medium",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_synthetic_medium",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_synthetic_medium",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_synthetic_small",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_synthetic_small",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "construction_synthetic_small",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "green_to_red_1",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "green_to_red_1",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "green_to_red_1",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "green_to_red_2",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "green_to_red_2",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "green_to_red_2",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "green_to_red_3",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "green_to_red_3",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "green_to_red_3",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "green_to_red_4",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "green_to_red_4",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "green_to_red_4",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "lead_braking_1",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "lead_braking_1",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "lead_braking_1",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "lead_braking_2",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "lead_braking_2",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "lead_braking_2",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "lead_braking_3",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "lead_braking_3",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "lead_braking_3",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "lead_braking_4",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "lead_braking_4",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "lead_braking_4",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_1",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_1",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_1",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_2",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_2",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_2",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_3",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_3",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_3",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_4",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_4",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_4",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_5",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_5",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_5",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_6",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_6",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "red_to_green_6",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "static_30",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "static_30",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "static_30",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "static_60",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "static_60",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "static_60",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "static_80",
+      "comparison": "KARS minus ASTAR",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "static_80",
+      "comparison": "KARS minus FRENET",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      }
+    },
+    {
+      "condition": "static_80",
+      "comparison": "KARS minus RS",
+      "n_pairs": 0,
+      "compliant_success": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "collision_free_arrival": {
+        "kars_only": 0,
+        "other_only": 0,
+        "exact_p": null
+      },
+      "average_speed": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "acceleration_rms": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "max_jerk": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "minimum_clearance": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
       }
     }
   ]

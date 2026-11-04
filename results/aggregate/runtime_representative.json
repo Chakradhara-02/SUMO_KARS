@@ -1,0 +1,104 @@
+{
+  "commit": "2939a05a96d420c43cbe08a223ebe28b4138907d",
+  "command": [
+    "tools/reports/aggregate.py",
+    "runtime_representative"
+  ],
+  "bootstrap_seed": 2701,
+  "bootstrap_resamples": 2000,
+  "wall_censored_and_worker_errors_excluded_from_rate_denominator": true,
+  "tables": [
+    {
+      "campaign": "runtime_representative",
+      "condition": "construction_ngsim_small",
+      "method": "KARS",
+      "coverage": "observed",
+      "n_pending": 0,
+      "n_attempted": 1,
+      "n_observed": 1,
+      "n_completed": 0,
+      "n_failed": 1,
+      "n_censored": 0,
+      "n_worker_errors": 0,
+      "n_blocked": 0,
+      "strict_success": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "collision_free_arrival": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "average_speed": {
+        "n_valid": 1,
+        "mean": 0.3164689920057525,
+        "ci95": [
+          0.3164689920057525,
+          0.3164689920057525
+        ]
+      },
+      "acceleration_rms": {
+        "n_valid": 1,
+        "mean": 0.475193083582856,
+        "ci95": [
+          0.475193083582856,
+          0.475193083582856
+        ]
+      },
+      "max_jerk": {
+        "n_valid": 1,
+        "mean": 34.3122432056425,
+        "ci95": [
+          34.3122432056425,
+          34.3122432056425
+        ]
+      },
+      "minimum_clearance": {
+        "n_valid": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "controller_fallback_count": {
+        "n_valid": 1,
+        "mean": 82.0,
+        "ci95": [
+          82.0,
+          82.0
+        ]
+      },
+      "sumo_intervention_count": {
+        "n_valid": 0,
+        "mean": null,
+        "ci95": null
+      },
+      "sumo_intervention_proxy_count": {
+        "n_valid": 1,
+        "mean": 10.0,
+        "ci95": [
+          10.0,
+          10.0
+        ]
+      },
+      "planning_ms": {
+        "n_replans": 86,
+        "p50": 717.0701999857556,
+        "p95": 1384.7606249764794,
+        "p99": 14130.667529987153
+      }
+    }
+  ],
+  "paired": []
+}

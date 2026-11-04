@@ -38,7 +38,8 @@ def specs(campaign,trials,selected=None,full_route=False):
         if condition.get('source')=='synthetic':
             c.pop('ngsim_scene_dir',None);c['synthetic_ego']={'x':100,'speed':ego['speed_mps'],'length':ego['length_m'],'width':ego['width_m'],'lane':2}
         network=ET.parse(c['network_file']).getroot()
-        route_length=sum(float(network.find(f"edge[@id='{edge}']/lane").get('length')) for edge in ('in','out'))
+        lanes=[network.find(f"edge[@id='{edge}']/lane") for edge in ('in','out')]
+        route_length=sum(float(lane.get('length')) for lane in lanes)
         for trial in range(trials):
             # The same j perturbations are applied before any method is chosen.
             multiplier=.9+.2*((trial*7)%15)/14;jitter=-2+4*((trial*11)%15)/14
@@ -47,13 +48,19 @@ def specs(campaign,trials,selected=None,full_route=False):
             start=100+c.get('scene_translation_x',0);speed=ego['speed_mps']*multiplier
             if condition.get('source')=='synthetic':start=100
             duration=math.ceil(max(0.,route_length-start)/speed*1.5+30)
+            if full_route:
+                remaining=[max(0.,float(lanes[0].get('length'))-start),float(lanes[1].get('length'))]
+                posted=[float(lane.get('speed')) for lane in lanes]
+                duration=math.ceil(sum(length/limit for length,limit in zip(remaining,posted))+30)
             for method in condition['methods']:
                 config=copy.deepcopy(trial_config);config.update(research_method=method,lead_intent_broadcast=method=='KARS' and condition['kind']=='lead_braking')
                 rows.append(dict(campaign=campaign,stage='stage5',condition=condition['id'],method=method,seed=10000+trial,
                     duration=duration,scenario='semi_dynamic' if condition['kind']=='construction' else 'dynamic' if c['steps']==60 else 'static',overrides=config,
                     trial_index=trial,obstacle_jitter_m=jitter,route_length_m=route_length,initial_speed_mps=speed,
                     duration_policy='actual route remaining / perturbed initial speed * 1.5 + 30 s'))
-                if full_route:rows[-1]['full_route']=True
+                if full_route:
+                    rows[-1].update(full_route=True,posted_road_speed_mps=posted,
+                                    duration_policy='remaining distance on each routed edge / posted edge speed + 30 s')
     return rows
 
 
@@ -78,7 +85,7 @@ def run_worker(spec,timeout):
             process.wait()
             progress = folder/'status.json'
             simulated = json.loads(progress.read_text()).get('time') if progress.exists() else None
-            save(checkpoint,{'spec':spec,'status':'FAILED','error':'per-trial wall timeout','wall_seconds':time.perf_counter()-start,
+            save(checkpoint,{'spec':spec,'status':'CENSORED','error':'per-trial wall timeout','wall_seconds':time.perf_counter()-start,
                 'termination':'wall_timeout','simulated_limit_seconds':spec['duration'],'simulated_seconds':simulated,'arrived':None,
                 'commit':commit(),'source_sha256':hashes(),'timeout_seconds':timeout})
     if not checkpoint.exists():save(checkpoint,{'spec':spec,'status':'FAILED','error':f'worker exit {process.returncode}',
@@ -104,15 +111,17 @@ def main(args):
         futures={pool.submit(run_worker,s,args.timeout):s for s in selected}
         for f in concurrent.futures.as_completed(futures):
             r=f.result();results.append(r);save(out/(args.campaign+'_progress.json'),{'completed_attempts':len(results),'total_requested':len(rows),
-                'elapsed_seconds':time.perf_counter()-started,'statuses':{status:sum(x['status']==status for x in results) for status in ('DONE','FAILED','BLOCKED')}})
+                'elapsed_seconds':time.perf_counter()-started,'statuses':{status:sum(x['status']==status for x in results) for status in ('DONE','FAILED','BLOCKED','CENSORED')}})
             print(r['spec']['condition'],r['spec']['method'],r['spec']['seed'],r['status'],flush=True)
     checkpoints = [trial_folder(spec)/'checkpoint.json' for spec in rows]
     final_rows = [json.loads(path.read_text()) for path in checkpoints if path.exists()]
     checkpointed = len(final_rows)
     save(out/(args.campaign+'_wall.json'),{'commit':commit(),'command':sys.argv,'wall_seconds':time.perf_counter()-started,'attempted':len(results),'requested':len(rows),
          'checkpointed':checkpointed,'pending':len(rows)-checkpointed,
-         'requested_trials_per_cell':args.trials,'statuses':{status:sum(x['status']==status for x in final_rows) for status in ('DONE','FAILED','BLOCKED')}})
-    status = 'PARTIAL' if checkpointed < len(rows) else 'DONE' if all(r['status']=='DONE' for r in final_rows) else 'FAILED'
+         'requested_trials_per_cell':args.trials,'statuses':{status:sum(x['status']==status for x in final_rows) for status in ('DONE','FAILED','BLOCKED','CENSORED')}})
+    status = ('BLOCKED' if checkpointed < len(rows) else 'CENSORED'
+              if all(r['status']=='CENSORED' for r in final_rows) else 'DONE'
+              if all(r['status']=='DONE' for r in final_rows) else 'FAILED')
     record('stage5/campaign',status,subprocess.list2cmdline(sys.argv),str(out/(args.campaign+'_wall.json')))
     subprocess.run([sys.executable,'tools/reports/aggregate.py',args.campaign],cwd=ROOT,check=True)
     tests('stage5')

@@ -115,6 +115,36 @@ def run_figure(condition):
     return embedded(path, "image/png") + (f"<p>Pending traces: {missing}</p>" if missing else "")
 
 
+def corridor_figure():
+    folder = RAW / "gate_control_new/construction_ngsim_small/KARS/10000"
+    plans = read(folder / "plans.json", [])
+    if not plans:
+        return "<p>Corridor archive unavailable.</p>"
+    first = plans[0]
+    fig, ax = plt.subplots(figsize=(10, 4), layout="constrained")
+    for cell in first["continuous_corridor"]:
+        shape = from_wkt(cell["wkt"])
+        for part in getattr(shape, "geoms", [shape]):
+            if part.geom_type == "Polygon":
+                ax.fill(*part.exterior.xy, color="#3594dd", alpha=.14)
+    spec = read(folder / "inputs.json")["spec"]
+    for area in spec["overrides"]["paper_construction"]:
+        x, y = area["center"]
+        length, width = area["length"], area["width"]
+        ax.add_patch(plt.Rectangle((x-length/2,y-width/2),length,width,
+                                   color="tab:red", alpha=.3))
+    trajectory = first["trajectory"]
+    if trajectory:
+        ax.plot(trajectory["x"],trajectory["y"],color="#193566",label="Selected trajectory")
+        ax.legend()
+    ax.set(xlabel="Road x (m)", ylabel="Road y (m)",
+           title="Construction KARS · first replan · archived corridor layers and work areas")
+    path = FIGURES/"construction_archived_corridor.png"
+    fig.savefig(path,dpi=130)
+    plt.close(fig)
+    return embedded(path,"image/png")
+
+
 def blocked_samples(plan, constraints):
     """Count sampled forbidden states using archived, inflated planner shapes."""
     trajectory = plan.get("trajectory")
@@ -186,9 +216,10 @@ def main():
     tables = summaries.to_html(index=False,na_rep="not run")
     new = list((RAW/"reduced_next").rglob("checkpoint.json"))
     counts = pd.Series([read(p)["status"] for p in new], dtype=str).value_counts()
-    status = (f"Original full-route campaign: {len(failures)} failures, {460-len(failures)} pending. "
-              f"New reduced campaign: {counts.get('DONE',0)} completed, {counts.get('FAILED',0)} failed, "
-              f"{500-len(new)} pending of 500.")
+    censored = sum(read(p).get("termination") == "wall_timeout" for p in new)
+    status = (f"Original full-route campaign: 12 computationally censored, four simulator errors, "
+              f"{460-len(failures)} pending. Later reduced campaign: {counts.get('DONE',0)} completed, "
+              f"{censored} computationally censored, {500-len(new)} pending of 500.")
     body = ["<h1>KARS output gallery</h1>",f"<p>{status}</p>"]
     if new:
         body.append(pd.DataFrame([{"condition":r["spec"]["condition"],"method":r["spec"]["method"],
@@ -200,6 +231,23 @@ def main():
         body.extend([f"<h2>{name}</h2>",run_figure(name)])
         if name not in ("static_80", "static_60"):
             body.append(trace_animation(name))
+    body.extend(["<h2>Archived construction corridor</h2>",corridor_figure()])
+    construction = read(DOC/"stage5/construction_representative.json")
+    if construction:
+        body.append(pd.DataFrame([{k:construction.get(k) for k in
+                                   ("status","termination","simulated_seconds","wall_seconds","arrived",
+                                    "inbound_lane_transitions","last_stationary_sample","error")}]).to_html(index=False))
+    else:
+        construction = read(DOC/"stage5/construction_prefix.json")
+        if construction:
+            body.append(f"<p>Censored prefix: {construction['simulated_seconds']} simulated seconds, "
+                        f"{construction['inbound_lane_transitions']} inbound lane transition, "
+                        "and no terminal-viable reachable set at the final stop.</p>")
+    continuous = read(DOC/"stage5/continuous_signal_witness.json", {})
+    for case, result in continuous.items():
+        body.append(f"<p>{html.escape(case)} continuous-motion numerical check: "
+                    f"{result['n_binding']} binding replans among {result['n_checkable']} checkable replans. "
+                    "The checker has a documented numerical boundary limitation.</p>")
     body.extend(["<h2>Restriction diagnostics</h2>",
                  f"<p>{summaries.matched_replans.sum()} matched replans, "
                  f"{summaries.different_restriction_records.sum()} different restriction records, "

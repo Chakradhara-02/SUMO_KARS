@@ -46,15 +46,19 @@ def execute(spec):
                    simulated_seconds=metrics.get('final_time'),
                    arrived=bool(metrics['arrived']),
                    termination=metrics['end_reason'])
-        if full_route and not metrics['compliant_success']:
+        if full_route and metrics['end_reason']=='cancelled':
+            row.update(status='CENSORED', error='cooperative wall stop')
+        elif full_route and not metrics['compliant_success']:
             reason = 'arrival with collision or rule violation' if metrics['arrived'] else 'no arrival'
             if not metrics['arrived'] and samples.speed.iloc[-1] < 0.1:
                 reason += '; ego stationary at final sample'
+            if not metrics['arrived'] and not samples.planner_feasible.iloc[-1]:
+                reason += '; controller fallback at final sample'
             row.update(status='FAILED', error=reason)
     except Exception as error:
         (folder/'error.txt').write_text(traceback.format_exc(),encoding='utf-8');row.update(status='FAILED',error=str(error))
     row['wall_seconds']=time.perf_counter()-started
-    if source!=hashes():row.update(status='FAILED',error='Source changed during measurement')
+    if source!=hashes():row.update(status='FAILED',error='Source changed during measurement',termination='worker_error')
     save(checkpoint,row);return row
 
 
