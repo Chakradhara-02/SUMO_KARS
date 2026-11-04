@@ -246,15 +246,18 @@ class ResearchKnowledge:
             self.dynamic.add((stop,K.controlledBy,light));self.dynamic.add((stop,K.hasPhase,phase))
             self._time(self.dynamic,stop,(begin,end));self._geometry(self.dynamic,stop,stop_region)
 
-    def query(self,text):
+    def query(self,text,graph=None):
         self.queries.append(text)
         # The active frame is joined with static facts; historical frame facts
         # remain in named graphs but cannot leak old obstacle positions.
-        return list((self.static+self.dynamic).query(_prepared_query(text)))
+        if graph is None:
+            graph=self.static+self.dynamic
+        return list(graph.query(_prepared_query(text)))
 
     def restrictions(self):
         prefixes=f'PREFIX k: <{K}> PREFIX geo: <{GEO}> PREFIX geof: <{GEOF}> PREFIX xsd: <{XSD}>'
         self.queries=[];result=[]
+        graph=self.static+self.dynamic
         query=prefixes+'''
         SELECT DISTINCT ?zone ?zoneShape ?cap ?begin ?finish WHERE {
           ?slice a k:LaneSlice; k:hasBoundary/geo:asWKT ?sliceShape .
@@ -264,10 +267,10 @@ class ResearchKnowledge:
           FILTER(geof:sfWithin(?sliceShape,?zoneShape) || geof:sfIntersects(?sliceShape,?zoneShape))
           OPTIONAL { ?zone k:begin ?begin; k:finish ?finish }
         }'''
-        for source,wkt,cap,begin,finish in self.query(query):
+        for source,wkt,cap,begin,finish in self.query(query,graph):
             active=(float(begin),float(finish)) if begin is not None else None
             result.append(Restriction('spatial_temporal_speed' if active else 'spatial_speed',
-                from_wkt(str(wkt)),str(source),(float(cap),math.inf),active))
+                _wkt_geometry(str(wkt)),str(source),(float(cap),math.inf),active))
         query=prefixes+'''
         SELECT DISTINCT ?entity ?type ?shape ?begin ?finish ?role ?phaseBegin ?phaseFinish ?blockType ?vx ?vy ?reference ?ax ?ay WHERE {
           VALUES ?type { k:RoadBlock k:Vehicle k:PassengerVehicle k:VehicleOccupancy k:PassengerVehicleOccupancy k:Pedestrian k:LaneMarking k:Walkway k:TrafficLightStopArea k:StopSignArea k:YieldStopArea }
@@ -286,14 +289,14 @@ class ResearchKnowledge:
                      BIND(COALESCE(?legacyColor,?colorValue) AS ?phaseColor) }
           FILTER(?type != k:TrafficLightStopArea || !BOUND(?phaseColor) || LCASE(STR(?phaseColor)) IN ("r", "y"))
         }'''
-        for source,kind,wkt,begin,finish,role,phase_begin,phase_finish,block_type,vx,vy,reference,ax,ay in self.query(query):
+        for source,kind,wkt,begin,finish,role,phase_begin,phase_finish,block_type,vx,vy,reference,ax,ay in self.query(query,graph):
             if phase_begin is not None:begin,finish=phase_begin,phase_finish
             active=(float(begin),float(finish)) if begin is not None else None
             stop=kind in (K.TrafficLightStopArea,K.StopSignArea,K.YieldStopArea)
             category=(str(block_type).split('#')[-1].lower() if kind==K.RoadBlock and block_type in (K.Construction,K.Accident)
                       else 'RoadBlock' if kind==K.RoadBlock else str(kind).split('#')[-1].removesuffix('Occupancy'))
             result.append(Restriction(('spatial_temporal_speed' if active else 'spatial_speed') if stop else 'spatial_temporal' if active else 'spatial',
-                from_wkt(str(wkt)),str(source),(0.,math.inf) if stop else None,active,
+                _wkt_geometry(str(wkt)),str(source),(0.,math.inf) if stop else None,active,
                 kind in (K.Vehicle,K.PassengerVehicle,K.VehicleOccupancy,K.PassengerVehicleOccupancy,K.Pedestrian,K.Walkway),
                 category,(float(vx),float(vy)) if reference is not None else None,
                 float(reference) if reference is not None else 0.,

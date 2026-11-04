@@ -18,6 +18,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--wall", type=float, default=180)
     parser.add_argument("--campaign", default="construction_profile")
+    parser.add_argument("--no-profile", action="store_true")
     args = parser.parse_args()
     spec = specs(args.campaign, 1, ["construction_ngsim_small"], full_route=True)[0]
     folder = native.trial_folder(spec)
@@ -36,13 +37,14 @@ def main():
     timer = Timer(args.wall, save, args=(control, {"action": "stop"}))
     timer.start()
     try:
-        row = profile.runcall(native.execute, spec)
+        row = native.execute(spec) if args.no_profile else profile.runcall(native.execute, spec)
     finally:
         timer.cancel()
         native.run_simulation = run
-    profile.dump_stats(str(folder / "route.prof"))
-    with (folder / "profile.txt").open("w", encoding="utf-8") as stream:
-        pstats.Stats(profile, stream=stream).strip_dirs().sort_stats("cumulative").print_stats(40)
+    if not args.no_profile:
+        profile.dump_stats(str(folder / "route.prof"))
+        with (folder / "profile.txt").open("w", encoding="utf-8") as stream:
+            pstats.Stats(profile, stream=stream).strip_dirs().sort_stats("cumulative").print_stats(40)
     print({key: row.get(key) for key in ("status", "termination", "simulated_seconds", "wall_seconds")})
 
 

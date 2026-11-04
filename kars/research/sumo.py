@@ -229,6 +229,10 @@ def _snapshot(plan,state,ego,kg,record_graphs=True,road=None):
             'lane':[lane_of(s.y) for s in states],
             'acceleration':[*plan.trajectory.controls[:,0],plan.trajectory.controls[-1,0]],'optimized':getattr(plan,'method','KARS') not in ('ASTAR','FRENET')}
     return {'time':state.time,'plan_time':state.time,'ego':ego.record(),'raw':raw,
+        'continuous_corridor':[{'layer':area.step,'wkt':area.geometry.wkt}
+                               for area in plan.corridor.areas] if plan.corridor else [],
+        'continuous_motion':{'states':[[s.time,s.x,s.vx,s.y,s.vy] for s in states],
+                             'controls':plan.trajectory.controls.tolist()} if trajectory else None,
         'adjusted':[r for r in raw if r['valid']],
         'edges':[(identifier[a],identifier[b]) for a,b in plan.adjustment.graph.edges] if record_graphs else [],
         'chain':[identifier[n] for n in plan.search.chain] if plan.search else [],'trajectory':trajectory,
@@ -391,8 +395,17 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
             t=time.perf_counter();observe_knowledge(kg,con,vehicles,ego,now,config,scenario);rdf_ms=(time.perf_counter()-t)*1000
             state=frame.observe(ego,now)
             planned=now-last_plan>=config['replan_seconds']-1e-8
+            semantic=None
             if planned:
-                active=planner.plan(state,kg,box(ego.length,road_low+ego.width/2,1000,road_high-ego.width/2),
+                # Keep the planner's query timing and reuse that same immutable
+                # frame for compliance. The next observation builds a new frame.
+                from types import SimpleNamespace
+                def frame_restrictions():
+                    nonlocal semantic
+                    if semantic is None:
+                        semantic=kg.restrictions()
+                    return semantic
+                active=planner.plan(state,SimpleNamespace(restrictions=frame_restrictions),box(ego.length,road_low+ego.width/2,1000,road_high-ego.width/2),
                     LineString([(-100,road_center),(1100,road_center)]),ego.length,ego.width)
                 last_plan=now;snapshot=_snapshot(active,state,ego,kg,config.get('record_reachable_graphs',True),(road_low,lane_width,lanes))
                 from collections import Counter
@@ -420,7 +433,8 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
             if abs(offset)>.005 and ego.road_id in ('in','out'):con.vehicle.changeSublane('ego',float(offset))
             if config.get('record_actuation'):
                 entry['after']=sample_actuator(con);actuation.append(entry)
-            semantic=kg.restrictions()
+            if semantic is None:
+                semantic=kg.restrictions()
             violation=supported_rule_violation(state,ego.length,ego.width,semantic,previous_state,previous_restrictions,
                 (0,road_low,1000,road_high),config.get('rule_speed_tolerance',.5))
             previous_state=state;previous_restrictions=semantic
