@@ -1,10 +1,10 @@
 {
   "archive": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage7\\SUMO_KARS_Team_Project.zip",
-  "sha256": "314dffe0b48baf17ea28edd0a597ee4d70d0ba2570a5fddcfd7c5b9d6fd02577",
-  "entry_count": 846,
-  "commit": "5391c122b93b8be91adbc4812ceba0835f714203",
+  "sha256": "b01bf30ff2abf94c174e8a58ebf196dbf402bd47772bb5a5f20c4e316236f627",
+  "entry_count": 870,
+  "commit": "b4ae0cc9bfd26b6de373774a8fe39e522bea4b70",
   "seed": 1211,
-  "unpack_root": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage7\\.package_check\\p3\\SUMO_KARS",
+  "unpack_root": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\stage7\\.package_check\\p4\\SUMO_KARS",
   "omitted_reference_pdfs": [
     "SUMO_KARS/docs/references/Traffic-Knowledge-Augmented_Path_Planning_for_Autonomous_Vehicles_in_Internet_of_Things.pdf"
   ],
@@ -17,7 +17,7 @@
   "portable_scene_probe_exit": 0,
   "status": "DONE",
   "smoke": {
-    "commit": "5391c122b93b8be91adbc4812ceba0835f714203",
+    "commit": "b4ae0cc9bfd26b6de373774a8fe39e522bea4b70",
     "command": [
       "tools/reproduce.py",
       "--smoke"
@@ -41,7 +41,7 @@
           "research_method": "KARS"
         }
       },
-      "commit": "5391c122b93b8be91adbc4812ceba0835f714203",
+      "commit": "b4ae0cc9bfd26b6de373774a8fe39e522bea4b70",
       "command": [
         "tools/reproduce.py",
         "--smoke"
@@ -56,7 +56,7 @@
         "kars\\research\\dynamics.py": "95849754bf302bf12cb2d3e279acde65b9756f9db6c2d7038b3e24e58bbb294b",
         "kars\\research\\experiments.py": "b29bc3c22e6d1c2571f9e9d147df804d5b9dbab8501a5b42e7bace168a635c2f",
         "kars\\research\\intent.py": "e2bc311c1e236085305d1904c301f9e1eca021d0303258392e2651d5d2287d8f",
-        "kars\\research\\knowledge.py": "c44859c17ed9555b8989c42fcaba8b457741667287410682ac8b90f8323df904",
+        "kars\\research\\knowledge.py": "88dfd8be06f19284dc131d892c6d694804e715b7b83b3e7fb49836fa8b5588c0",
         "kars\\research\\metrics.py": "b44f34e6cc7c7a876b1aafb1db907dad0dc3865029c430c225171f4dc059e960",
         "kars\\research\\ngsim.py": "e9f8fea7665da3a27a552793872c653c65a60833f988dfec503190c3cda738e6",
         "kars\\research\\ontology_validation.py": "26c3a45bd69db0852d4be9236def52b3e236d4cdaa294265082a3c6afee470ed",
@@ -66,7 +66,7 @@
         "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
         "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
         "kars\\research\\stage2.py": "1d5c901c4245f02e024c59495070939ebacf73c9e15363eeb1d96d11f8c087cd",
-        "kars\\research\\sumo.py": "8f5024427c61b9db786253522a0ed9021fb17889c66ef8c004ade59775b9644a",
+        "kars\\research\\sumo.py": "77602bcc4ba55c45d256b30ac1827e262c293026932263148f9187fabed74c96",
         "kars\\research\\traffic_models.py": "fdb55322f653597a0abfac1e5c2e4fd55836a8bffbc1816b04fbb0ee560c5250",
         "kars\\research\\trajectory.py": "38aa33038cce4536b089bb4275d075d435579813006633fd3c9a3e5d244becad",
         "kars\\research\\trials.py": "edd60a65279b369d3654e76a7e66590cd5dadc241d2e2f960af4e16842eb3021",
@@ -102,8 +102,8 @@
         "background_model_commands": 0,
         "minimum_clearance": 85.0,
         "planning_time_ms": [
-          508.13099998777034,
-          460.57769999606535
+          472.0901999680791,
+          95.43750001466833
         ],
         "controller_fallback_count": 0,
         "sumo_intervention_count": null,
@@ -116,7 +116,7 @@
         "sumo_forward_max_jerk": 3.761671956660618,
         "comfort_metric_scope": "road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately"
       },
-      "wall_seconds": 10.749720699997852
+      "wall_seconds": 3.119947900006082
     },
     "scope": "portable synthetic integration smoke, not an arrival/reproduction trial"
   }
