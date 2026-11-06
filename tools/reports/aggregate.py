@@ -18,6 +18,7 @@ def wilson(k,n):
 def mean_ci(values):
     a=np.asarray([x for x in values if x is not None and np.isfinite(x)],dtype=float)
     if not len(a):return {'n_valid':0,'mean':None,'ci95':None}
+    if len(a)==1:return {'n_valid':1,'mean':float(a[0]),'ci95':None}
     rng=np.random.default_rng(2701);means=rng.choice(a,(2000,len(a)),replace=True).mean(axis=1)
     return {'n_valid':len(a),'mean':float(a.mean()),'ci95':np.quantile(means,[.025,.975]).tolist()}
 

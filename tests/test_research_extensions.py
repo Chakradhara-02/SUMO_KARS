@@ -58,3 +58,21 @@ def test_channel_delay_update_loss_and_frame_reapplication():
     dropped=InfrastructureChannel(knowledge,delay=0,loss=1,seed=1)
     dropped.begin_frame(0);dropped.add_signal('s','G');dropped.finalize_frame()
     assert len(calls)==2 and dropped.events[0]['event']=='lost'
+
+
+def test_one_route_does_not_produce_a_mean_confidence_interval():
+    from tools.reports.aggregate import mean_ci
+    assert mean_ci([3.])=={"n_valid":1,"mean":3.,"ci95":None}
+    assert mean_ci([2.,4.])["ci95"] is not None
+
+
+def test_resource_budget_censors_before_launch(monkeypatch,tmp_path):
+    from tools.campaigns import benchmark
+    monkeypatch.setattr(benchmark,"trial_folder",lambda spec:tmp_path)
+    monkeypatch.setattr(benchmark,"system_memory_fraction",lambda:.81)
+    monkeypatch.setattr(benchmark,"hashes",lambda:{"fixture":"only"})
+    monkeypatch.setattr(benchmark,"commit",lambda:"fixture")
+    monkeypatch.setattr(benchmark.subprocess,"Popen",lambda *a,**k:pytest.fail("worker launched above RAM ceiling"))
+    row=benchmark.run_worker({"duration":1},1)
+    assert row["status"]=="CENSORED" and row["termination"]=="memory_limit"
+    assert row["arrived"] is None

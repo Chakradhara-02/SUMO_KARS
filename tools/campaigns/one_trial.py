@@ -1,5 +1,6 @@
 """Launch a matched trial. Command: python tools/campaigns/one_trial.py --help."""
 import argparse
+import json
 from pathlib import Path
 import sys
 
@@ -15,9 +16,13 @@ def main():
     parser.add_argument("--campaign", default="one_trial")
     parser.add_argument("--window", type=float, help="Diagnostic simulated seconds")
     parser.add_argument("--gui", action="store_true")
+    parser.add_argument("--overrides", type=Path, help="JSON research settings for an explicitly labeled sensitivity")
     args = parser.parse_args()
     spec = next(s for s in specs(args.campaign,1,[args.condition],args.window is None)
                 if s["method"] == args.method)
+    if args.overrides:
+        spec["overrides"].update(json.loads(args.overrides.read_text(encoding="utf-8-sig")))
+        spec["sensitivity_overrides_file"]=str(args.overrides.resolve())
     if args.window is not None:
         if args.window <= 0:
             parser.error("--window must be positive")

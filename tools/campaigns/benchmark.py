@@ -10,6 +10,19 @@ from kars.research.sumo import prepare_offline
 METHODS=('KARS','RS','ASTAR','FRENET')
 
 
+def system_memory_fraction():
+    if os.name!='nt':return None
+    import ctypes
+    class MemoryStatus(ctypes.Structure):
+        _fields_=[('length',ctypes.c_uint32),('load',ctypes.c_uint32),
+                  *[(name,ctypes.c_uint64) for name in ('total','available','page_total','page_available',
+                                                       'virtual_total','virtual_available','extended_available')]]
+    status=MemoryStatus();status.length=ctypes.sizeof(status)
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+        raise OSError('Cannot read Windows memory budget')
+    return 1-status.available/status.total
+
+
 def conditions():
     rows=[]
     for source in ('synthetic','ngsim'):
@@ -73,11 +86,28 @@ def run_worker(spec,timeout):
         if json.dumps(row['spec'],sort_keys=True)!=json.dumps(spec,sort_keys=True):raise RuntimeError('Checkpoint specification drift; choose a fresh campaign ID')
         return row
     file=folder/'spec.json';save(file,spec);start=time.perf_counter()
+    peak_memory=system_memory_fraction()
+    if peak_memory is not None and peak_memory>.8:
+        row={'spec':spec,'status':'CENSORED','termination':'memory_limit','error':'host RAM exceeds declared 80% ceiling',
+             'wall_seconds':0.,'simulated_limit_seconds':spec['duration'],'simulated_seconds':None,'arrived':None,
+             'peak_host_memory_fraction':peak_memory,'commit':commit(),'source_sha256':hashes(),'timeout_seconds':timeout}
+        save(checkpoint,row)
+        return row
     with (folder/'console.txt').open('w',encoding='utf-8') as stream:
         process=subprocess.Popen([sys.executable,str(ROOT/'tools/campaigns/native.py'),'--spec',str(file)],cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,
             creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0,start_new_session=os.name!='nt')
-        try:process.wait(timeout=timeout)
-        except subprocess.TimeoutExpired:
+        termination=None
+        while process.poll() is None:
+            memory=system_memory_fraction()
+            if memory is not None:peak_memory=max(peak_memory or 0,memory)
+            if memory is not None and memory>.8:
+                termination='memory_limit';break
+            remaining=timeout-(time.perf_counter()-start)
+            if remaining<=0:
+                termination='wall_timeout';break
+            try:process.wait(timeout=min(1.,remaining))
+            except subprocess.TimeoutExpired:pass
+        if termination:
             if os.name=='nt':subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             else:
                 import signal
@@ -85,13 +115,18 @@ def run_worker(spec,timeout):
             process.wait()
             progress = folder/'status.json'
             simulated = json.loads(progress.read_text()).get('time') if progress.exists() else None
-            save(checkpoint,{'spec':spec,'status':'CENSORED','error':'per-trial wall timeout','wall_seconds':time.perf_counter()-start,
-                'termination':'wall_timeout','simulated_limit_seconds':spec['duration'],'simulated_seconds':simulated,'arrived':None,
+            save(folder/'status.json',{'state':'censored','time':simulated,'end_reason':termination})
+            save(checkpoint,{'spec':spec,'status':'CENSORED','error':'per-trial wall timeout' if termination=='wall_timeout' else 'host RAM exceeds declared 80% ceiling','wall_seconds':time.perf_counter()-start,
+                'termination':termination,'simulated_limit_seconds':spec['duration'],'simulated_seconds':simulated,'arrived':None,
                 'commit':commit(),'source_sha256':hashes(),'timeout_seconds':timeout})
     if not checkpoint.exists():save(checkpoint,{'spec':spec,'status':'FAILED','error':f'worker exit {process.returncode}',
         'termination':'worker_error','simulated_limit_seconds':spec['duration'],'simulated_seconds':None,'arrived':None,
         'commit':commit(),'source_sha256':hashes(),'wall_seconds':time.perf_counter()-start})
-    return json.loads(checkpoint.read_text())
+    row=json.loads(checkpoint.read_text())
+    row['peak_host_memory_fraction']=peak_memory
+    row['timeout_seconds']=timeout
+    save(checkpoint,row)
+    return row
 
 
 def main(args):
