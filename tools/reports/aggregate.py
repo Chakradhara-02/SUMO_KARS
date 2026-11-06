@@ -29,7 +29,7 @@ def is_censored(row):
 
 
 def observed(row):
-    return (bool(row.get('metrics')) and not is_censored(row) and row.get('termination')!='worker_error'
+    return (bool(row.get('metrics')) and not is_censored(row) and row.get('termination') not in ('worker_error','simulator_failure')
             and row['status'] in ('DONE','FAILED'))
 
 
@@ -38,9 +38,11 @@ def summarize(rows):
     active=[r for r in rows if observed(r)]
     n=len(active)
     blocked=sum(r['status']=='BLOCKED' for r in rows)
+    simulator_errors=sum(r.get('termination')=='simulator_failure' for r in rows)
     result={'n_attempted':len(rows)-blocked,'n_observed':n,'n_completed':sum(r['status']=='DONE' for r in active),
         'n_failed':sum(r['status']=='FAILED' for r in active),'n_censored':len(censored),
-        'n_worker_errors':len(rows)-blocked-len(censored)-n,'n_blocked':blocked}
+        'n_worker_errors':len(rows)-blocked-len(censored)-n-simulator_errors,
+        'n_simulator_errors':simulator_errors,'n_blocked':blocked}
     for name,key in [('strict_success','compliant_success'),('collision_free_arrival','collision_free_arrival')]:
         k=sum(int(r.get('metrics',{}).get(key,0)) for r in active);result[name]={'k':k,'n':n,'rate':k/n if n else None,'ci95':wilson(k,n)}
     for key in ['average_speed','acceleration_rms','max_jerk','minimum_clearance','controller_fallback_count','sumo_intervention_count','sumo_intervention_proxy_count']:

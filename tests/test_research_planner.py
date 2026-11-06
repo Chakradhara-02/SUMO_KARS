@@ -18,6 +18,21 @@ def fixture(tmp_path):
     return planner,kg,PointState(0,8,0,0),box(-10,-2,100,2),LineString([(-10,0),(100,0)])
 
 
+def test_failed_budget_stage_is_included_in_timing(tmp_path,monkeypatch):
+    from types import SimpleNamespace
+    import kars.research.planner as module
+    from kars.research.search import SearchBudgetExceeded
+    planner,kg,state,allowed,center=fixture(tmp_path)
+    monkeypatch.setattr(module,"optimize_trajectory",
+                        lambda *args,**kwargs:SimpleNamespace(feasible=False,message="forced failed solve"))
+    def exceeded(*args,**kwargs):
+        raise SearchBudgetExceeded("forced budget exception")
+    monkeypatch.setattr(module,"witness_dynamic_programming",exceeded)
+    result=planner.plan(state,kg,allowed,center,length=0,width=0)
+    assert not result.feasible and "forced budget exception" in result.reason
+    assert any(name.startswith("witness_dp") for name in result.timings_ms)
+
+
 def test_semantic_cap_mutation_changes_constraint_and_relevant_plan(tmp_path):
     planner,kg,state,allowed,center=fixture(tmp_path)
     kg.add_speed_zone('limit',box(5,-3,50,3),15)

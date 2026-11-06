@@ -563,7 +563,7 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
         'rule_violations':int(data.rule_violation.sum()),'planner_feasible_fraction':float(data.planner_feasible.mean()),
         'controller_intervention_samples':int(data.controller_fallback.sum()),'execution_deviation_samples':int(data.execution_deviation.sum()),
         **sample_metrics(data.speed.to_numpy(),data.acceleration.to_numpy(),data.timestamp.to_numpy()),'final_time':now,
-        'end_reason':'cancelled' if cancelled else 'arrived' if arrived else 'duration_limit',
+        'end_reason':'cancelled' if cancelled else 'arrived' if arrived else 'duration_limit' if now>=duration-1e-8 else 'demand_exhausted',
         'synthetic_alternative':True,'exact_paper_reproduction':False,'sumo_safety_enabled':True,
         'compliance_scope':'speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws'}
     metrics['background_model_commands']=len(background.records) if background else 0

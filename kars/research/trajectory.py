@@ -82,11 +82,10 @@ def _roots(a,b,c,dt):
 
 
 def segment_valid(state,control,dt,restrictions,allowed=None):
-    """Check quadratic motion at every polygon/time/speed crossing interval.
+    """Legacy floating-point event-partition check for quadratic point motion.
 
-    This avoids a dense-sampling loophole between discrete planning states for
-    piecewise-constant acceleration and polygonal forbidden/allowed regions.
-    Geometry is a point-mass constraint; callers must inflate physical obstacles.
+    The known narrow speed/time boundary gap is preserved for comparison.
+    The optional interval alternative is in safety.py. Callers inflate bodies.
     """
     p=np.array([state.x,state.y]);v=np.array([state.vx,state.vy]);u=np.asarray(control)
     def probes_for(geometry,origin,velocity,extra=(),acceleration=None):
@@ -280,6 +279,8 @@ def optimize_trajectory(initial,regions,model,weights,restrictions=(),allowed=No
     region_valid=all(r.buffer(1e-8).covers(Point(s.x,s.y)) for r,s in zip(regions,states))
     bad_segments=[k for k,(s,control) in enumerate(zip(states,controls)) if not check_segment(s,control,model.dt,restrictions,allowed)]
     diagnostics['validation']={'input_bounds':input_valid,'region_membership':region_valid,
+        'segment_checker':segment_checker,
+        'geometry_scope':'floating event partition' if segment_checker=='legacy' else 'conservative interval envelopes',
         'failed_segments':bad_segments,'max_input_violation':max(0.,float(np.max(np.array(model.inputs.lower)-controls)),
                                                                  float(np.max(controls-np.array(model.inputs.upper))))}
     if bad_segments:
@@ -290,4 +291,4 @@ def optimize_trajectory(initial,regions,model,weights,restrictions=(),allowed=No
     valid=bool(diagnostics['certified'] and residual<1e-7 and input_valid and region_valid and not bad_segments)
     return TrajectoryResult(valid,states if valid else [],controls if valid else np.empty((0,2)),
                             objective(ax) if valid else None,residual,
-                            'Certified quadratic optimum and continuous geometry' if valid else 'Quadratic solution failed geometry/input validation',diagnostics)
+                            'Quadratic optimum certified. Geometry check uses '+diagnostics['validation']['geometry_scope'] if valid else 'Quadratic solution failed geometry/input validation',diagnostics)

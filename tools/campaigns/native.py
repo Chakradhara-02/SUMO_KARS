@@ -58,7 +58,11 @@ def execute(spec):
                 reason += '; ego stationary at final sample'
             if not metrics['arrived'] and not samples.planner_feasible.iloc[-1]:
                 reason += '; controller fallback at final sample'
+            if not metrics['arrived'] and config.get('experiment',{}).get('kind')=='green_to_red':
+                reason += '; configured terminal signal phase is red'
             row.update(status='FAILED', error=reason)
+            if metrics['end_reason']=='demand_exhausted' and not metrics['collision_events']:
+                row.update(termination='simulator_failure',error='demand exhausted before destination arrival')
     except Exception as error:
         (folder/'error.txt').write_text(traceback.format_exc(),encoding='utf-8');row.update(status='FAILED',error=str(error))
     row['wall_seconds']=time.perf_counter()-started

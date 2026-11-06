@@ -60,7 +60,9 @@ class ResearchPlanner:
     def plan(self,state,knowledge,allowed_region,road_center,length=5.,width=1.8):
         timings={}
         def run(name,call):
-            t=time.perf_counter();value=call();timings[name]=(time.perf_counter()-t)*1000;return value
+            t=time.perf_counter()
+            try:return call()
+            finally:timings[name]=(time.perf_counter()-t)*1000
         restrictions=run('knowledge',lambda:[configuration_space(r,length,width,self.inflation_margin) for r in knowledge.restrictions()])
         raw=run('projection',lambda:self.offline.project(state,self.model.states))
         adjusted=run('adjustment',lambda:adjust_reachable_set(raw,restrictions,allowed_region))

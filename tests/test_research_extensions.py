@@ -76,3 +76,11 @@ def test_resource_budget_censors_before_launch(monkeypatch,tmp_path):
     row=benchmark.run_worker({"duration":1},1)
     assert row["status"]=="CENSORED" and row["termination"]=="memory_limit"
     assert row["arrived"] is None
+
+
+def test_early_simulator_failure_is_not_a_scientific_nonarrival():
+    from tools.reports.aggregate import summarize
+    result=summarize([{"status":"FAILED","termination":"simulator_failure",
+                       "metrics":{"compliant_success":0,"collision_free_arrival":0}}])
+    assert result["n_observed"]==0 and result["n_simulator_errors"]==1
+    assert result["strict_success"]["rate"] is None
