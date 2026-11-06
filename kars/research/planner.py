@@ -1,5 +1,6 @@
 """Research pipeline using cached geometry, semantic restrictions and Eq. 26-31."""
 from dataclasses import dataclass,replace
+import math
 import time
 from shapely.geometry import box
 from .reachability import OfflineReachability
@@ -11,13 +12,14 @@ from .trajectory import optimize_trajectory
 from .viability import refine_continuous_viability,ViabilityBudgetExceeded
 
 
-def configuration_space(restriction,length,width):
+def configuration_space(restriction,length,width,margin=0.):
+    if not math.isfinite(margin) or margin<0:raise ValueError('Invalid inflation margin')
     if restriction.category not in ('RoadBlock','construction','accident','Vehicle','PassengerVehicle','Pedestrian','LaneMarking','Walkway'):
         return restriction
     # Axis-aligned rectangle Minkowski sum for a front-bumper ego reference.
     # Arbitrary polygon bounding boxes are conservative, not exact Minkowski sums.
     a,b,c,d=restriction.region.bounds
-    return replace(restriction,region=box(a,b-width/2,c+length,d+width/2))
+    return replace(restriction,region=box(a-margin,b-width/2-margin,c+length+margin,d+width/2+margin))
 
 
 @dataclass
@@ -40,7 +42,9 @@ class ResearchPlan:
 
 class ResearchPlanner:
     def __init__(self,cache,model,steps,grid,cost_weights,trajectory_weights,merge_threshold,emergency_relax_infrastructure=False,
-                 corridor_revision=True,continuous_viability=False,trajectory_solver='hybrid',continuous_viability_mode='bounds'):
+                 corridor_revision=True,continuous_viability=False,trajectory_solver='hybrid',continuous_viability_mode='bounds',
+                 inflation_margin=0.,segment_checker='legacy'):
+        if not math.isfinite(inflation_margin) or inflation_margin<0:raise ValueError('Inflation margin must be finite and nonnegative')
         self.model=model
         self.offline=OfflineReachability.load(cache,model,steps,grid)
         self.cost_weights=cost_weights;self.trajectory_weights=trajectory_weights
@@ -50,12 +54,14 @@ class ResearchPlanner:
         self.continuous_viability=continuous_viability
         self.trajectory_solver=trajectory_solver
         self.continuous_viability_mode=continuous_viability_mode
+        self.inflation_margin=inflation_margin
+        self.segment_checker=segment_checker
 
     def plan(self,state,knowledge,allowed_region,road_center,length=5.,width=1.8):
         timings={}
         def run(name,call):
             t=time.perf_counter();value=call();timings[name]=(time.perf_counter()-t)*1000;return value
-        restrictions=run('knowledge',lambda:[configuration_space(r,length,width) for r in knowledge.restrictions()])
+        restrictions=run('knowledge',lambda:[configuration_space(r,length,width,self.inflation_margin) for r in knowledge.restrictions()])
         raw=run('projection',lambda:self.offline.project(state,self.model.states))
         adjusted=run('adjustment',lambda:adjust_reachable_set(raw,restrictions,allowed_region))
         would_trigger=adjusted.failure
@@ -97,11 +103,11 @@ class ResearchPlanner:
             def smooth(stage):
                 merged=run(stage+'_merging'+suffix,lambda:merge_subcorridor(graph,result.search.chain,result.search.values,self.merge_threshold))
                 return run(stage+suffix,lambda:optimize_trajectory(state,[r['geometry'] for r in merged],self.model,self.trajectory_weights,
-                    restrictions,allowed_region,revise=self.corridor_revision,solver=self.trajectory_solver))
+                    restrictions,allowed_region,revise=self.corridor_revision,solver=self.trajectory_solver,segment_checker=self.segment_checker))
             # Preserve the public stage names used by experiment instrumentation.
             merged=run('merging'+suffix,lambda:merge_subcorridor(graph,result.search.chain,result.search.values,self.merge_threshold))
             result.trajectory=run('sqp'+suffix,lambda:optimize_trajectory(state,[r['geometry'] for r in merged],self.model,self.trajectory_weights,
-                restrictions,allowed_region,revise=self.corridor_revision,solver=self.trajectory_solver))
+                restrictions,allowed_region,revise=self.corridor_revision,solver=self.trajectory_solver,segment_checker=self.segment_checker))
             if not result.trajectory.feasible:
                 try:
                     result.search=run('witness_dp'+suffix,lambda:witness_dynamic_programming(graph,self.model,

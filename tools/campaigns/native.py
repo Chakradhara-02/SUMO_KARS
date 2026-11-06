@@ -26,6 +26,10 @@ def execute(spec):
     folder.mkdir(parents=True,exist_ok=True)
     config=spec['overrides'];stage=ROOT/'docs/reproduction_20261103'/spec['stage']
     cache=stage/f"offline_{config.get('steps',30)}.json"
+    if spec.get('offline_cache_tag'):
+        tag=spec['offline_cache_tag']
+        if not re.fullmatch(r'[A-Za-z0-9_-]+',tag):raise ValueError('Invalid cache tag')
+        cache=stage/f"offline_{config.get('steps',30)}_{tag}.json"
     if not cache.exists():prepare_offline(cache,config)
     started=time.perf_counter();row={'spec':spec,'commit':commit(),'command':sys.argv,'source_sha256':source,
         'simulated_limit_seconds':spec['duration'],'simulated_seconds':None,'arrived':None,'termination':'worker_error'}

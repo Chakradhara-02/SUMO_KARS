@@ -12,6 +12,14 @@ def initialize_trial(tree,config,ngsim=None):
         kind.set('length',str(synthetic['length']));kind.set('width',str(synthetic['width']))
         root.insert(0,kind);ego.set('type','synthetic_ego_type')
     trial=config.get('trial_initialization')
+    if config.get('ego_start_speed_mps') is not None:
+        ego.set('departSpeed',str(config['ego_start_speed_mps']))
+    if config.get('lead_clear_gap_m') is not None:
+        lead=root.find("vehicle[@id='lead']")
+        if lead is None:raise ValueError('Lead-distance condition requires a lead vehicle')
+        vtype=root.find(f"vType[@id='{lead.get('type')}']")
+        length=float(vtype.get('length','5'))
+        lead.set('departPos',str(float(ego.get('departPos'))+length+config['lead_clear_gap_m']))
     if not trial:return
     rng=np.random.default_rng(trial['background_seed']);changes={}
     for vehicle in root.findall('vehicle'):

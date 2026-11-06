@@ -49,6 +49,12 @@ def settings(overrides=None):
     if result.get('research_method','KARS') not in ('KARS','RS','ASTAR','FRENET'):raise ValueError('Unknown research method')
     if result.get('knowledge_export','all') not in ('all','current'):raise ValueError('Unknown knowledge export scope')
     IDMParameters(**result['idm'])
+    from .safety import checker_for
+    checker_for(result.get('segment_checker','legacy'))
+    if not math.isfinite(result.get('inflation_margin',0.)) or result.get('inflation_margin',0.)<0:
+        raise ValueError('Inflation margin must be finite and nonnegative')
+    if result.get('fallback_behavior','brake') not in ('brake','safe_previous_maneuver'):
+        raise ValueError('Unknown fallback behavior')
     return result
 
 
@@ -151,6 +157,16 @@ def observe_knowledge(kg,connection,vehicles,ego,now,config,scenario):
             kg.publish_braking_intent('lead',profile['onset_seconds'],config['idm']['comfortable_braking'],duration=2.,published=now)
         kg.add_vehicle(vehicle.vehicle_id,frame.observe(vehicle,now),vehicle.length,vehicle.width,
                        config['steps'],config['dt'])
+    if config.get('native_pedestrians'):
+        from .knowledge import K
+        from rdflib import Literal
+        for name in connection.person.getIDList():
+            x,y=connection.person.getPosition(name)
+            speed=connection.person.getSpeed(name);angle=math.radians(connection.person.getAngle(name))
+            kg.add_obstacle('native_person_'+name,box(x-.3,y-.3,x+.3,y+.3),category='pedestrian')
+            subject=K['native_person_'+name]
+            for predicate,value in ((K.velocityX,speed*math.sin(angle)),(K.velocityY,speed*math.cos(angle)),(K.referenceTime,now)):
+                kg.dynamic.set((subject,predicate,Literal(value)))
     if config.get('paper_construction'):
         for area in config['paper_construction']:
             x,y=area['center'];length,width=area['length'],area['width']
@@ -262,7 +278,8 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
     planner=ResearchPlanner(cache,model,config['steps'],config['grid'],CostWeights(*config['alpha']),
                             TrajectoryWeights(*config['beta'],reading=config.get('trajectory_objective_reading','three_weights')),config['merge_threshold'],config.get('emergency_relax_infrastructure',False),
                             corridor_revision=config.get('corridor_revision',True),continuous_viability=config.get('continuous_viability',False),
-                            trajectory_solver=config.get('trajectory_solver','hybrid'),continuous_viability_mode=config.get('continuous_viability_mode','bounds'))
+                            trajectory_solver=config.get('trajectory_solver','hybrid'),continuous_viability_mode=config.get('continuous_viability_mode','bounds'),
+                            inflation_margin=config.get('inflation_margin',0.),segment_checker=config.get('segment_checker','legacy'))
     if config.get('research_method','KARS')!='KARS':
         from .baselines import MatchedPlanner
         planner=MatchedPlanner(planner,config['research_method'])
@@ -306,6 +323,16 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
                 departPos=str(start+35),departLane=ego_node.get('departLane'),departSpeed=ego_node.get('departSpeed'))
     from .trials import initialize_trial
     initialize_trial(tree,config,ngsim)
+    if config.get('native_pedestrians'):
+        spec=config['native_pedestrians']
+        for vehicle in tree.getroot().findall('vehicle'):
+            lane=vehicle.get('departLane','')
+            if lane.isdigit():vehicle.set('departLane',str(int(lane)+spec.get('vehicle_lane_offset',0)))
+        person=ET.SubElement(tree.getroot(),'person',id='native_crossing',depart='0',departPos=str(spec['depart_pos']))
+        ET.SubElement(person,'walk',edges=spec.get('edges','cross_in cross_out'),speed=str(spec.get('speed',1.4)))
+        departing=[node for node in tree.getroot() if node.tag in ('vehicle','person','flow')]
+        for node in departing:tree.getroot().remove(node)
+        tree.getroot().extend(sorted(departing,key=lambda node:float(node.get('depart',node.get('begin','0')))))
     if config.get('paper_consistent_actuation',False):
         # Explicit reconstructed actuator alignment, ego only. Safety modes stay
         # unchanged; background IDM/MOBIL types are never altered here.
@@ -324,6 +351,11 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
         '--no-step-log','true','--duration-log.disable','true',
         '--tripinfo-output',str(output/'tripinfo.xml'),'--start','--quit-on-end'],label=label)
     con=traci.getConnection(label);kg=static_knowledge(config);frame=RoadFrame()
+    oracle=None
+    if config.get('infrastructure_channel'):
+        from .communication import InfrastructureChannel
+        oracle=static_knowledge(config)
+        kg=InfrastructureChannel(kg,seed=seed,**config['infrastructure_channel'])
     world=ScenarioWorld('static' if profile.get('kind')=='lead_braking' else scenario,legacy_config,{})
     background=IDMMOBILController(IDMParameters(**config['idm']),**config['mobil'],
         crosswalk_speed=(profile.get('cap_mps',5.) if profile.get('kind')=='static_speed' else
@@ -343,11 +375,16 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
         input_hashes={name:hashlib.sha256(p.read_bytes()).hexdigest() for name,p in {
             'offline_cache':cache,'research_config':ROOT/'research_config.yaml','routes':routes,'environment':additional,
             'network':net,'ontology':ROOT/'knowledge_graph/ontology/research.ttl'}.items()})
+    if oracle is not None:
+        manifest.update(actual_delay=kg.delay,actual_loss=kg.loss,
+                        observation_model='delayed V2I signals, work areas and intent; perfect immediate vehicle measurements',
+                        compliance_observation_model='independent perfect-observation oracle')
     atomic_json(output/'manifest.json',manifest)
     if ngsim:
         manifest['ngsim']=ngsim;atomic_json(output/'manifest.json',manifest)
     rows=[];traffic=[];plans=[];actuation=[];active=None;last_plan=-math.inf;arrived=False;collisions=0;cancelled=False
     previous_command=None;previous_state=None;previous_restrictions=[];now=0.;snapshot={};initialized=False
+    fault_events=[];takeover=False;last_feasible=None
     trace=(output/'trace.jsonl').open('w',encoding='utf-8')
     try:
         while now<duration and con.simulation.getMinExpectedNumber()>0:
@@ -393,6 +430,9 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
                     con.vehicle.slowDown('lead',0.,2.);world.events['research_brake']=now
                     world.log(now,'braking','Synthetic condition lead braking',onset=profile['onset_seconds'])
             t=time.perf_counter();observe_knowledge(kg,con,vehicles,ego,now,config,scenario);rdf_ms=(time.perf_counter()-t)*1000
+            if oracle is not None:
+                kg.finalize_frame()
+                observe_knowledge(oracle,con,vehicles,ego,now,config,scenario)
             state=frame.observe(ego,now)
             planned=now-last_plan>=config['replan_seconds']-1e-8
             semantic=None
@@ -415,12 +455,37 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
                 from .knowledge import K,RDF
                 snapshot['research']['braking_intent_count']=len(list(kg.dynamic.subjects(RDF.type,K.BrakingIntent)))
             fallback=active is None or not active.feasible
+            fallback_source='safe_stop_request'
             if fallback:
                 target_speed=max(0.,ego.speed-abs(model.inputs.lower[0])*dt);offset=0.
+                if config.get('fallback_behavior','brake')=='safe_previous_maneuver' and last_feasible is not None:
+                    from .planner import configuration_space
+                    from .safety import conservative_segment_valid
+                    prior=last_feasible.trajectory
+                    index=int(round((now-prior.states[0].time)/model.dt))
+                    if 0<=index<len(prior.controls):
+                        if semantic is None:semantic=kg.restrictions()
+                        rules=[configuration_space(r,ego.length,ego.width,config.get('inflation_margin',0.)) for r in semantic]
+                        control=prior.controls[index]
+                        try:candidate=model.step(state,control)
+                        except ValueError:candidate=None
+                        allowed=box(ego.length,road_low+ego.width/2,1000,road_high-ego.width/2)
+                        if candidate is not None and model.states.contains(candidate) and conservative_segment_valid(state,control,dt,rules,allowed):
+                            target_speed=math.hypot(candidate.vx,candidate.vy);offset=candidate.y-state.y
+                            fallback_source='validated_previous_maneuver'
             else:
+                last_feasible=active
                 index=min(len(active.trajectory.states)-1,max(1,round((now-last_plan+dt)/model.dt)))
                 target=active.trajectory.states[index]
                 target_speed=math.hypot(target.vx,target.vy);offset=target.y-ego.y
+            if fallback and not takeover:
+                fault_events.append({'time':now,'event':'takeover_requested','reconstruction':True,
+                                     'reason':active.reason if active else 'no active plan',
+                                     'response':fallback_source})
+                takeover=True
+            elif not fallback and takeover:
+                fault_events.append({'time':now,'event':'planning_resumed','reconstruction':True})
+                takeover=False
             if config.get('record_actuation'):
                 from .actuation import sample_actuator
                 entry={'time':now,'observed_y':ego.y,'observed_speed':ego.speed,
@@ -433,17 +498,19 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
             if abs(offset)>.005 and ego.road_id in ('in','out'):con.vehicle.changeSublane('ego',float(offset))
             if config.get('record_actuation'):
                 entry['after']=sample_actuator(con);actuation.append(entry)
-            if semantic is None:
-                semantic=kg.restrictions()
-            violation=supported_rule_violation(state,ego.length,ego.width,semantic,previous_state,previous_restrictions,
+            if semantic is None:semantic=kg.restrictions()
+            compliance=oracle.restrictions() if oracle is not None else semantic
+            violation=supported_rule_violation(state,ego.length,ego.width,compliance,previous_state,previous_restrictions,
                 (0,road_low,1000,road_high),config.get('rule_speed_tolerance',.5))
-            previous_state=state;previous_restrictions=semantic
+            previous_state=state;previous_restrictions=compliance
             footprint=box(ego.x-ego.length,ego.y-ego.width/2,ego.x,ego.y+ego.width/2)
             clearance=min((footprint.distance(box(v.x-v.length,v.y-v.width/2,v.x,v.y+v.width/2))
                            for v in vehicles if v.vehicle_id!='ego'),default=None)
             rows.append({**ego.record(),'distance':con.vehicle.getDistance('ego'),'rule_violation':int(violation),
                 'clearance':clearance,
                 'planner_feasible':int(not fallback),'controller_fallback':int(fallback),'planned':int(planned),
+                'takeover_requested':takeover,'fallback_response':fallback_source if fallback else '',
+                'native_person_count':len(con.person.getIDList()) if config.get('native_pedestrians') else 0,
                 'command_speed':target_speed,'command_lateral_offset':offset,
                 'pedestrian_active':int(ped is not None),'pedestrian_x':ped['x'] if ped else None,
                 'pedestrian_y':ped['y'] if ped else None,
@@ -474,6 +541,8 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
     data.to_csv(output/'ego.csv',index=False);pd.DataFrame(traffic).to_csv(output/'traffic.csv',index=False)
     if config.get('record_actuation'):atomic_json(output/'actuation.json',actuation)
     atomic_json(output/'plans.json',plans)
+    atomic_json(output/'fault_events.json',fault_events)
+    if oracle is not None:atomic_json(output/'communication_events.json',kg.events)
     if config.get('knowledge_export','all')=='current':
         # Storage-only scope: all operational queries above still ran unchanged.
         # Retain static and final frame; per-plan restrictions are in plans.json.

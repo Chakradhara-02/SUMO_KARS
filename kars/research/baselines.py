@@ -31,10 +31,12 @@ def current_frame(restrictions,now):
     return result
 
 
-def valid_controls(state,controls,model,restrictions,allowed):
+def valid_controls(state,controls,model,restrictions,allowed,segment_checker='legacy'):
+    from .safety import checker_for
+    check_segment=checker_for(segment_checker)
     states=[state]
     for control in controls:
-        if not model.inputs.contains(control) or not segment_valid(state,control,model.dt,restrictions,allowed):return None
+        if not model.inputs.contains(control) or not check_segment(state,control,model.dt,restrictions,allowed):return None
         try:state=model.step(state,control)
         except ValueError:return None
         if not model.states.contains(state):return None
@@ -87,7 +89,7 @@ def cell_inequalities(cell):
     return np.array(rows),np.array(rhs)
 
 
-def unsmoothed_chain(state,chain,graph,model,restrictions,allowed):
+def unsmoothed_chain(state,chain,graph,model,restrictions,allowed,segment_checker='legacy'):
     effect,free_matrix=_state_effects(len(chain),model.dt);free=free_matrix@state.vector();A=[];b=[]
     for k,node in enumerate(chain[1:],1):
         M,h=cell_inequalities(graph.nodes[node]['cell']);A.append(M@effect[4*k:4*k+4]);b.append(h-M@free[4*k:4*k+4])
@@ -95,7 +97,7 @@ def unsmoothed_chain(state,chain,graph,model,restrictions,allowed):
         bounds=list(zip(model.inputs.lower,model.inputs.upper))*(len(chain)-1),method='highs',
         options={'primal_feasibility_tolerance':1e-9,'dual_feasibility_tolerance':1e-9})
     if not result.success:return None
-    controls=result.x.reshape(-1,2);states=valid_controls(state,controls,model,restrictions,allowed)
+    controls=result.x.reshape(-1,2);states=valid_controls(state,controls,model,restrictions,allowed,segment_checker)
     return TrajectoryResult(True,states,controls,None,0.,'A* chain LP witness; no smoothing',{'solver':'linear feasibility only'}) if states else None
 
 
@@ -109,7 +111,7 @@ class MatchedPlanner:
             result=self.base.plan(state,view,allowed,center,length,width);result.method='RS';return result
         if self.method=='ASTAR':
             geometric=[r for r in restrictions if not r.prohibited_velocity and r.category!='TrafficLightStopArea']
-            rules=[configuration_space(r,length,width) for r in geometric]
+            rules=[configuration_space(r,length,width,self.base.inflation_margin) for r in geometric]
             t=time.perf_counter();raw=self.base.offline.project(state,self.base.model.states);projection=(time.perf_counter()-t)*1000
             t=time.perf_counter();adjusted=adjust_reachable_set(raw,rules,allowed);adjustment=(time.perf_counter()-t)*1000
             result=ResearchPlan(raw,adjusted,None,None,None,rules,{'projection':projection,'adjustment':adjustment},'No A* path')
@@ -122,12 +124,12 @@ class MatchedPlanner:
             for a,b in graph.edges:graph.edges[a,b]['weight']=graph.nodes[a]['cell'].position.centroid.distance(graph.nodes[b]['cell'].position.centroid)
             chain=geometric_astar(graph,target,self.base.model)
             if not chain:return result
-            result.search=SearchResult(chain,0.,{});result.trajectory=unsmoothed_chain(state,chain,graph,self.base.model,rules,allowed)
+            result.search=SearchResult(chain,0.,{});result.trajectory=unsmoothed_chain(state,chain,graph,self.base.model,rules,allowed,self.base.segment_checker)
             result.reason='validated unsmoothed A* LP witness' if result.feasible else 'A* selected chain has no continuous safe witness'
             result.timings_ms['search_and_lp']=(time.perf_counter()-start)*1000-projection-adjustment
             return result
         if self.method!='FRENET':raise ValueError('Unknown matched baseline')
-        rules=[configuration_space(r,length,width) for r in current_frame(restrictions,state.time)]
+        rules=[configuration_space(r,length,width,self.base.inflation_margin) for r in current_frame(restrictions,state.time)]
         model=self.base.model;n=self.base.offline.steps;T=n*model.dt;candidates=[]
         for ax in (-2.,0.,1.):
             for dy in (-3.,0.,3.):
@@ -136,7 +138,7 @@ class MatchedPlanner:
                 M=np.array([[T**3,T**4,T**5],[3*T**2,4*T**3,5*T**4],[6*T,12*T**2,20*T**3]])
                 c3,c4,c5=np.linalg.solve(M,[dy-state.vy*T,-state.vy,0.])
                 t=(np.arange(n)+.5)*model.dt;ay=6*c3*t+12*c4*t*t+20*c5*t**3
-                controls=np.column_stack([np.full(n,ax),ay]);states=valid_controls(state,controls,model,rules,allowed)
+                controls=np.column_stack([np.full(n,ax),ay]);states=valid_controls(state,controls,model,rules,allowed,self.base.segment_checker)
                 if states:
                     score=-(states[-1].x-state.x)+states[-1].y**2*.001+float(np.mean(controls**2))*.1
                     candidates.append((score,states,controls))

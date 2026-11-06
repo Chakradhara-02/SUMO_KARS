@@ -180,7 +180,9 @@ def revise_corridor(initial,regions,model):
 
 
 def optimize_trajectory(initial,regions,model,weights,restrictions=(),allowed=None,terminal=None,
-                        revise=True,solver='hybrid'):
+                        revise=True,solver='hybrid',segment_checker='legacy'):
+    from .safety import checker_for
+    check_segment=checker_for(segment_checker)
     count=len(regions)
     if count<2:return TrajectoryResult(False,[],np.empty((0,2)),None,None,'No temporal corridor')
     if not model.states.contains(initial):return TrajectoryResult(False,[],np.empty((0,2)),None,None,'Initial state outside speed bounds')
@@ -266,7 +268,7 @@ def optimize_trajectory(initial,regions,model,weights,restrictions=(),allowed=No
         candidate_z=free+effect@candidate
         candidate_states=[PointState.from_vector(candidate_z[k*4:k*4+4],initial.time+k*model.dt) for k in range(count)]
         if (np.all(candidate_z[4:]>=lower[4:]-1e-8) and np.all(candidate_z[4:]<=upper[4:]+1e-8)
-            and all(segment_valid(s,c,model.dt,restrictions,allowed) for s,c in zip(candidate_states,candidate.reshape(-1,2)))):
+            and all(check_segment(s,c,model.dt,restrictions,allowed) for s,c in zip(candidate_states,candidate.reshape(-1,2)))):
             u=candidate
     z=free+effect@u
     residual=max(float(np.max(lower[4:]-z[4:])),float(np.max(z[4:]-upper[4:])),0.)
@@ -276,14 +278,14 @@ def optimize_trajectory(initial,regions,model,weights,restrictions=(),allowed=No
         residual=max(residual,float(np.max(np.abs(b.vector()-model.A@a.vector()-model.B@control))))
     input_valid=all(model.inputs.contains(control) for control in controls)
     region_valid=all(r.buffer(1e-8).covers(Point(s.x,s.y)) for r,s in zip(regions,states))
-    bad_segments=[k for k,(s,control) in enumerate(zip(states,controls)) if not segment_valid(s,control,model.dt,restrictions,allowed)]
+    bad_segments=[k for k,(s,control) in enumerate(zip(states,controls)) if not check_segment(s,control,model.dt,restrictions,allowed)]
     diagnostics['validation']={'input_bounds':input_valid,'region_membership':region_valid,
         'failed_segments':bad_segments,'max_input_violation':max(0.,float(np.max(np.array(model.inputs.lower)-controls)),
                                                                  float(np.max(controls-np.array(model.inputs.upper))))}
     if bad_segments:
         diagnostics['validation']['failed_sources']={str(k):[
-            r.source for r in restrictions if not segment_valid(states[k],controls[k],model.dt,[r])]
-            +(['road boundary'] if not segment_valid(states[k],controls[k],model.dt,[],allowed) else [])
+            r.source for r in restrictions if not check_segment(states[k],controls[k],model.dt,[r])]
+            +(['road boundary'] if not check_segment(states[k],controls[k],model.dt,[],allowed) else [])
             for k in bad_segments}
     valid=bool(diagnostics['certified'] and residual<1e-7 and input_valid and region_valid and not bad_segments)
     return TrajectoryResult(valid,states if valid else [],controls if valid else np.empty((0,2)),
