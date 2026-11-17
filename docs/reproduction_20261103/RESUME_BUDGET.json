@@ -1,0 +1,11 @@
+{
+  "started_utc": "2026-11-17T15:45:26.990894+00:00",
+  "wall_budget_hours": 48,
+  "worker_cap": 10,
+  "ram_ceiling_fraction": 0.8,
+  "physical_ram_bytes": 16803053568,
+  "output_budget_gb": 50,
+  "policy": "All scientific inputs fixed before each batch; censored attempts retained.",
+  "prior_window_file": "EXECUTION_BUDGET.json",
+  "reason": "November 17 continuation after previous host process ended and original wall window elapsed. Prior trial checkpoints, limits and classifications are preserved."
+}

@@ -1,4 +1,5 @@
 """Finish registered diagnostics and Part B, then stop at its checkpoint."""
+import argparse
 import json
 import re
 from pathlib import Path
@@ -38,9 +39,12 @@ def validate(part):
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--budget-file",type=Path,default=ROOT/"docs/reproduction_20261103/EXECUTION_BUDGET.json")
+    args=parser.parse_args()
     started=time.perf_counter()
     partA=ROOT/"docs/reproduction_20261103/partA"
-    budget=json.loads((ROOT/"docs/reproduction_20261103/EXECUTION_BUDGET.json").read_text())
+    budget=json.loads(args.budget_file.read_text(encoding="utf-8-sig"))
     begun=datetime.fromisoformat(re.sub(r"(\.\d{6})\d+",r"\1",budget["started_utc"]).replace("Z","+00:00"))
     def hours_remaining():
         return max(0.,budget["wall_budget_hours"]-(datetime.now(timezone.utc)-begun).total_seconds()/3600)
@@ -52,14 +56,19 @@ def main():
         record("Part A/measurement gate","BLOCKED",
                "Record exception-stage elapsed times before starting Part B",str(partA/"measurement_gate.json"))
         return 1
-    validate("partA")
+    validation=partA/"validation.json"
+    if not validation.exists() or json.loads(validation.read_text())["source_sha256"]!=hashes():
+        validate("partA")
     partD=ROOT/"docs/reproduction_20261103/partD"
-    if 280*300/8/3600>hours_remaining():
+    distance_protocol=json.loads((partD/"checklist_distance_protocol.json").read_text())
+    from tools.campaigns.native import trial_folder
+    pending=sum(not (trial_folder(spec)/"checkpoint.json").exists() for spec in distance_protocol["specs"])
+    if pending*300/3600>hours_remaining():
         record("distance budget","BLOCKED",repr(sys.argv),str(partD))
         return 1
     # All distance conditions and methods are retained. This is a diagnostic
     # window campaign with no arrival interpretation.
-    run(["tools/campaigns/checklist_diagnostics.py","distance","--workers","8"],partD/"distance_console.txt")
+    run(["tools/campaigns/checklist_diagnostics.py","distance","--workers","1"],partD/"distance_console.txt")
     run(["tools/reports/continuous_binding.py","checklist_distance","--output",
          str(partD/"distance_binding.json")],partD/"distance_binding.txt")
     run(["tools/reports/same_state_binding.py","checklist_distance","--output",
@@ -87,12 +96,18 @@ def main():
                 "censored":sum(is_censored(r) for r in runs["rows"]),
                 "simulator_errors":sum(not observed(r) and not is_censored(r) for r in runs["rows"]),
                 "selection":scale.get("production_selection"),"execution_error":execution_error,
-                "pending":{"primary_scale5":420,"separate_ngsim_scale5":80,"primary_scale15":1260},
+                "pending":{"static_signal_braking_scale5":340,"ngsim_construction_scale5":80,
+                           "reference_scale5_total":420,"reference_scale15_total":1260},
                 "stop_reason":"Requested Part B checkpoint. No scale-5/15 campaign launched.",
                 "limitation":"calibration/evaluation use one mapped NGSIM snapshot per split; author settings unavailable"}
     save(partB/"CHECKPOINT.json",checkpoint)
     record("Part B/checkpoint","DONE",repr(sys.argv),str(partB/"CHECKPOINT.json"))
     print(checkpoint)
+    run(["tools/reports/checklist_archive.py"],partB/"archive.txt")
+    run(["tools/reports/checklist_report.py"],partB/"report.txt")
+    run(["tools/reports/paper_comparison.py","historical_reruns"],partB/"comparison.txt")
+    run(["tools/reports/output_gallery.py"],partB/"gallery.txt")
+    run(["tools/reproduce.py","--smoke","--campaign","checklist_final_smoke"],partB/"smoke.txt")
     return 0
 
 

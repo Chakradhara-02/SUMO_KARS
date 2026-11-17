@@ -220,7 +220,31 @@ def main():
     status = (f"Original full-route campaign: 12 computationally censored, four simulator errors, "
               f"{460-len(failures)} pending. Later reduced campaign: {counts.get('DONE',0)} completed, "
               f"{censored} computationally censored, {500-len(new)} pending of 500.")
-    body = ["<h1>KARS output gallery</h1>",f"<p>{status}</p>"]
+    body = ["<h1>KARS output gallery</h1>",
+            '<p>Research reconstruction with measured negative results. '
+            '<a href="reproduction_20261103/CHECKLIST_FINAL.md">Current checklist</a> · '
+            '<a href="reproduction_20261103/partB/CHECKPOINT.json">Part B checkpoint</a></p>']
+    body.append("<h2>Current construction diagnosis and reconstruction sensitivity</h2>")
+    for filename in ("checklist_construction_stop.png", "checklist_channel_sensitivity.png"):
+        path = FIGURES/filename
+        if path.exists():body.append(embedded(path,"image/png"))
+    variants = read(DOC/"partA/variants_descriptive.json", {}).get("rows", [])
+    if variants:
+        body.append("<p>Calibration and disjoint evaluation remain separate. Raw lane-boundary crossings do not establish passing both work areas. The primary default is retained.</p>")
+        body.append(pd.DataFrame(variants).to_html(index=False,na_rep="unavailable"))
+    for title,relative in (("Historical route reruns", "partB/historical_results.json"),
+                           ("Distance diagnostic windows (not full routes)", "partD/checklist_distance_results.json")):
+        current = read(DOC/relative, {})
+        rows = current.get("rows", [])
+        body.append(f"<h2>{title}</h2>")
+        if rows:
+            body.append(pd.DataFrame([{"condition":r["spec"]["condition"],"method":r["spec"]["method"],
+                "seed":r["spec"]["seed"],"status":r["status"],"termination":r.get("termination"),
+                "simulated_seconds":r.get("simulated_seconds"),"wall_seconds":r.get("wall_seconds"),
+                "reason":r.get("error")} for r in rows]).to_html(index=False,na_rep="unavailable"))
+        else:body.append("<p>Not run or still running; no outcome is inferred.</p>")
+    body.append('<p>Legacy checker misses a documented narrow speed/time boundary. The selectable conservative interval checker fails closed on unresolved modeled segments; it does not certify arbitrary physical safety. See <a href="reproduction_20261103/partD/INVESTIGATIONS.md">investigations</a> for binding fractions, native pedestrian observations, communication sensitivity and integration blockers.</p>')
+    body.extend(["<h2>Historical campaigns and diagnostics</h2>",f"<p>{status}</p>"])
     if new:
         body.append(pd.DataFrame([{"condition":r["spec"]["condition"],"method":r["spec"]["method"],
                                   "status":r["status"],"sim_limit":r.get("simulated_limit_seconds"),

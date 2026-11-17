@@ -1,0 +1,440 @@
+Collecting commonroad-drivability-checker==2023.1
+  Using cached commonroad-drivability-checker-2023.1.tar.gz (633 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting commonroad-io>=2022.3
+  Downloading commonroad_io-2026.1-py3-none-any.whl (2.4 MB)
+     ---------------------------------------- 2.4/2.4 MB 4.0 MB/s eta 0:00:00
+Collecting commonroad-vehicle-models>=3.0.0
+  Using cached commonroad_vehicle_models-3.0.2-py3-none-any.whl (44 kB)
+Collecting numpy>=1.19
+  Using cached numpy-2.2.6-cp310-cp310-win_amd64.whl (12.9 MB)
+Collecting scipy>=1.4.1
+  Using cached scipy-1.15.3-cp310-cp310-win_amd64.whl (41.3 MB)
+Collecting matplotlib>=3.2.2
+  Using cached matplotlib-3.10.9-cp310-cp310-win_amd64.whl (8.2 MB)
+Collecting polygon3>=3.0.8
+  Using cached Polygon3-3.0.9.1.tar.gz (39 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting shapely>=1.6.4
+  Using cached shapely-2.1.2-cp310-cp310-win_amd64.whl (1.7 MB)
+Requirement already satisfied: setuptools>=62.1.0 in c:\users\srini\downloads\traffic\sumo_project\sumo_project\sumo_kars final version\outputs\frenetix_env\lib\site-packages (from commonroad-drivability-checker==2023.1) (65.5.0)
+Collecting rtree>=0.8.3
+  Using cached rtree-1.4.1-py3-none-win_amd64.whl (389 kB)
+Collecting omegaconf>=2.0
+  Using cached omegaconf-2.4.0-py3-none-any.whl (254 kB)
+Collecting pillow>=10.4.0
+  Using cached pillow-12.3.0-cp310-cp310-win_amd64.whl (7.2 MB)
+Collecting lxml>=4.2.2
+  Using cached lxml-6.1.3-cp310-cp310-win_amd64.whl (4.0 MB)
+Collecting tqdm>=4.64
+  Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
+Collecting networkx>=2.2
+  Using cached networkx-3.4.2-py3-none-any.whl (1.7 MB)
+Collecting protobuf==3.20.2
+  Downloading protobuf-3.20.2-cp310-cp310-win_amd64.whl (904 kB)
+     -------------------------------------- 904.0/904.0 kB 4.4 MB/s eta 0:00:00
+Collecting iso3166>=1.0.1
+  Using cached iso3166-3.0.0-py3-none-any.whl (8.9 kB)
+Collecting pyparsing>=3
+  Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Collecting python-dateutil>=2.7
+  Using cached python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Collecting fonttools>=4.22.0
+  Using cached fonttools-4.65.0-cp310-cp310-win_amd64.whl (1.6 MB)
+Collecting contourpy>=1.0.1
+  Using cached contourpy-1.3.2-cp310-cp310-win_amd64.whl (221 kB)
+Collecting cycler>=0.10
+  Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Collecting kiwisolver>=1.3.1
+  Using cached kiwisolver-1.5.1-cp310-cp310-win_amd64.whl (70 kB)
+Collecting packaging>=20.0
+  Using cached packaging-26.3-py3-none-any.whl (129 kB)
+Collecting PyYAML>=5.1.0
+  Using cached pyyaml-6.0.3-cp310-cp310-win_amd64.whl (158 kB)
+Collecting tzdata
+  Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Collecting six>=1.6
+  Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Collecting colorama
+  Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Installing collected packages: polygon3, tzdata, six, rtree, PyYAML, pyparsing, protobuf, pillow, packaging, numpy, networkx, lxml, kiwisolver, iso3166, fonttools, cycler, colorama, tqdm, shapely, scipy, python-dateutil, omegaconf, contourpy, matplotlib, commonroad-vehicle-models, commonroad-io, commonroad-drivability-checker
+  DEPRECATION: polygon3 is being installed using the legacy 'setup.py install' method, because it does not have a 'pyproject.toml' and the 'wheel' package is not installed. pip 23.1 will enforce this behaviour change. A possible replacement is to enable the '--use-pep517' option. Discussion can be found at https://github.com/pypa/pip/issues/8559
+  Running setup.py install for polygon3: started
+  Running setup.py install for polygon3: finished with status 'done'
+  DEPRECATION: commonroad-drivability-checker is being installed using the legacy 'setup.py install' method, because it does not have a 'pyproject.toml' and the 'wheel' package is not installed. pip 23.1 will enforce this behaviour change. A possible replacement is to enable the '--use-pep517' option. Discussion can be found at https://github.com/pypa/pip/issues/8559
+  Running setup.py install for commonroad-drivability-checker: started
+  Running setup.py install for commonroad-drivability-checker: finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  Running setup.py install for commonroad-drivability-checker did not run successfully.
+  exit code: 1
+  
+  [350 lines of output]
+  C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\dist.py:771: UserWarning: Usage of dash-separated 'description-file' will not be supported in future versions. Please use the underscore name 'description_file' instead
+    warnings.warn(
+  running install
+  C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\command\install.py:34: SetuptoolsDeprecationWarning: setup.py install is deprecated. Use build and pip and other standards-based tools.
+    warnings.warn(
+  running build
+  running build_py
+  creating build
+  creating build\lib.win-amd64-cpython-310
+  creating build\lib.win-amd64-cpython-310\commonroad_dc
+  copying commonroad_dc\__init__.py -> build\lib.win-amd64-cpython-310\commonroad_dc
+  copying commonroad_dc\__version__.py -> build\lib.win-amd64-cpython-310\commonroad_dc
+  running egg_info
+  writing commonroad_drivability_checker.egg-info\PKG-INFO
+  writing dependency_links to commonroad_drivability_checker.egg-info\dependency_links.txt
+  writing requirements to commonroad_drivability_checker.egg-info\requires.txt
+  writing top-level names to commonroad_drivability_checker.egg-info\top_level.txt
+  reading manifest file 'commonroad_drivability_checker.egg-info\SOURCES.txt'
+  reading manifest template 'MANIFEST.in'
+  adding license file 'LICENSE'
+  writing manifest file 'commonroad_drivability_checker.egg-info\SOURCES.txt'
+  C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\command\build_py.py:202: SetuptoolsDeprecationWarning:     Installing 'commonroad_dc.__pycache__' as data is deprecated, please list it in `packages`.
+      !!
+  
+  
+      ############################
+      # Package would be ignored #
+      ############################
+      Python recognizes 'commonroad_dc.__pycache__' as an importable package,
+      but it is not listed in the `packages` configuration of setuptools.
+  
+      'commonroad_dc.__pycache__' has been automatically added to the distribution only
+      because it may contain data files, but this behavior is likely to change
+      in future versions of setuptools (and therefore is considered deprecated).
+  
+      Please make sure that 'commonroad_dc.__pycache__' is included as a package by using
+      the `packages` configuration field or the proper discovery methods
+      (for example by using `find_namespace_packages(...)`/`find_namespace:`
+      instead of `find_packages(...)`/`find:`).
+  
+      You can read more about "package discovery" and "data files" on setuptools
+      documentation page.
+  
+  
+  !!
+  
+    check.warn(importable)
+  C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\command\build_py.py:202: SetuptoolsDeprecationWarning:     Installing 'commonroad_dc.boundary' as data is deprecated, please list it in `packages`.
+      !!
+  
+  
+      ############################
+      # Package would be ignored #
+      ############################
+      Python recognizes 'commonroad_dc.boundary' as an importable package,
+      but it is not listed in the `packages` configuration of setuptools.
+  
+      'commonroad_dc.boundary' has been automatically added to the distribution only
+      because it may contain data files, but this behavior is likely to change
+      in future versions of setuptools (and therefore is considered deprecated).
+  
+      Please make sure that 'commonroad_dc.boundary' is included as a package by using
+      the `packages` configuration field or the proper discovery methods
+      (for example by using `find_namespace_packages(...)`/`find_namespace:`
+      instead of `find_packages(...)`/`find:`).
+  
+      You can read more about "package discovery" and "data files" on setuptools
+      documentation page.
+  
+  
+  !!
+  
+    check.warn(importable)
+  C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\command\build_py.py:202: SetuptoolsDeprecationWarning:     Installing 'commonroad_dc.collision' as data is deprecated, please list it in `packages`.
+      !!
+  
+  
+      ############################
+      # Package would be ignored #
+      ############################
+      Python recognizes 'commonroad_dc.collision' as an importable package,
+      but it is not listed in the `packages` configuration of setuptools.
+  
+      'commonroad_dc.collision' has been automatically added to the distribution only
+      because it may contain data files, but this behavior is likely to change
+      in future versions of setuptools (and therefore is considered deprecated).
+  
+      Please make sure that 'commonroad_dc.collision' is included as a package by using
+      the `packages` configuration field or the proper discovery methods
+      (for example by using `find_namespace_packages(...)`/`find_namespace:`
+      instead of `find_packages(...)`/`find:`).
+  
+      You can read more about "package discovery" and "data files" on setuptools
+      documentation page.
+  
+  
+  !!
+  
+    check.warn(importable)
+  C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\command\build_py.py:202: SetuptoolsDeprecationWarning:     Installing 'commonroad_dc.collision.collision_detection' as data is deprecated, please list it in `packages`.
+      !!
+  
+  
+      ############################
+      # Package would be ignored #
+      ############################
+      Python recognizes 'commonroad_dc.collision.collision_detection' as an importable package,
+      but it is not listed in the `packages` configuration of setuptools.
+  
+      'commonroad_dc.collision.collision_detection' has been automatically added to the distribution only
+      because it may contain data files, but this behavior is likely to change
+      in future versions of setuptools (and therefore is considered deprecated).
+  
+      Please make sure that 'commonroad_dc.collision.collision_detection' is included as a package by using
+      the `packages` configuration field or the proper discovery methods
+      (for example by using `find_namespace_packages(...)`/`find_namespace:`
+      instead of `find_packages(...)`/`find:`).
+  
+      You can read more about "package discovery" and "data files" on setuptools
+      documentation page.
+  
+  
+  !!
+  
+    check.warn(importable)
+  C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\command\build_py.py:202: SetuptoolsDeprecationWarning:     Installing 'commonroad_dc.collision.trajectory_queries' as data is deprecated, please list it in `packages`.
+      !!
+  
+  
+      ############################
+      # Package would be ignored #
+      ############################
+      Python recognizes 'commonroad_dc.collision.trajectory_queries' as an importable package,
+      but it is not listed in the `packages` configuration of setuptools.
+  
+      'commonroad_dc.collision.trajectory_queries' has been automatically added to the distribution only
+      because it may contain data files, but this behavior is likely to change
+      in future versions of setuptools (and therefore is considered deprecated).
+  
+      Please make sure that 'commonroad_dc.collision.trajectory_queries' is included as a package by using
+      the `packages` configuration field or the proper discovery methods
+      (for example by using `find_namespace_packages(...)`/`find_namespace:`
+      instead of `find_packages(...)`/`find:`).
+  
+      You can read more about "package discovery" and "data files" on setuptools
+      documentation page.
+  
+  
+  !!
+  
+    check.warn(importable)
+  C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\command\build_py.py:202: SetuptoolsDeprecationWarning:     Installing 'commonroad_dc.collision.visualization' as data is deprecated, please list it in `packages`.
+      !!
+  
+  
+      ############################
+      # Package would be ignored #
+      ############################
+      Python recognizes 'commonroad_dc.collision.visualization' as an importable package,
+      but it is not listed in the `packages` configuration of setuptools.
+  
+      'commonroad_dc.collision.visualization' has been automatically added to the distribution only
+      because it may contain data files, but this behavior is likely to change
+      in future versions of setuptools (and therefore is considered deprecated).
+  
+      Please make sure that 'commonroad_dc.collision.visualization' is included as a package by using
+      the `packages` configuration field or the proper discovery methods
+      (for example by using `find_namespace_packages(...)`/`find_namespace:`
+      instead of `find_packages(...)`/`find:`).
+  
+      You can read more about "package discovery" and "data files" on setuptools
+      documentation page.
+  
+  
+  !!
+  
+    check.warn(importable)
+  C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\command\build_py.py:202: SetuptoolsDeprecationWarning:     Installing 'commonroad_dc.costs' as data is deprecated, please list it in `packages`.
+      !!
+  
+  
+      ############################
+      # Package would be ignored #
+      ############################
+      Python recognizes 'commonroad_dc.costs' as an importable package,
+      but it is not listed in the `packages` configuration of setuptools.
+  
+      'commonroad_dc.costs' has been automatically added to the distribution only
+      because it may contain data files, but this behavior is likely to change
+      in future versions of setuptools (and therefore is considered deprecated).
+  
+      Please make sure that 'commonroad_dc.costs' is included as a package by using
+      the `packages` configuration field or the proper discovery methods
+      (for example by using `find_namespace_packages(...)`/`find_namespace:`
+      instead of `find_packages(...)`/`find:`).
+  
+      You can read more about "package discovery" and "data files" on setuptools
+      documentation page.
+  
+  
+  !!
+  
+    check.warn(importable)
+  C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\command\build_py.py:202: SetuptoolsDeprecationWarning:     Installing 'commonroad_dc.feasibility' as data is deprecated, please list it in `packages`.
+      !!
+  
+  
+      ############################
+      # Package would be ignored #
+      ############################
+      Python recognizes 'commonroad_dc.feasibility' as an importable package,
+      but it is not listed in the `packages` configuration of setuptools.
+  
+      'commonroad_dc.feasibility' has been automatically added to the distribution only
+      because it may contain data files, but this behavior is likely to change
+      in future versions of setuptools (and therefore is considered deprecated).
+  
+      Please make sure that 'commonroad_dc.feasibility' is included as a package by using
+      the `packages` configuration field or the proper discovery methods
+      (for example by using `find_namespace_packages(...)`/`find_namespace:`
+      instead of `find_packages(...)`/`find:`).
+  
+      You can read more about "package discovery" and "data files" on setuptools
+      documentation page.
+  
+  
+  !!
+  
+    check.warn(importable)
+  C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\command\build_py.py:202: SetuptoolsDeprecationWarning:     Installing 'commonroad_dc.geometry' as data is deprecated, please list it in `packages`.
+      !!
+  
+  
+      ############################
+      # Package would be ignored #
+      ############################
+      Python recognizes 'commonroad_dc.geometry' as an importable package,
+      but it is not listed in the `packages` configuration of setuptools.
+  
+      'commonroad_dc.geometry' has been automatically added to the distribution only
+      because it may contain data files, but this behavior is likely to change
+      in future versions of setuptools (and therefore is considered deprecated).
+  
+      Please make sure that 'commonroad_dc.geometry' is included as a package by using
+      the `packages` configuration field or the proper discovery methods
+      (for example by using `find_namespace_packages(...)`/`find_namespace:`
+      instead of `find_packages(...)`/`find:`).
+  
+      You can read more about "package discovery" and "data files" on setuptools
+      documentation page.
+  
+  
+  !!
+  
+    check.warn(importable)
+  creating build\lib.win-amd64-cpython-310\commonroad_dc\__pycache__
+  copying commonroad_dc\__pycache__\__init__.cpython-310.pyc -> build\lib.win-amd64-cpython-310\commonroad_dc\__pycache__
+  copying commonroad_dc\__pycache__\__init__.cpython-39.pyc -> build\lib.win-amd64-cpython-310\commonroad_dc\__pycache__
+  copying commonroad_dc\__pycache__\__version__.cpython-310.pyc -> build\lib.win-amd64-cpython-310\commonroad_dc\__pycache__
+  copying commonroad_dc\__pycache__\__version__.cpython-39.pyc -> build\lib.win-amd64-cpython-310\commonroad_dc\__pycache__
+  creating build\lib.win-amd64-cpython-310\commonroad_dc\boundary
+  copying commonroad_dc\boundary\__init__.py -> build\lib.win-amd64-cpython-310\commonroad_dc\boundary
+  copying commonroad_dc\boundary\boundary.py -> build\lib.win-amd64-cpython-310\commonroad_dc\boundary
+  copying commonroad_dc\boundary\construction.py -> build\lib.win-amd64-cpython-310\commonroad_dc\boundary
+  copying commonroad_dc\boundary\lanelet_bounds.py -> build\lib.win-amd64-cpython-310\commonroad_dc\boundary
+  copying commonroad_dc\boundary\rectangle_builder.py -> build\lib.win-amd64-cpython-310\commonroad_dc\boundary
+  copying commonroad_dc\boundary\scenario_bounds.py -> build\lib.win-amd64-cpython-310\commonroad_dc\boundary
+  copying commonroad_dc\boundary\triangle_builder.py -> build\lib.win-amd64-cpython-310\commonroad_dc\boundary
+  creating build\lib.win-amd64-cpython-310\commonroad_dc\collision
+  copying commonroad_dc\collision\__init__.py -> build\lib.win-amd64-cpython-310\commonroad_dc\collision
+  creating build\lib.win-amd64-cpython-310\commonroad_dc\collision\collision_detection
+  copying commonroad_dc\collision\collision_detection\__init__.py -> build\lib.win-amd64-cpython-310\commonroad_dc\collision\collision_detection
+  copying commonroad_dc\collision\collision_detection\minkowski_sum.py -> build\lib.win-amd64-cpython-310\commonroad_dc\collision\collision_detection
+  copying commonroad_dc\collision\collision_detection\pycrcc_collision_dispatch.py -> build\lib.win-amd64-cpython-310\commonroad_dc\collision\collision_detection
+  copying commonroad_dc\collision\collision_detection\scenario.py -> build\lib.win-amd64-cpython-310\commonroad_dc\collision\collision_detection
+  creating build\lib.win-amd64-cpython-310\commonroad_dc\collision\trajectory_queries
+  copying commonroad_dc\collision\trajectory_queries\trajectory_queries.py -> build\lib.win-amd64-cpython-310\commonroad_dc\collision\trajectory_queries
+  copying commonroad_dc\collision\trajectory_queries\trajectory_queries_specialized.py -> build\lib.win-amd64-cpython-310\commonroad_dc\collision\trajectory_queries
+  creating build\lib.win-amd64-cpython-310\commonroad_dc\collision\visualization
+  copying commonroad_dc\collision\visualization\__init__.py -> build\lib.win-amd64-cpython-310\commonroad_dc\collision\visualization
+  copying commonroad_dc\collision\visualization\drawing.py -> build\lib.win-amd64-cpython-310\commonroad_dc\collision\visualization
+  creating build\lib.win-amd64-cpython-310\commonroad_dc\costs
+  copying commonroad_dc\costs\__init__.py -> build\lib.win-amd64-cpython-310\commonroad_dc\costs
+  copying commonroad_dc\costs\evaluation.py -> build\lib.win-amd64-cpython-310\commonroad_dc\costs
+  copying commonroad_dc\costs\partial_cost_functions.py -> build\lib.win-amd64-cpython-310\commonroad_dc\costs
+  copying commonroad_dc\costs\route_matcher.py -> build\lib.win-amd64-cpython-310\commonroad_dc\costs
+  creating build\lib.win-amd64-cpython-310\commonroad_dc\feasibility
+  copying commonroad_dc\feasibility\__init__.py -> build\lib.win-amd64-cpython-310\commonroad_dc\feasibility
+  copying commonroad_dc\feasibility\feasibility_checker.py -> build\lib.win-amd64-cpython-310\commonroad_dc\feasibility
+  copying commonroad_dc\feasibility\solution_checker.py -> build\lib.win-amd64-cpython-310\commonroad_dc\feasibility
+  copying commonroad_dc\feasibility\vehicle_dynamics.py -> build\lib.win-amd64-cpython-310\commonroad_dc\feasibility
+  creating build\lib.win-amd64-cpython-310\commonroad_dc\geometry
+  copying commonroad_dc\geometry\__init__.py -> build\lib.win-amd64-cpython-310\commonroad_dc\geometry
+  copying commonroad_dc\geometry\geometry.py -> build\lib.win-amd64-cpython-310\commonroad_dc\geometry
+  copying commonroad_dc\geometry\lanelet_ccosy.py -> build\lib.win-amd64-cpython-310\commonroad_dc\geometry
+  copying commonroad_dc\geometry\util.py -> build\lib.win-amd64-cpython-310\commonroad_dc\geometry
+  running build_ext
+  Traceback (most recent call last):
+    File "C:\Users\srini\AppData\Local\Temp\pip-install-a18lw3ju\commonroad-drivability-checker_7115727212d94d53b521bb5c0f08b017\setup.py", line 33, in run
+      out = subprocess.check_output(['cmake', '--version'])
+    File "C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\subprocess.py", line 421, in check_output
+      return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+    File "C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\subprocess.py", line 503, in run
+      with Popen(*popenargs, **kwargs) as process:
+    File "C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\subprocess.py", line 971, in __init__
+      self._execute_child(args, executable, preexec_fn, close_fds,
+    File "C:\Users\srini\AppData\Local\Programs\Python\Python310\lib\subprocess.py", line 1456, in _execute_child
+      hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+  FileNotFoundError: [WinError 2] The system cannot find the file specified
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "<string>", line 2, in <module>
+    File "<pip-setuptools-caller>", line 34, in <module>
+    File "C:\Users\srini\AppData\Local\Temp\pip-install-a18lw3ju\commonroad-drivability-checker_7115727212d94d53b521bb5c0f08b017\setup.py", line 178, in <module>
+      setup(
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\__init__.py", line 87, in setup
+      return distutils.core.setup(**attrs)
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\_distutils\core.py", line 185, in setup
+      return run_commands(dist)
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\_distutils\core.py", line 201, in run_commands
+      dist.run_commands()
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\_distutils\dist.py", line 968, in run_commands
+      self.run_command(cmd)
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\dist.py", line 1217, in run_command
+      super().run_command(command)
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\_distutils\dist.py", line 987, in run_command
+      cmd_obj.run()
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\command\install.py", line 68, in run
+      return orig.install.run(self)
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\_distutils\command\install.py", line 698, in run
+      self.run_command('build')
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\_distutils\cmd.py", line 319, in run_command
+      self.distribution.run_command(command)
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\dist.py", line 1217, in run_command
+      super().run_command(command)
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\_distutils\dist.py", line 987, in run_command
+      cmd_obj.run()
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\_distutils\command\build.py", line 132, in run
+      self.run_command(cmd_name)
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\_distutils\cmd.py", line 319, in run_command
+      self.distribution.run_command(command)
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\dist.py", line 1217, in run_command
+      super().run_command(command)
+    File "C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\lib\site-packages\setuptools\_distutils\dist.py", line 987, in run_command
+      cmd_obj.run()
+    File "C:\Users\srini\AppData\Local\Temp\pip-install-a18lw3ju\commonroad-drivability-checker_7115727212d94d53b521bb5c0f08b017\setup.py", line 35, in run
+      raise RuntimeError("CMake must be installed to build the following extensions: " +
+  RuntimeError: CMake must be installed to build the following extensions: commonroad_dc
+  [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+error: legacy-install-failure
+
+Encountered error while trying to install package.
+
+commonroad-drivability-checker
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for output from the failure.
+
+[notice] A new release of pip is available: 23.0.1 -> 26.3
+[notice] To update, run: C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\Scripts\python.exe -m pip install --upgrade pip
+
+exit=1

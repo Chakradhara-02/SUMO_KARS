@@ -1,0 +1,290 @@
+{
+  "lead_braking_1": {
+    "replans": [
+      {
+        "time": 0.1,
+        "KARS_rules": 65,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 1.1,
+        "KARS_rules": 64,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 2.1,
+        "KARS_rules": 64,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 3.1,
+        "KARS_rules": 63,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 4.1,
+        "KARS_rules": 63,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 5.1,
+        "KARS_rules": 63,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      }
+    ],
+    "n_checkable": 6,
+    "n_binding": 0
+  },
+  "lead_braking_2": {
+    "replans": [
+      {
+        "time": 0.1,
+        "KARS_rules": 65,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 1.1,
+        "KARS_rules": 65,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 2.1,
+        "KARS_rules": 64,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 3.1,
+        "KARS_rules": 64,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 4.1,
+        "KARS_rules": 63,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 5.1,
+        "KARS_rules": 63,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      }
+    ],
+    "n_checkable": 6,
+    "n_binding": 0
+  },
+  "lead_braking_3": {
+    "replans": [
+      {
+        "time": 0.1,
+        "KARS_rules": 64,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 1.1,
+        "KARS_rules": 65,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 2.1,
+        "KARS_rules": 65,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 3.1,
+        "KARS_rules": 64,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 4.1,
+        "KARS_rules": 64,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 5.1,
+        "KARS_rules": 63,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      }
+    ],
+    "n_checkable": 6,
+    "n_binding": 0
+  },
+  "lead_braking_4": {
+    "replans": [
+      {
+        "time": 0.1,
+        "KARS_rules": 64,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 1.1,
+        "KARS_rules": 64,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 2.1,
+        "KARS_rules": 64,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 3.1,
+        "KARS_rules": 64,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 4.1,
+        "KARS_rules": 64,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      },
+      {
+        "time": 5.1,
+        "KARS_rules": 64,
+        "RS_rules": 1,
+        "RS_plan_against_RS": [],
+        "RS_plan_against_KARS": [],
+        "KARS_plan_against_RS": [],
+        "KARS_plan_against_KARS": [],
+        "extra_knowledge_binds": false,
+        "current_frame_view_binds": false
+      }
+    ],
+    "n_checkable": 6,
+    "n_binding": 0
+  }
+}

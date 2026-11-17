@@ -13,6 +13,11 @@ This branch reconstructs the published KARS pipeline in SUMO. It does not reprod
 | Full-route campaigns | Blocked by measured wall time. Pending trials are not failures or successes. Frozen attempt records and commands are available. |
 
 - [Resume ledger and registered protocol](reproduction_20261103/LEDGER.md)
+- [Completion checklist and section closure counts](reproduction_20261103/CHECKLIST_FINAL.md)
+- [Part B checkpoint](reproduction_20261103/partB/CHECKPOINT.md) and [rerun aggregate](../results/aggregate/historical_reruns.json)
+- [Construction stop diagnosis and calibration variants](reproduction_20261103/partA/DIAGNOSIS.md)
+- [Optional communication, pedestrian and checker investigations](reproduction_20261103/partD/INVESTIGATIONS.md)
+- [Missing author information and prepared questions](reproduction_20261103/MISSING_INFORMATION.md)
 - [Historical formula audit](reports/KARS_FORMULA_USAGE.md) and [historical limits](reports/KARS_REPRODUCTION_LIMITATIONS.md)
 - [End-to-end follow-up, timings and PowerShell commands](reproduction_20261103/stage5/FOLLOWUP.md)
 - [Runtime equivalence, continuous verification and route checkpoint](reproduction_20261103/stage5/RUNTIME_VALIDATION.md)
@@ -34,7 +39,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r docs/reproduction_20261103/stage6/requirements-pinned.txt
 .\.venv\Scripts\python.exe tools/reproduce.py --smoke
 .\.venv\Scripts\python.exe -m pytest -q
-node --test tests/*.test.mjs
+node --test (Get-ChildItem -LiteralPath tests -Filter '*.test.mjs').FullName
 ```
 
 ```powershell
@@ -46,3 +51,16 @@ python tools/reproduce.py --full --campaign reference15
 Reduced requests five trials per cell and full requests fifteen. Scientific failures remain in rate denominators. Wall-censored runs, worker errors and pending slots are separate. Reusing an ID requires identical source and trial specification. The original `reference5` campaign is frozen at the commit recorded in its protocol. Corrected specifications use a fresh campaign ID. The entry point supports `--conditions`, `--workers` and `--timeout`. Only initial rows from the portable, source-hashed snapshot are used. Subsequent background motion is IDM/MOBIL.
 
 See [city instructions](../START_HERE.md) for the browser demo.
+
+The optional conservative checker, infrastructure channel and fallback reconstruction are explicit sensitivities. Perfect infrastructure observation, the legacy checker and the braking fallback remain the primary configuration. Their settings can be supplied to a labeled trial through a JSON file.
+
+```powershell
+New-Item -ItemType Directory -Force -Path outputs | Out-Null
+@{segment_checker='conservative'} | ConvertTo-Json | Set-Content outputs/conservative_checker.json
+python tools/campaigns/one_trial.py static_30 --window 0.2 --campaign my_checker_trial --overrides outputs/conservative_checker.json
+python tools/campaigns/checklist_diagnostics.py nominal --campaign my_nominal_trial --workers 1
+python tools/campaigns/checklist_diagnostics.py lead_binding --campaign my_lead_trial --workers 1
+python tools/campaigns/checklist_diagnostics.py native --campaign my_native_trial --workers 1
+```
+
+Existing campaign IDs resume only their matching recorded specification and source. The scenario diagnostics preserve their short-window scope.

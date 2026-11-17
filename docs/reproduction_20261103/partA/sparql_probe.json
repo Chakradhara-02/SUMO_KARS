@@ -1,0 +1,25 @@
+{
+  "command": [
+    "tools/probes/sparql_entity_probe.py"
+  ],
+  "seed": 10000,
+  "commit": "e2cb6fddc7aa6a5678d679a997177f96f8b55a3e",
+  "source": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\results\\raw\\runtime_representative\\construction_ngsim_small\\KARS\\10000\\knowledge.trig",
+  "timings_s": {
+    "original": [
+      0.10925879998831078,
+      0.12723339995136485,
+      0.11453249998157844
+    ],
+    "bound_entity": [
+      0.15912850003223866,
+      0.15274240000871941,
+      0.18443890003254637
+    ]
+  },
+  "median_s": {
+    "original": 0.11453249998157844,
+    "bound_entity": 0.15912850003223866
+  },
+  "canonical_equivalence": true
+}

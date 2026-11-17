@@ -1,0 +1,292 @@
+Collecting frenetix-motion-planner==2024.1.1
+  Using cached frenetix_motion_planner-2024.1.1-py3-none-any.whl (774 kB)
+Collecting matplotlib<4.0.0,>=3.8.1
+  Using cached matplotlib-3.10.9-cp310-cp310-win_amd64.whl (8.2 MB)
+Collecting imageio<3.0.0,>=2.31.2
+  Using cached imageio-2.38.0-py3-none-any.whl (328 kB)
+Collecting onnxruntime<2.0.0,>=1.16.3
+  Downloading onnxruntime-1.23.2-cp310-cp310-win_amd64.whl (13.5 MB)
+     ---------------------------------------- 13.5/13.5 MB 4.2 MB/s eta 0:00:00
+Collecting omegaconf<3.0.0,>=2.1.1
+  Downloading omegaconf-2.4.0-py3-none-any.whl (254 kB)
+     -------------------------------------- 254.2/254.2 kB 5.2 MB/s eta 0:00:00
+Collecting commonroad-drivability-checker<2024.0,>=2023.1
+  Downloading commonroad-drivability-checker-2023.1.tar.gz (633 kB)
+     -------------------------------------- 633.7/633.7 kB 2.1 MB/s eta 0:00:00
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting frenetix-occlusion>=2024.1.2
+  Downloading frenetix_occlusion-2024.1.3-py3-none-any.whl (61 kB)
+     ---------------------------------------- 61.2/61.2 kB 3.2 MB/s eta 0:00:00
+Collecting commonroad-vehicle-models<4.0.0,>=3.0.2
+  Downloading commonroad_vehicle_models-3.0.2-py3-none-any.whl (44 kB)
+     ---------------------------------------- 44.4/44.4 kB ? eta 0:00:00
+Collecting scipy<2.0.0,>=1.9.3
+  Using cached scipy-1.15.3-cp310-cp310-win_amd64.whl (41.3 MB)
+Collecting wale-net>=3.0.3
+  Downloading wale_net-3.0.3-py3-none-any.whl (1.8 MB)
+     ---------------------------------------- 1.8/1.8 MB 1.2 MB/s eta 0:00:00
+Collecting pygeos<0.15,>=0.14
+  Downloading pygeos-0.14-cp310-cp310-win_amd64.whl (1.4 MB)
+     ---------------------------------------- 1.4/1.4 MB 1.1 MB/s eta 0:00:00
+Collecting frenetix==0.1.3
+  Using cached frenetix-0.1.3.tar.gz (80 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: still running...
+  Installing backend dependencies: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting commonroad-io==2023.2
+  Downloading commonroad_io-2023.2-py3-none-any.whl (3.8 MB)
+     ---------------------------------------- 3.8/3.8 MB 1.4 MB/s eta 0:00:00
+Collecting triangle>=20200424
+  Using cached triangle-20250106-cp310-cp310-win_amd64.whl (1.4 MB)
+Collecting numpy<2.0.0,>=1.24.2
+  Downloading numpy-1.26.4-cp310-cp310-win_amd64.whl (15.8 MB)
+     ---------------------------------------- 15.8/15.8 MB 2.3 MB/s eta 0:00:00
+Collecting wheel<0.39.0,>=0.38.4
+  Downloading wheel-0.38.4-py3-none-any.whl (36 kB)
+Collecting psutil>=5.9.6
+  Downloading psutil-7.2.2-cp37-abi3-win_amd64.whl (137 kB)
+     -------------------------------------- 137.7/137.7 kB 2.7 MB/s eta 0:00:00
+Collecting shapely<3.0.0,>=2.0.2
+  Using cached shapely-2.1.2-cp310-cp310-win_amd64.whl (1.7 MB)
+Collecting pandas<3.0.0,>=2.0.3
+  Using cached pandas-2.3.3-cp310-cp310-win_amd64.whl (11.3 MB)
+Collecting commonroad-route-planner<2023.0,>=2022.3
+  Using cached commonroad_route_planner-2022.3-py3-none-any.whl (23 kB)
+Collecting methodtools<0.5.0,>=0.4.7
+  Using cached methodtools-0.4.7-py2.py3-none-any.whl (4.0 kB)
+Collecting rtree>=0.8.3
+  Downloading rtree-1.4.1-py3-none-win_amd64.whl (389 kB)
+     -------------------------------------- 389.4/389.4 kB 2.2 MB/s eta 0:00:00
+Collecting lxml>=4.2.2
+  Downloading lxml-6.1.3-cp310-cp310-win_amd64.whl (4.0 MB)
+     ---------------------------------------- 4.0/4.0 MB 3.7 MB/s eta 0:00:00
+Collecting protobuf==3.20.1
+  Downloading protobuf-3.20.1-cp310-cp310-win_amd64.whl (903 kB)
+     -------------------------------------- 903.8/903.8 kB 3.2 MB/s eta 0:00:00
+Collecting iso3166>=1.0.1
+  Downloading iso3166-3.0.0-py3-none-any.whl (8.9 kB)
+Collecting Pillow>=7.0.0
+  Downloading pillow-12.3.0-cp310-cp310-win_amd64.whl (7.2 MB)
+     ---------------------------------------- 7.2/7.2 MB 4.6 MB/s eta 0:00:00
+Collecting tqdm>=4.64
+  Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+     ---------------------------------------- 80.2/80.2 kB 4.7 MB/s eta 0:00:00
+Collecting networkx>=2.2
+  Using cached networkx-3.4.2-py3-none-any.whl (1.7 MB)
+Collecting polygon3>=3.0.8
+  Downloading Polygon3-3.0.9.1.tar.gz (39 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: setuptools>=62.1.0 in c:\users\srini\downloads\traffic\sumo_project\sumo_project\sumo_kars final version\outputs\frenetix_env\lib\site-packages (from commonroad-drivability-checker<2024.0,>=2023.1->frenetix-motion-planner==2024.1.1) (65.5.0)
+Collecting cycler>=0.10
+  Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Collecting pyparsing>=3
+  Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+     -------------------------------------- 126.4/126.4 kB 3.7 MB/s eta 0:00:00
+Collecting contourpy>=1.0.1
+  Using cached contourpy-1.3.2-cp310-cp310-win_amd64.whl (221 kB)
+Collecting fonttools>=4.22.0
+  Downloading fonttools-4.65.0-cp310-cp310-win_amd64.whl (1.6 MB)
+     ---------------------------------------- 1.6/1.6 MB 4.2 MB/s eta 0:00:00
+Collecting packaging>=20.0
+  Using cached packaging-26.3-py3-none-any.whl (129 kB)
+Collecting python-dateutil>=2.7
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+     ---------------------------------------- 94.7/94.7 kB ? eta 0:00:00
+Collecting kiwisolver>=1.3.1
+  Downloading kiwisolver-1.5.1-cp310-cp310-win_amd64.whl (70 kB)
+     ---------------------------------------- 70.6/70.6 kB ? eta 0:00:00
+Collecting wirerope>=0.4.7
+  Downloading wirerope-1.0.0-py2.py3-none-any.whl (9.2 kB)
+Collecting PyYAML>=5.1.0
+  Using cached pyyaml-6.0.3-cp310-cp310-win_amd64.whl (158 kB)
+Collecting coloredlogs
+  Downloading coloredlogs-15.0.1-py2.py3-none-any.whl (46 kB)
+     ---------------------------------------- 46.0/46.0 kB 2.4 MB/s eta 0:00:00
+Collecting sympy
+  Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+     ---------------------------------------- 6.3/6.3 MB 1.8 MB/s eta 0:00:00
+Collecting flatbuffers
+  Using cached flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+Collecting pytz>=2020.1
+  Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+     -------------------------------------- 506.3/506.3 kB 2.7 MB/s eta 0:00:00
+Collecting tzdata>=2022.7
+  Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+     -------------------------------------- 348.2/348.2 kB 3.1 MB/s eta 0:00:00
+Collecting progressbar2
+  Downloading progressbar2-4.7.0-py3-none-any.whl (151 kB)
+     -------------------------------------- 151.0/151.0 kB 4.5 MB/s eta 0:00:00
+Collecting opencv-python
+  Downloading opencv_python-5.0.0.93-cp37-abi3-win_amd64.whl (44.0 MB)
+     ---------------------------------------- 44.0/44.0 MB 7.4 MB/s eta 0:00:00
+Collecting joblib
+  Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+     -------------------------------------- 306.1/306.1 kB 9.5 MB/s eta 0:00:00
+Collecting tensorboard>=2.0.0
+  Downloading tensorboard-2.21.0-py3-none-any.whl (5.5 MB)
+     ---------------------------------------- 5.5/5.5 MB 7.5 MB/s eta 0:00:00
+Collecting torch>=1.4.0
+  Downloading torch-2.14.1-cp310-cp310-win_amd64.whl (124.1 MB)
+     -------------------------------------- 124.1/124.1 MB 5.5 MB/s eta 0:00:00
+Collecting pkbar
+  Downloading pkbar-0.5-py3-none-any.whl (9.2 kB)
+Collecting names
+  Downloading names-0.3.0.tar.gz (789 kB)
+     -------------------------------------- 789.1/789.1 kB 7.1 MB/s eta 0:00:00
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting gitpython
+  Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+     -------------------------------------- 231.5/231.5 kB 6.9 MB/s eta 0:00:00
+Collecting IPython
+  Downloading ipython-8.39.0-py3-none-any.whl (831 kB)
+     -------------------------------------- 831.8/831.8 kB 8.7 MB/s eta 0:00:00
+Collecting bayesian-optimization
+  Downloading bayesian_optimization-3.4.0-py3-none-any.whl (37 kB)
+Collecting six>=1.6
+  Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Collecting grpcio<2.0,>=1.74.0
+  Downloading grpcio-1.85.1-cp310-cp310-win_amd64.whl (5.6 MB)
+     ---------------------------------------- 5.6/5.6 MB 9.2 MB/s eta 0:00:00
+Collecting tensorboard-data-server<0.8.0,>=0.7.0
+  Using cached tensorboard_data_server-0.7.2-py3-none-any.whl (2.4 kB)
+Collecting werkzeug>=1.0.1
+  Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+     -------------------------------------- 228.7/228.7 kB 7.0 MB/s eta 0:00:00
+Collecting tensorboard>=2.0.0
+  Using cached tensorboard-2.20.0-py3-none-any.whl (5.5 MB)
+Collecting markdown>=2.6.8
+  Downloading markdown-3.10.3-py3-none-any.whl (110 kB)
+     -------------------------------------- 110.8/110.8 kB 6.3 MB/s eta 0:00:00
+Collecting absl-py>=0.4
+  Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+     -------------------------------------- 137.7/137.7 kB 8.5 MB/s eta 0:00:00
+Collecting jinja2
+  Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Collecting typing-extensions>=4.10.0
+  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting fsspec>=0.8.5
+  Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+     ------------------------------------- 221.7/221.7 kB 13.2 MB/s eta 0:00:00
+Collecting filelock
+  Downloading filelock-4.1.0-py3-none-any.whl (133 kB)
+     ---------------------------------------- 133.0/133.0 kB ? eta 0:00:00
+Collecting setuptools>=62.1.0
+  Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Collecting mpmath<1.4,>=1.1.0
+  Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+     ------------------------------------- 536.2/536.2 kB 11.4 MB/s eta 0:00:00
+Collecting colorama
+  Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Collecting scikit-learn>=1.0.0
+  Using cached scikit_learn-1.7.2-cp310-cp310-win_amd64.whl (8.9 MB)
+Collecting humanfriendly>=9.1
+  Downloading humanfriendly-10.0-py2.py3-none-any.whl (86 kB)
+     ---------------------------------------- 86.8/86.8 kB 4.8 MB/s eta 0:00:00
+Collecting gitdb<5,>=4.0.1
+  Using cached gitdb-4.0.12-py3-none-any.whl (62 kB)
+Collecting exceptiongroup
+  Using cached exceptiongroup-1.3.1-py3-none-any.whl (16 kB)
+Collecting stack_data
+  Downloading stack_data-0.6.3-py3-none-any.whl (24 kB)
+Collecting jedi>=0.16
+  Downloading jedi-0.20.1-py2.py3-none-any.whl (4.9 MB)
+     ---------------------------------------- 4.9/4.9 MB 8.9 MB/s eta 0:00:00
+Collecting traitlets>=5.13.0
+  Downloading traitlets-5.16.1-py3-none-any.whl (86 kB)
+     ---------------------------------------- 86.2/86.2 kB 4.7 MB/s eta 0:00:00
+Collecting prompt_toolkit<3.1.0,>=3.0.41
+  Downloading prompt_toolkit-3.0.53-py3-none-any.whl (392 kB)
+     -------------------------------------- 392.3/392.3 kB 8.1 MB/s eta 0:00:00
+Collecting matplotlib-inline
+  Downloading matplotlib_inline-0.2.2-py3-none-any.whl (9.5 kB)
+Collecting decorator
+  Downloading decorator-5.3.1-py3-none-any.whl (10 kB)
+Collecting pygments>=2.4.0
+  Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+     ---------------------------------------- 1.3/1.3 MB 4.2 MB/s eta 0:00:00
+Collecting cloudpickle>=3.0
+  Downloading cloudpickle-3.1.2-py3-none-any.whl (22 kB)
+Collecting opencv-python
+  Downloading opencv_python-4.14.0.94-cp37-abi3-win_amd64.whl (41.2 MB)
+     ---------------------------------------- 41.2/41.2 MB 7.5 MB/s eta 0:00:00
+  Using cached opencv_python-4.13.0.92-cp37-abi3-win_amd64.whl (40.2 MB)
+  Downloading opencv_python-4.13.0.90-cp37-abi3-win_amd64.whl (40.2 MB)
+     ---------------------------------------- 40.2/40.2 MB 4.6 MB/s eta 0:00:00
+  Downloading opencv_python-4.12.0.88-cp37-abi3-win_amd64.whl (39.0 MB)
+     ---------------------------------------- 39.0/39.0 MB 8.1 MB/s eta 0:00:00
+  Downloading opencv_python-4.11.0.86-cp37-abi3-win_amd64.whl (39.5 MB)
+     ---------------------------------------- 39.5/39.5 MB 7.8 MB/s eta 0:00:00
+Collecting python-utils>=4.1.4
+  Downloading python_utils-4.2.0-py3-none-any.whl (51 kB)
+     ---------------------------------------- 51.6/51.6 kB ? eta 0:00:00
+Collecting smmap<6,>=3.0.1
+  Using cached smmap-5.0.3-py3-none-any.whl (24 kB)
+Collecting pyreadline3
+  Downloading pyreadline3-3.5.6-py3-none-any.whl (85 kB)
+     ---------------------------------------- 85.2/85.2 kB ? eta 0:00:00
+Collecting parso<0.9.0,>=0.8.7
+  Downloading parso-0.8.7-py2.py3-none-any.whl (107 kB)
+     ---------------------------------------- 107.0/107.0 kB ? eta 0:00:00
+Collecting wcwidth>=0.1.4
+  Downloading wcwidth-0.9.4-cp310-abi3-win_amd64.whl (597 kB)
+     -------------------------------------- 597.8/597.8 kB 6.3 MB/s eta 0:00:00
+Collecting threadpoolctl>=3.1.0
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Collecting markupsafe>=2.1.1
+  Downloading markupsafe-3.0.4-cp310-cp310-win_amd64.whl (14 kB)
+Collecting executing>=1.2.0
+  Downloading executing-2.3.0-py3-none-any.whl (29 kB)
+Collecting pure-eval
+  Downloading pure_eval-0.2.4-py3-none-any.whl (11 kB)
+Collecting asttokens>=2.1.0
+  Downloading asttokens-3.0.2-py3-none-any.whl (28 kB)
+Building wheels for collected packages: frenetix
+  Building wheel for frenetix (pyproject.toml): started
+  Building wheel for frenetix (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  Building wheel for frenetix (pyproject.toml) did not run successfully.
+  exit code: 1
+  
+  [21 lines of output]
+  *** scikit-build-core 0.6.1 using CMake 4.4.4 (wheel)
+  *** Configuring CMake...
+  2026-11-06 11:32:22,545 - scikit_build_core - WARNING - Can't find a Python library, got libdir=None, ldlibrary=None, multiarch=None, masd=None
+  loading initial cache file build\cp310-cp310-win_amd64\CMakeInit.txt
+  -- Building for: Visual Studio 18 2026
+  -- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.
+  -- The CXX compiler identification is MSVC 19.51.36252.0
+  -- The Fortran compiler identification is unknown
+  -- Detecting CXX compiler ABI info
+  -- Detecting CXX compiler ABI info - done
+  -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe - skipped
+  -- Detecting CXX compile features
+  -- Detecting CXX compile features - done
+  CMake Error at CMakeLists.txt:23 (project):
+    No CMAKE_Fortran_COMPILER could be found.
+  
+  
+  
+  -- Configuring incomplete, errors occurred!
+  
+  *** CMake configuration failed
+  [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for frenetix
+Failed to build frenetix
+ERROR: Could not build wheels for frenetix, which is required to install pyproject.toml-based projects
+
+[notice] A new release of pip is available: 23.0.1 -> 26.3
+[notice] To update, run: C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\Scripts\python.exe -m pip install --upgrade pip
+
+exit=1

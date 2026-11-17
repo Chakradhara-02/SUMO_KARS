@@ -1,0 +1,74 @@
+{
+  "command": [
+    "tools/reports/construction_diagnosis.py"
+  ],
+  "commit": "7202b8783da0a6b68d613ba25fdbc539a16944f6",
+  "seed": 10000,
+  "at_4p1": {
+    "distance_to_first_m": 0.554664014165354,
+    "minimum_braking_distance_m": 1.1246042345742766,
+    "max_braking_entry_time_s": 0.2160421490780149,
+    "minimum_right_escape_time_s": 1.322313345977744,
+    "minimum_left_escape_time_lower_bound_s": 1.8042579174131919
+  },
+  "at_4p0": {
+    "commanded_y_delta": -0.18777551892526212,
+    "observed_y_delta": 0.0,
+    "commanded_speed": 1.4255511049915923,
+    "observed_next_speed": 3.011528511106719,
+    "sumo_flags": {
+      "speed_mode": 31,
+      "lane_change_mode": 512,
+      "lateral_speed": 0.0,
+      "lateral_position_in_lane": -1.1742577452214011,
+      "max_speed_lat": 3.0,
+      "lateral_alignment": "center",
+      "left_state": [
+        [
+          "right",
+          "strategic",
+          "TraCI",
+          "urgent",
+          "blocked by right leader",
+          "blocked by right follower",
+          "overlapping"
+        ],
+        [
+          "right",
+          "strategic",
+          "TraCI",
+          "urgent",
+          "blocked by right leader",
+          "blocked by right follower",
+          "overlapping"
+        ]
+      ],
+      "right_state": [
+        [
+          "right",
+          "strategic",
+          "TraCI",
+          "urgent",
+          "blocked by right leader",
+          "blocked by right follower",
+          "overlapping"
+        ],
+        [
+          "right",
+          "strategic",
+          "TraCI",
+          "urgent",
+          "blocked by right leader",
+          "blocked by right follower",
+          "overlapping"
+        ]
+      ],
+      "lcAccelLat": "2.00",
+      "lcMaxSpeedLatStanding": "3.00",
+      "lcMaxSpeedLatFactor": "1.00"
+    }
+  },
+  "sumo_ego_comfortable_decel_mps2": 2.0,
+  "planner_ax_lower_mps2": -4.0,
+  "alternative_higher_dp_cost": true
+}

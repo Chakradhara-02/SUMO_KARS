@@ -1,0 +1,103 @@
+{
+  "rows": [
+    {
+      "split": "calibration",
+      "variant": "default",
+      "attempt": "construction_variants",
+      "status": "FAILED",
+      "simulated_seconds": 86.0,
+      "raw_lane_boundary_crossings": 1,
+      "work_areas_cleared": 0,
+      "arrived": false,
+      "collision_events": 818,
+      "wall_seconds": 341.4597680000006,
+      "previous_maneuver_commands": 0
+    },
+    {
+      "split": "calibration",
+      "variant": "horizon60",
+      "attempt": "construction_variants",
+      "status": "CENSORED",
+      "simulated_seconds": 53.0
+    },
+    {
+      "split": "calibration",
+      "variant": "extra_inflation0p25",
+      "attempt": "construction_variants",
+      "status": "FAILED",
+      "simulated_seconds": 86.0,
+      "raw_lane_boundary_crossings": 1,
+      "work_areas_cleared": 0,
+      "arrived": false,
+      "collision_events": 818,
+      "wall_seconds": 343.0474422000116,
+      "previous_maneuver_commands": 0
+    },
+    {
+      "split": "calibration",
+      "variant": "lateral_ay1p5",
+      "attempt": "construction_variants",
+      "status": "FAILED",
+      "simulated_seconds": 86.0,
+      "raw_lane_boundary_crossings": 0,
+      "work_areas_cleared": 0,
+      "arrived": false,
+      "collision_events": 821,
+      "wall_seconds": 296.4357896000147,
+      "previous_maneuver_commands": 0
+    },
+    {
+      "split": "calibration",
+      "variant": "safe_previous_maneuver",
+      "attempt": "construction_variants",
+      "status": "FAILED",
+      "simulated_seconds": 86.0,
+      "raw_lane_boundary_crossings": 1,
+      "work_areas_cleared": 0,
+      "arrived": false,
+      "collision_events": 818,
+      "wall_seconds": 299.8608401999809,
+      "previous_maneuver_commands": 2
+    },
+    {
+      "split": "calibration",
+      "variant": "horizon60",
+      "attempt": "construction_variants_wall_retry",
+      "status": "FAILED",
+      "simulated_seconds": 86.0,
+      "raw_lane_boundary_crossings": 3,
+      "work_areas_cleared": 0,
+      "arrived": false,
+      "collision_events": 0,
+      "wall_seconds": 2641.759331199981,
+      "previous_maneuver_commands": 0
+    },
+    {
+      "split": "evaluation",
+      "variant": "default",
+      "attempt": "construction_variants",
+      "status": "FAILED",
+      "simulated_seconds": 86.0,
+      "raw_lane_boundary_crossings": 1,
+      "work_areas_cleared": 0,
+      "arrived": false,
+      "collision_events": 812,
+      "wall_seconds": 161.02638429997023,
+      "previous_maneuver_commands": 0
+    },
+    {
+      "split": "evaluation",
+      "variant": "horizon60",
+      "attempt": "construction_variants",
+      "status": "FAILED",
+      "simulated_seconds": 86.0,
+      "raw_lane_boundary_crossings": 0,
+      "work_areas_cleared": 0,
+      "arrived": false,
+      "collision_events": 0,
+      "wall_seconds": 1254.6840578999836,
+      "previous_maneuver_commands": 0
+    }
+  ],
+  "scope": "Area-clearance audit is descriptive and does not change the registered calibration selection. The historical two_lane_changes field means at least two raw lane-boundary crossings."
+}

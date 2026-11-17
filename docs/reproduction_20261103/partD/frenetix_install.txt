@@ -1,0 +1,9 @@
+Collecting frenetix-motion-planner==2024.1.1
+  Downloading frenetix_motion_planner-2024.1.1-py3-none-any.whl (774 kB)
+     ------------------------------------ 774.4/774.4 kB 775.8 kB/s eta 0:00:00
+ERROR: Could not find a version that satisfies the requirement commonroad-drivability-checker<2024.0,>=2023.1 (from frenetix-motion-planner) (from versions: none)
+ERROR: No matching distribution found for commonroad-drivability-checker<2024.0,>=2023.1
+
+[notice] A new release of pip is available: 23.0.1 -> 26.3
+[notice] To update, run: C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\outputs\frenetix_env\Scripts\python.exe -m pip install --upgrade pip
+exit=1

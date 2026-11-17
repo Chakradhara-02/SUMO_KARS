@@ -1,0 +1,432 @@
+{
+  "command": [
+    "tools/reports/checklist_extensions.py"
+  ],
+  "commit": "7202b8783da0a6b68d613ba25fdbc539a16944f6",
+  "channel": [
+    {
+      "condition": "red_to_green_3",
+      "seed": 13000,
+      "max_paired_speed_delta_mps": 0.0,
+      "messages_sent": 29,
+      "messages_lost": 1,
+      "messages_received": 28,
+      "max_used_packet_age_s": 0.5,
+      "source_commits": [
+        "e2cb6fddc7aa6a5678d679a997177f96f8b55a3e",
+        "e2cb6fddc7aa6a5678d679a997177f96f8b55a3e"
+      ],
+      "perfect_metrics": {
+        "scenario": "dynamic",
+        "algorithm": "research",
+        "seed": 13000,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 5.1965588048435185,
+        "acceleration_rms": 1.551129746710803,
+        "max_jerk": 34.87104312005813,
+        "final_time": 6.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 60,
+        "minimum_clearance": 0.9449833218240301,
+        "planning_time_ms": [
+          12587.80290017603,
+          12873.270600044634,
+          12443.838199891616,
+          10380.60549995862,
+          11368.91989997821,
+          11670.160799985752
+        ],
+        "controller_fallback_count": 0,
+        "sumo_intervention_count": null,
+        "sumo_intervention_proxy_count": 0,
+        "sumo_intervention_measurement": "Tracking-deviation proxy only; SUMO does not expose an authoritative intervention counter",
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0,
+        "sumo_forward_acceleration_rms": 1.5381493532637205,
+        "sumo_forward_max_jerk": 34.87104312005819,
+        "comfort_metric_scope": "road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately"
+      },
+      "nominal_metrics": {
+        "scenario": "dynamic",
+        "algorithm": "research",
+        "seed": 13000,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 5.1965588048435185,
+        "acceleration_rms": 1.551129746710803,
+        "max_jerk": 34.87104312005813,
+        "final_time": 6.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 60,
+        "minimum_clearance": 0.9449833218240301,
+        "planning_time_ms": [
+          12483.257900050376,
+          11911.577799997758,
+          11710.293200041633,
+          10450.54199983133,
+          11878.926999983378,
+          12440.272300038487
+        ],
+        "controller_fallback_count": 0,
+        "sumo_intervention_count": null,
+        "sumo_intervention_proxy_count": 0,
+        "sumo_intervention_measurement": "Tracking-deviation proxy only; SUMO does not expose an authoritative intervention counter",
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0,
+        "sumo_forward_acceleration_rms": 1.5381493532637205,
+        "sumo_forward_max_jerk": 34.87104312005819,
+        "comfort_metric_scope": "road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately"
+      }
+    },
+    {
+      "condition": "green_to_red_3",
+      "seed": 13000,
+      "max_paired_speed_delta_mps": 0.0,
+      "messages_sent": 29,
+      "messages_lost": 1,
+      "messages_received": 28,
+      "max_used_packet_age_s": 0.5,
+      "source_commits": [
+        "e2cb6fddc7aa6a5678d679a997177f96f8b55a3e",
+        "e2cb6fddc7aa6a5678d679a997177f96f8b55a3e"
+      ],
+      "perfect_metrics": {
+        "scenario": "dynamic",
+        "algorithm": "research",
+        "seed": 13000,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 5.196234243788725,
+        "acceleration_rms": 1.4696832954060617,
+        "max_jerk": 34.841087060039904,
+        "final_time": 6.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 60,
+        "minimum_clearance": 0.9449833218240301,
+        "planning_time_ms": [
+          13084.39889998408,
+          15195.292400021572,
+          11755.909300060011,
+          12462.72560005309,
+          12469.853500078898,
+          11939.593099872582
+        ],
+        "controller_fallback_count": 0,
+        "sumo_intervention_count": null,
+        "sumo_intervention_proxy_count": 0,
+        "sumo_intervention_measurement": "Tracking-deviation proxy only; SUMO does not expose an authoritative intervention counter",
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0,
+        "sumo_forward_acceleration_rms": 1.457384474203369,
+        "sumo_forward_max_jerk": 34.84108706003987,
+        "comfort_metric_scope": "road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately"
+      },
+      "nominal_metrics": {
+        "scenario": "dynamic",
+        "algorithm": "research",
+        "seed": 13000,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 5.196234243788725,
+        "acceleration_rms": 1.4696832954060617,
+        "max_jerk": 34.841087060039904,
+        "final_time": 6.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 60,
+        "minimum_clearance": 0.9449833218240301,
+        "planning_time_ms": [
+          15661.602300067898,
+          11547.780000022613,
+          11789.72529998282,
+          12310.985899996012,
+          12592.232599970885,
+          10919.255300075747
+        ],
+        "controller_fallback_count": 0,
+        "sumo_intervention_count": null,
+        "sumo_intervention_proxy_count": 0,
+        "sumo_intervention_measurement": "Tracking-deviation proxy only; SUMO does not expose an authoritative intervention counter",
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0,
+        "sumo_forward_acceleration_rms": 1.457384474203369,
+        "sumo_forward_max_jerk": 34.84108706003987,
+        "comfort_metric_scope": "road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately"
+      }
+    },
+    {
+      "condition": "lead_braking_1",
+      "seed": 13000,
+      "max_paired_speed_delta_mps": 0.0,
+      "messages_sent": 57,
+      "messages_lost": 3,
+      "messages_received": 55,
+      "max_used_packet_age_s": 0.5,
+      "source_commits": [
+        "e2cb6fddc7aa6a5678d679a997177f96f8b55a3e",
+        "e2cb6fddc7aa6a5678d679a997177f96f8b55a3e"
+      ],
+      "perfect_metrics": {
+        "scenario": "dynamic",
+        "algorithm": "research",
+        "seed": 13000,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 5.1969698133849915,
+        "acceleration_rms": 1.5269134477621507,
+        "max_jerk": 34.315361219155676,
+        "final_time": 6.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 60,
+        "minimum_clearance": 0.9449833218240301,
+        "planning_time_ms": [
+          11919.293900078628,
+          9971.11819993006,
+          11300.905099953525,
+          9772.318200091831,
+          10734.356299974024,
+          10971.5850999346
+        ],
+        "controller_fallback_count": 0,
+        "sumo_intervention_count": null,
+        "sumo_intervention_proxy_count": 0,
+        "sumo_intervention_measurement": "Tracking-deviation proxy only; SUMO does not expose an authoritative intervention counter",
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0,
+        "sumo_forward_acceleration_rms": 1.5141357047309036,
+        "sumo_forward_max_jerk": 34.31536121915566,
+        "comfort_metric_scope": "road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately"
+      },
+      "nominal_metrics": {
+        "scenario": "dynamic",
+        "algorithm": "research",
+        "seed": 13000,
+        "arrived": 0,
+        "collision_events": 0,
+        "success": 0,
+        "compliant_success": 0,
+        "rule_violations": 0,
+        "planner_feasible_fraction": 1.0,
+        "controller_intervention_samples": 0,
+        "execution_deviation_samples": 0,
+        "average_speed": 5.1969698133849915,
+        "acceleration_rms": 1.5269134477621507,
+        "max_jerk": 34.315361219155676,
+        "final_time": 6.0,
+        "end_reason": "duration_limit",
+        "synthetic_alternative": true,
+        "exact_paper_reproduction": false,
+        "sumo_safety_enabled": true,
+        "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+        "background_model_commands": 60,
+        "minimum_clearance": 0.9449833218240301,
+        "planning_time_ms": [
+          11685.86809997214,
+          10298.611700010952,
+          10128.13410005765,
+          11177.627200027928,
+          9919.96259993175,
+          8861.415200051852
+        ],
+        "controller_fallback_count": 0,
+        "sumo_intervention_count": null,
+        "sumo_intervention_proxy_count": 0,
+        "sumo_intervention_measurement": "Tracking-deviation proxy only; SUMO does not expose an authoritative intervention counter",
+        "ngsim_derived": true,
+        "infrastructure_relaxation_would_trigger_count": 0,
+        "collision_free_arrival": 0,
+        "sumo_forward_acceleration_rms": 1.5141357047309036,
+        "sumo_forward_max_jerk": 34.31536121915566,
+        "comfort_metric_scope": "road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately"
+      }
+    }
+  ],
+  "native_pedestrian": {
+    "seed": 13000,
+    "status": "DONE",
+    "source_commit": "e2cb6fddc7aa6a5678d679a997177f96f8b55a3e",
+    "native_observation_samples": 80,
+    "maximum_people": 1,
+    "protected_pedestrian_restrictions": 8,
+    "stand_in_used": false,
+    "metrics": {
+      "scenario": "static",
+      "algorithm": "research",
+      "seed": 13000,
+      "arrived": 0,
+      "collision_events": 0,
+      "success": 0,
+      "compliant_success": 0,
+      "rule_violations": 0,
+      "planner_feasible_fraction": 1.0,
+      "controller_intervention_samples": 0,
+      "execution_deviation_samples": 0,
+      "average_speed": 2.376424550179544,
+      "acceleration_rms": 1.5608588721541663,
+      "max_jerk": 34.994492781886,
+      "final_time": 8.0,
+      "end_reason": "duration_limit",
+      "synthetic_alternative": true,
+      "exact_paper_reproduction": false,
+      "sumo_safety_enabled": true,
+      "compliance_scope": "speed caps, scheduled stop regions, straight-road boundary, solid markings, construction; not all traffic laws",
+      "background_model_commands": 69,
+      "minimum_clearance": 0.9449833218240301,
+      "planning_time_ms": [
+        745.2152000041679,
+        694.6247000014409,
+        614.8134999675676,
+        768.7979000038467,
+        788.814699917566,
+        699.7371999896131,
+        786.8588001583703,
+        680.4931000806391
+      ],
+      "controller_fallback_count": 0,
+      "sumo_intervention_count": null,
+      "sumo_intervention_proxy_count": 0,
+      "sumo_intervention_measurement": "Tracking-deviation proxy only; SUMO does not expose an authoritative intervention counter",
+      "ngsim_derived": true,
+      "infrastructure_relaxation_would_trigger_count": 0,
+      "collision_free_arrival": 0,
+      "sumo_forward_acceleration_rms": 1.5510728266421263,
+      "sumo_forward_max_jerk": 34.9944927818861,
+      "comfort_metric_scope": "road-axis finite differences from executed speed/heading; original SUMO forward statistics preserved separately"
+    }
+  },
+  "lead_motion": [
+    {
+      "onset_s": 1,
+      "seed": 13000,
+      "observations": [
+        {
+          "time": 1.0,
+          "speed": 7.990713182364907,
+          "x": 481.6781602555172
+        },
+        {
+          "time": 3.0,
+          "speed": 3.990713182364903,
+          "x": 493.459586620247
+        }
+      ],
+      "source_commit": "e2cb6fddc7aa6a5678d679a997177f96f8b55a3e"
+    },
+    {
+      "onset_s": 2,
+      "seed": 13000,
+      "observations": [
+        {
+          "time": 2.0,
+          "speed": 9.363046841473453,
+          "x": 490.43032546371575
+        },
+        {
+          "time": 4.0,
+          "speed": 5.363046841473455,
+          "x": 504.95641914666265
+        }
+      ],
+      "source_commit": "e2cb6fddc7aa6a5678d679a997177f96f8b55a3e"
+    },
+    {
+      "onset_s": 3,
+      "seed": 13000,
+      "observations": [
+        {
+          "time": 3.0,
+          "speed": 10.637235204037484,
+          "x": 500.5037044252153
+        },
+        {
+          "time": 5.0,
+          "speed": 6.637235204037492,
+          "x": 517.5781748332903
+        }
+      ],
+      "source_commit": "e2cb6fddc7aa6a5678d679a997177f96f8b55a3e"
+    },
+    {
+      "onset_s": 4,
+      "seed": 13000,
+      "observations": [
+        {
+          "time": 4.0,
+          "speed": 11.779886449179441,
+          "x": 511.7814902397405
+        },
+        {
+          "time": 6.0,
+          "speed": 7.779886449179454,
+          "x": 531.1412631380994
+        }
+      ],
+      "source_commit": "e2cb6fddc7aa6a5678d679a997177f96f8b55a3e"
+    }
+  ],
+  "fault_events": [
+    {
+      "time": 4.1,
+      "event": "takeover_requested",
+      "reconstruction": true,
+      "reason": "No terminal-viable reachable set",
+      "response": "safe_stop_request"
+    }
+  ],
+  "scope": "one seed per diagnostic condition, deterministic channel seed; no full-route or population inference"
+}

@@ -34,24 +34,29 @@ def main():
                    historical_status=old["status"],historical_error=old.get("error"))
         rows.append(row)
     workers=selection["workers"];limit=selection["wall_s"]
+    groups={30:[r for r in rows if r["overrides"]["steps"]==30],
+            60:[r for r in rows if r["overrides"]["steps"]==60]}
+    worker_policy={30:workers,60:1}
+    batch_hours=sum(len(group)*limit/worker_policy[steps]/3600 for steps,group in groups.items())
     out=ROOT/"docs/reproduction_20261103/partB";out.mkdir(exist_ok=True)
     save(out/"historical_protocol.json",{"command":sys.argv,"commit":commit(),"source_sha256":hashes(),"rows":rows,
-        "workers":workers,"wall_limit_s":limit,"max_batch_wall_hours":len(rows)*limit/workers/3600,
+        "workers":worker_policy,"wall_limit_s":limit,"max_batch_wall_hours":batch_hours,
         "max_worker_hours":len(rows)*limit/3600,"ram_ceiling_fraction":.8,"storage_budget_gb":5,
         "unit":"one rerun per archived slot, same scene/seed/method; repeated historical units are audit attempts and are not pooled as independent trials"})
     record("Part B/rerun preregistration","DONE",repr(sys.argv),str(out/"historical_protocol.json"))
-    if len(rows)*limit/workers/3600>args.budget_hours:
+    if batch_hours>args.budget_hours:
         save(out/"historical_results.json",{"rows":[],"requested":len(rows),"wall_s":0,
              "n_observed":0,"n_censored":0,"blocked":"declared worst-case batch allowance exceeds remaining wall budget"})
         record("Part B/reruns","BLOCKED",repr(sys.argv),str(out/"historical_results.json"))
         return
     started=time.perf_counter();done=[]
-    with ThreadPoolExecutor(workers) as pool:
-        for row in pool.map(lambda s:run_worker(s,limit),rows):
-            done.append(row)
-            save(out/"historical_results.json",{"rows":done,"requested":len(rows),"wall_s":time.perf_counter()-started,
-                 "n_observed":sum(observed(r) for r in done),"n_censored":sum(is_censored(r) for r in done)})
-            print(row["spec"]["condition"],row["spec"]["method"],row["status"],flush=True)
+    for steps,group in groups.items():
+        with ThreadPoolExecutor(worker_policy[steps]) as pool:
+            for row in pool.map(lambda s:run_worker(s,limit),group):
+                done.append(row)
+                save(out/"historical_results.json",{"rows":done,"requested":len(rows),"wall_s":time.perf_counter()-started,
+                     "n_observed":sum(observed(r) for r in done),"n_censored":sum(is_censored(r) for r in done)})
+                print(row["spec"]["condition"],row["spec"]["method"],row["status"],flush=True)
     record("Part B/reruns","DONE" if all(observed(r) for r in done) else "CENSORED" if any(is_censored(r) for r in done)
            else "FAILED",repr(sys.argv),str(out/"historical_results.json"))
 

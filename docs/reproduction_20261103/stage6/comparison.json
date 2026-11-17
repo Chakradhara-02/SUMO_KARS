@@ -1,5 +1,5 @@
 {
-  "commit": "2939a05a96d420c43cbe08a223ebe28b4138907d",
+  "commit": "7202b8783da0a6b68d613ba25fdbc539a16944f6",
   "command": [
     "tools/reports/paper_comparison.py",
     "reference5"
@@ -2035,22 +2035,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5995331874043979,
-        "ci95": [
-          1.5995331874043979,
-          1.5995331874043979
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.86728506308932,
-        "ci95": [
-          34.86728506308932,
-          34.86728506308932
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_II",
@@ -2063,22 +2057,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5995331874043979,
-        "ci95": [
-          1.5995331874043979,
-          1.5995331874043979
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.86728506308932,
-        "ci95": [
-          34.86728506308932,
-          34.86728506308932
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_II",
@@ -2091,22 +2079,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5767875349639022,
-        "ci95": [
-          1.5767875349639022,
-          1.5767875349639022
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.86866107886806,
-        "ci95": [
-          34.86866107886806,
-          34.86866107886806
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_II",
@@ -2119,22 +2101,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5767875349639022,
-        "ci95": [
-          1.5767875349639022,
-          1.5767875349639022
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.86866107886806,
-        "ci95": [
-          34.86866107886806,
-          34.86866107886806
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_II",
@@ -2147,22 +2123,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5511297467108032,
-        "ci95": [
-          1.5511297467108032,
-          1.5511297467108032
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.87104312005813,
-        "ci95": [
-          34.87104312005813,
-          34.87104312005813
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_II",
@@ -2175,22 +2145,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5511297467108032,
-        "ci95": [
-          1.5511297467108032,
-          1.5511297467108032
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.87104312005813,
-        "ci95": [
-          34.87104312005813,
-          34.87104312005813
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_II",
@@ -2203,22 +2167,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5183357880944508,
-        "ci95": [
-          1.5183357880944508,
-          1.5183357880944508
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.87359601324574,
-        "ci95": [
-          34.87359601324574,
-          34.87359601324574
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_II",
@@ -2231,22 +2189,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5183357880944508,
-        "ci95": [
-          1.5183357880944508,
-          1.5183357880944508
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.87359601324574,
-        "ci95": [
-          34.87359601324574,
-          34.87359601324574
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_II",
@@ -2259,22 +2211,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.477508588974429,
-        "ci95": [
-          1.477508588974429,
-          1.477508588974429
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.87607691871489,
-        "ci95": [
-          34.87607691871489,
-          34.87607691871489
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_II",
@@ -2287,22 +2233,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.477508588974429,
-        "ci95": [
-          1.477508588974429,
-          1.477508588974429
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.87607691871489,
-        "ci95": [
-          34.87607691871489,
-          34.87607691871489
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_II",
@@ -2315,22 +2255,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.4244328319185429,
-        "ci95": [
-          1.4244328319185429,
-          1.4244328319185429
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 33.31291649711526,
-        "ci95": [
-          33.31291649711526,
-          33.31291649711526
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_II",
@@ -2343,22 +2277,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.4227731520581597,
-        "ci95": [
-          1.4227731520581597,
-          1.4227731520581597
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 33.31291649711526,
-        "ci95": [
-          33.31291649711526,
-          33.31291649711526
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_III",
@@ -2371,22 +2299,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.4227731520581597,
-        "ci95": [
-          1.4227731520581597,
-          1.4227731520581597
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 33.31291649711526,
-        "ci95": [
-          33.31291649711526,
-          33.31291649711526
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_III",
@@ -2399,22 +2321,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.4227731520581597,
-        "ci95": [
-          1.4227731520581597,
-          1.4227731520581597
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 33.31291649711526,
-        "ci95": [
-          33.31291649711526,
-          33.31291649711526
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_III",
@@ -2427,22 +2343,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.443648203466795,
-        "ci95": [
-          1.443648203466795,
-          1.443648203466795
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.83193476029277,
-        "ci95": [
-          34.83193476029277,
-          34.83193476029277
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_III",
@@ -2455,22 +2365,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.443648203466795,
-        "ci95": [
-          1.443648203466795,
-          1.443648203466795
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.83193476029277,
-        "ci95": [
-          34.83193476029277,
-          34.83193476029277
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_III",
@@ -2483,22 +2387,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.4696832954060624,
-        "ci95": [
-          1.4696832954060624,
-          1.4696832954060624
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.841087060039904,
-        "ci95": [
-          34.841087060039904,
-          34.841087060039904
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_III",
@@ -2511,22 +2409,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.4696832954060624,
-        "ci95": [
-          1.4696832954060624,
-          1.4696832954060624
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.841087060039904,
-        "ci95": [
-          34.841087060039904,
-          34.841087060039904
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_III",
@@ -2539,22 +2431,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5022955361776498,
-        "ci95": [
-          1.5022955361776498,
-          1.5022955361776498
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.8498496353735,
-        "ci95": [
-          34.8498496353735,
-          34.8498496353735
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_III",
@@ -2567,22 +2453,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5022955361776498,
-        "ci95": [
-          1.5022955361776498,
-          1.5022955361776498
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.8498496353735,
-        "ci95": [
-          34.8498496353735,
-          34.8498496353735
-        ]
+        "ci95": null
       },
       "source": "signal_windows",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI; diagnostic prefix only"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable; diagnostic prefix only"
     },
     {
       "table": "table_IV",
@@ -2595,22 +2475,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.540577718599781,
-        "ci95": [
-          1.540577718599781,
-          1.540577718599781
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.44739694058601,
-        "ci95": [
-          34.44739694058601,
-          34.44739694058601
-        ]
+        "ci95": null
       },
       "source": "lead_diagnostic_next",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable"
     },
     {
       "table": "table_IV",
@@ -2623,22 +2497,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.540577718599781,
-        "ci95": [
-          1.540577718599781,
-          1.540577718599781
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.44739694058601,
-        "ci95": [
-          34.44739694058601,
-          34.44739694058601
-        ]
+        "ci95": null
       },
       "source": "lead_diagnostic_next",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable"
     },
     {
       "table": "table_IV",
@@ -2651,22 +2519,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5727757295783904,
-        "ci95": [
-          1.5727757295783904,
-          1.5727757295783904
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.725042332267414,
-        "ci95": [
-          34.725042332267414,
-          34.725042332267414
-        ]
+        "ci95": null
       },
       "source": "lead_diagnostic_next",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable"
     },
     {
       "table": "table_IV",
@@ -2679,22 +2541,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5727757295783904,
-        "ci95": [
-          1.5727757295783904,
-          1.5727757295783904
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.725042332267414,
-        "ci95": [
-          34.725042332267414,
-          34.725042332267414
-        ]
+        "ci95": null
       },
       "source": "lead_diagnostic_next",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable"
     },
     {
       "table": "table_IV",
@@ -2707,22 +2563,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5878415901079208,
-        "ci95": [
-          1.5878415901079208,
-          1.5878415901079208
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.81577376529186,
-        "ci95": [
-          34.81577376529186,
-          34.81577376529186
-        ]
+        "ci95": null
       },
       "source": "lead_diagnostic_next",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable"
     },
     {
       "table": "table_IV",
@@ -2735,22 +2585,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5878415901079208,
-        "ci95": [
-          1.5878415901079208,
-          1.5878415901079208
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.81577376529186,
-        "ci95": [
-          34.81577376529186,
-          34.81577376529186
-        ]
+        "ci95": null
       },
       "source": "lead_diagnostic_next",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable"
     },
     {
       "table": "table_IV",
@@ -2763,22 +2607,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5929938701931436,
-        "ci95": [
-          1.5929938701931436,
-          1.5929938701931436
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.83332544303097,
-        "ci95": [
-          34.83332544303097,
-          34.83332544303097
-        ]
+        "ci95": null
       },
       "source": "lead_diagnostic_next",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable"
     },
     {
       "table": "table_IV",
@@ -2791,22 +2629,16 @@
       "ax_rms": {
         "n_valid": 1,
         "mean": 1.5929938701931436,
-        "ci95": [
-          1.5929938701931436,
-          1.5929938701931436
-        ]
+        "ci95": null
       },
       "max_jerk": {
         "n_valid": 1,
         "mean": 34.83332544303097,
-        "ci95": [
-          34.83332544303097,
-          34.83332544303097
-        ]
+        "ci95": null
       },
       "source": "lead_diagnostic_next",
-      "assessment": "inconsistent",
-      "reason": "published point outside measured CI"
+      "assessment": "unverified",
+      "reason": "one fixed-scene diagnostic prefix; population uncertainty unavailable"
     }
   ]
 }

@@ -18,7 +18,21 @@ Scope: current research entry points, research reports and the distinction betwe
 | Faster geometry makes the system real time | Profiled stages and deadline failures are reported separately. No real-time guarantee or city-display FPS inference is supported by these measurements. |
 | The runtime change removes the full-route blocker | The [runtime gate](../stage5/RUNTIME_VALIDATION.md) checks canonical rules, selected chains, motion, corridor, objective and residuals. Runtime changes differ by fixture, and one short-window speedup does not establish throughput. |
 | A wall kill counts as a scientific route failure | Current aggregates exclude computational censoring and controller/simulator errors from the scientific denominator. Historical checkpoint classifications are preserved in the triage records. |
-| The segment checker proves arbitrary continuous physical safety | It partitions modeled quadratic segments at geometric and temporal events, within floating-point tolerances. Its conclusion depends on polygonal inflated geometry and the archived motion assumptions. |
+| The segment checker proves arbitrary continuous physical safety | The default legacy event checker misses a tested narrow speed/time boundary. An optional conservative interval checker uses outward enclosures and fails closed on unresolved segments. Its bounded modeled guarantee does not imply arbitrary physical safety; the default is unchanged. |
 | The inherited lock and historical test counts describe the fresh environment | The pinned dependency closure and clean environment logs are current. Older evidence retains its original environment and source hash. External SUMO remains an explicit dependency. |
 
 No paper number is treated as a local measurement. No initial-state, objective, safety or result-selection setting was changed to improve agreement after comparison. The evidence supports a documented reconstruction with behavioral and runtime failures, not exact reproduction.
+
+Current checklist follow-up corrections:
+
+| Claim or possible misreading | Evidence and correction |
+|---|---|
+| Stage timing sums always include failed planner work | Before source 7202b87, a stage raising an exception omitted its elapsed time. Historical route/cycle wall times remain valid, but successful-stage sums undercount failed work. The regression and corrected try/finally clock are in Part A. |
+| Three raw lane-boundary crossings reproduce two construction avoidance maneuvers | The selected horizon variant crossed boundaries before the first work area and did not clear it. Area-clearance audits are separate from the preregistered selection score. Neither primary nor held-out selected variant reproduces the two-area route behavior. |
+| The planner and SUMO have identical longitudinal actuation limits | The archived ego type uses accel 1.5, decel 2, maxSpeed 16; the planner uses ax [-4,2] and a 22.222 m/s cap in the 80 km/h case. This measured mismatch was not silently retuned. |
+| Native pedestrians and delayed infrastructure establish broad safety or communications fidelity | Native protected observations and one-seed delay/loss/rate diagnostics exercise the optional reconstruction. These short windows do not establish full-route yielding performance, population benefits or the authors' unspecified network model. |
+| A censored attempt or initialization error is an observed scientific failure | Wall/RAM censoring, simulator/worker errors and observed non-arrivals have separate classifications. In particular the 20 m red-start insertion error cannot be interpreted as a planning outcome. |
+| A one-route confidence interval estimates mean uncertainty | A single-route mean confidence interval is unavailable. Wilson success intervals remain labeled with their raw denominator; paired bootstrap units are matched routes, never replans. |
+| Completing checklist questions means exact numerical reproduction | Closure counts include documented negative outcomes and reconstructed algorithms. Missing author settings and unexecuted campaign scales remain explicit, and no fidelity percentage is inferred. |
+
+Collision-event totals use the recorded SUMO collision notifications and may include repeated contact notifications across simulation ticks. They are not counts of distinct physical crashes.

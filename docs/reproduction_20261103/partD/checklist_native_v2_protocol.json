@@ -1,0 +1,101 @@
+{
+  "command": [
+    "tools/campaigns/checklist_diagnostics.py",
+    "native",
+    "--campaign",
+    "checklist_native_v2",
+    "--workers",
+    "1"
+  ],
+  "commit": "e2cb6fddc7aa6a5678d679a997177f96f8b55a3e",
+  "source_sha256": {
+    "kars\\research\\__init__.py": "b3eded9315d684dc5d62f9ae3c250d3cc7c0baeef61a86fc79ed5000831b0704",
+    "kars\\research\\actuation.py": "ad0b063d6fd9b3ea3b8b6a22d8f612d249ebfa899428fd8f6bf224c6f0406971",
+    "kars\\research\\adjustment.py": "8d41b6918c025643d0bc731c80180aea82c721380f408b8c41592cf94de84f7e",
+    "kars\\research\\baselines.py": "59db9dd64ee5e728a2486037fc43a6044e8d749ad0b7b241ad2ab5179da2ac37",
+    "kars\\research\\communication.py": "c1883d94b3d659ff3dbdc8562129c00a5c881ba74ebaf2245d827a7d0139b021",
+    "kars\\research\\corridors.py": "b8dcb2413b11358c266af46bd3314ab8e569b8cc97ed66d9e61f3cc876baaf97",
+    "kars\\research\\costs.py": "cfc8200e53105a3062bf02412177a3cd3ae55cbbd65d8e37d9ee1be15d53bfd3",
+    "kars\\research\\dynamics.py": "324bb88123150038726cbc37346db98f38da22b8170e6f982797097552a37d10",
+    "kars\\research\\experiments.py": "c7d9fb04a9d92f5c8810ca4ec733f3cec2c3f4e5a863572af91cd6e055e67514",
+    "kars\\research\\intent.py": "dc80de97633e46365abcf0b80c3e0d9cda21f34c7eb494f22e6ea69764e54dcd",
+    "kars\\research\\knowledge.py": "4104e18d2be729907aa3c4ee68116ab1c42f1e113e2ed6afabf2707caa58ab90",
+    "kars\\research\\metrics.py": "4c6d9ec5434008d505b597fad500a1a09c7b8da064c145662e1b03cf0794decb",
+    "kars\\research\\ngsim.py": "792c603d94cb5034995155396dcf9f383e3bfc9bf41833cdab8e3d852e2bae64",
+    "kars\\research\\ontology_validation.py": "3b22d53e0fc6d1373524dfa60bee15e0477b073e62a8456bb4d0e5f025dce1c5",
+    "kars\\research\\planner.py": "18cf7a590710f015dccb8ad48a119080ec31705690f361ebe12057ca6f50939d",
+    "kars\\research\\quadratic.py": "765deb8e93bb79015a334178f7a9b458a7ab633d52fa26dfcd57d2a18a7b8cfe",
+    "kars\\research\\reachability.py": "251147032f23937b0abe7c39d3e3dc042faf5721a65bfc0c2906513d891ad0af",
+    "kars\\research\\restrictions.py": "b6a205671c61c2a35fd99e14cb2dfb0d67c21580a426a466ec084694bcfc043b",
+    "kars\\research\\safety.py": "c174943e3f2fde272c9d6f2f7186229568cbb2c341c5fe360cddd95c639f341a",
+    "kars\\research\\search.py": "56104ea0cb03975dfb45a2c322c3703c7248256e2b64bb32e4c61fb49237df90",
+    "kars\\research\\stage2.py": "83e7f5d0139474fefeb54c91df2181e17c6e32d4c0369f166f0088fe53ca2442",
+    "kars\\research\\sumo.py": "00d3667e858472ff3033d902f2cb085dacacec76fada56335c9b73b1dcd56aa9",
+    "kars\\research\\traffic_models.py": "c403cac859e3754d9c45cf62740136c14019c0c0e666656f57564d79e53e0eea",
+    "kars\\research\\trajectory.py": "d068eb802ad259f96b019bed87e6380d5de645dde3155bfcff16f10439621068",
+    "kars\\research\\trials.py": "33b5efb89ba73b22df59bf689c032ffe68596075672afc2441616f3f7aa5be85",
+    "kars\\research\\viability.py": "436b9e77d06247afd0c97fc6ba5129c9fd97f10386aae59e9834e11850ef774a",
+    "research_config.yaml": "fe728facb35c0fff26c55d860156f71c4fd25b69847d25eadc52ee6f31aca74d"
+  },
+  "specs": [
+    {
+      "campaign": "checklist_native_v2",
+      "stage": "stage5",
+      "condition": "native_crosswalk",
+      "method": "KARS",
+      "seed": 13000,
+      "duration": 8.0,
+      "scenario": "static",
+      "overrides": {
+        "steps": 30,
+        "dt": 0.1,
+        "grid": 1.0,
+        "paper_scenario": true,
+        "experiment": {
+          "kind": "crosswalk_vru",
+          "paper_scenario": true
+        },
+        "emergency_relax_infrastructure": false,
+        "record_reachable_graphs": false,
+        "record_actuation": true,
+        "ngsim_scene_dir": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\stage2_20261103\\verified_ngsim\\selected_window",
+        "scene_translation_x": 370.0,
+        "network_file": "C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\docs\\reproduction_20261103\\partD\\native_network\\pedestrians.net.xml",
+        "road_lanes": 3,
+        "lane_width": 3.2,
+        "road_ymin": -9.6,
+        "road_ymax": 0.0,
+        "road_center_y": -4.8,
+        "rule_speed_tolerance": 1e-06,
+        "paper_consistent_actuation": true,
+        "knowledge_export": "current",
+        "trial_initialization": {
+          "ego_speed_multiplier": 0.9,
+          "background_seed": 13000
+        },
+        "research_method": "KARS",
+        "lead_intent_broadcast": false,
+        "ego_start_speed_mps": 3.0,
+        "native_pedestrians": {
+          "depart_pos": 166.4,
+          "speed": 1.4,
+          "vehicle_lane_offset": 0
+        }
+      },
+      "trial_index": 0,
+      "obstacle_jitter_m": -2.0,
+      "route_length_m": 988.8,
+      "initial_speed_mps": 6.537045600000001,
+      "duration_policy": "diagnostic window; never an arrival estimate"
+    }
+  ],
+  "unit": "fixed initial scene and seed, paired across methods or communication arms; replans descriptive only",
+  "budget": {
+    "slots": 1,
+    "max_wall_hours": 0.08333333333333333,
+    "worker_hours": 0.08333333333333333,
+    "workers": 1,
+    "storage_budget_gb": 5,
+    "ram_ceiling_fraction": 0.8
+  }
+}

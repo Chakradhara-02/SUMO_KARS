@@ -1,0 +1,9 @@
+{
+  "started_utc": "2026-11-06T05:15:12.8363859Z",
+  "wall_budget_hours": 48,
+  "worker_cap": 10,
+  "ram_ceiling_fraction": 0.8,
+  "physical_ram_bytes": 16803053568,
+  "output_budget_gb": 50,
+  "policy": "All scientific inputs fixed before each batch; censored attempts retained."
+}

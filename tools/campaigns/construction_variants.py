@@ -52,6 +52,7 @@ def main():
     parser.add_argument("--campaign",default="construction_variants")
     parser.add_argument("--workers",type=int,default=3)
     parser.add_argument("--timeout",type=float,default=1800)
+    parser.add_argument("--retry-censored-timeout",type=float)
     args=parser.parse_args()
     out=ROOT/"docs/reproduction_20261103/partA"
     calibration=[make_spec(name,changes,"calibration",args.campaign) for name,changes in VARIANTS]
@@ -72,6 +73,15 @@ def main():
             rows.append(row)
             save(out/"variants_calibration.json",{"rows":rows,"outcomes":[outcome(r) for r in rows]})
             print(row["spec"]["variant"],row["status"],outcome(row),flush=True)
+    if args.retry_censored_timeout is not None:
+        if args.retry_censored_timeout<=args.timeout:parser.error("retry budget must exceed the original wall budget")
+        attempts=list(rows)
+        for i,row in enumerate(rows):
+            if row["status"]!="CENSORED":continue
+            retry=deepcopy(row["spec"]);retry["campaign"]+="_wall_retry"
+            rows[i]=run_worker(retry,args.retry_censored_timeout)
+            attempts.append(rows[i])
+        save(out/"variants_calibration.json",{"rows":rows,"all_attempts":attempts,"outcomes":[outcome(r) for r in rows]})
     if any(outcome(row) is None for row in rows):
         record("Part A/variants","BLOCKED",repr(sys.argv),str(out/"variants_calibration.json"))
         return 1
@@ -82,7 +92,8 @@ def main():
     evaluation=[make_spec("default",{},"evaluation",args.campaign)]
     if selected!="default":evaluation.append(make_spec(selected,chosen,"evaluation",args.campaign))
     with ThreadPoolExecutor(min(args.workers,len(evaluation))) as pool:
-        rows=list(pool.map(lambda s:run_worker(s,args.timeout),evaluation))
+        evaluation_wall=max(args.timeout,args.retry_censored_timeout or args.timeout)
+        rows=list(pool.map(lambda s:run_worker(s,evaluation_wall),evaluation))
     save(out/"variants_evaluation.json",{"selected":selected,"rows":rows,"outcomes":[outcome(r) for r in rows],
          "interpretation":"tuned reconstruction diagnostic; default stays primary; one evaluation scene"})
     record("Part A/variants","DONE" if all(observed(r) for r in rows) else "CENSORED",repr(sys.argv),str(out/"variants_evaluation.json"))

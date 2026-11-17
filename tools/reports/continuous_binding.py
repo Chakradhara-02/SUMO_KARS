@@ -25,7 +25,7 @@ def event_rules(plan, condition):
     ]
 
 
-def violations(plan, rules):
+def violations(plan, rules, dt=None):
     motion = plan.get("continuous_motion")
     if motion is None:
         return None
@@ -34,16 +34,17 @@ def violations(plan, rules):
     for left, right, control in zip(states, states[1:], motion["controls"]):
         time, *state = left
         point = PointState.from_vector(state, time)
-        failed.update(r.source for r in rules if not segment_valid(point, control, right[0]-time, [r]))
+        interval=dt if dt is not None else right[0]-time
+        failed.update(r.source for r in rules if not segment_valid(point, control, interval, [r]))
     return sorted(failed)
 
 
-def compare(kars, rs, condition):
+def compare(kars, rs, condition, dt=None):
     kars_rules, rs_rules = event_rules(kars, condition), event_rules(rs, condition)
-    own = violations(rs, rs_rules)
-    opposite = violations(rs, kars_rules)
-    kars_own = violations(kars, kars_rules)
-    kars_opposite = violations(kars, rs_rules)
+    own = violations(rs, rs_rules,dt)
+    opposite = violations(rs, kars_rules,dt)
+    kars_own = violations(kars, kars_rules,dt)
+    kars_opposite = violations(kars, rs_rules,dt)
     return {
         "time": kars["time"],
         "KARS_rules": len(kars_rules), "RS_rules": len(rs_rules),
@@ -67,9 +68,15 @@ def main():
         if not rs_path.exists():
             continue
         kars, rs = [{p["time"]:p for p in json.loads(f.read_text())} for f in (path, rs_path)]
-        rows = [compare(kars[t], rs[t], condition) for t in sorted(kars.keys() & rs.keys())]
+        spec=json.loads((path.parent/"inputs.json").read_text())["spec"]
+        rows = [compare(kars[t], rs[t], condition,spec["overrides"]["dt"]) for t in sorted(kars.keys() & rs.keys())]
         applicable = [r["extra_knowledge_binds"] for r in rows if r["extra_knowledge_binds"] is not None]
-        results[condition] = {"replans":rows, "n_checkable":len(applicable), "n_binding":sum(applicable)}
+        releases=[r["current_frame_view_binds"] for r in rows if r["current_frame_view_binds"] is not None]
+        both=[r for r in rows if r["extra_knowledge_binds"] is not None and r["current_frame_view_binds"] is not None]
+        results[condition] = {"replans":rows, "n_checkable":len(applicable), "n_binding":sum(applicable),
+                              "n_release_checkable":len(releases),"n_release_binding":sum(releases),
+                              "n_both_checkable":len(both),
+                              "n_any_binding":sum(r["extra_knowledge_binds"] or r["current_frame_view_binds"] for r in both)}
     args.output.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print({case:(row["n_binding"],row["n_checkable"]) for case,row in results.items()})
 

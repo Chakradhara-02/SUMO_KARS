@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-06T11:07:42.226058+05:30 by Eclipse SUMO netconvert 1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\sumo\network\nodes.nod.xml"/>
+        <edge-files value="C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\sumo\network\edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="C:\Users\srini\Downloads\TRAFFIC\SUMO_PROJECT\SUMO_PROJECT\SUMO_KARS final version\docs\reproduction_20261103\partD\native_network\pedestrians.net.xml"/>
+    </output>
+
+    <processing>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <pedestrian>
+        <sidewalks.guess value="true"/>
+        <crossings.guess value="true"/>
+    </pedestrian>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" walkingareas="true" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,-180.00,1000.00,180.00" origBoundary="0.00,-180.00,1000.00,180.00" projParameter="!"/>
+
+    <edge id=":center_0" function="internal">
+        <lane id=":center_0_0" index="0" disallow="pedestrian" speed="5.99" length="3.37" shape="501.60,-11.60 501.95,-10.02 503.00,-8.90 503.20,-8.82"/>
+    </edge>
+    <edge id=":center_1" function="internal">
+        <lane id=":center_1_0" index="0" disallow="pedestrian" speed="10.00" length="13.60" shape="501.60,-11.60 501.60,2.00"/>
+    </edge>
+    <edge id=":center_6" function="internal">
+        <lane id=":center_6_0" index="0" disallow="pedestrian" speed="5.99" length="4.12" shape="503.20,-8.82 504.75,-8.22 507.20,-8.00"/>
+    </edge>
+    <edge id=":center_2" function="internal">
+        <lane id=":center_2_0" index="0" disallow="pedestrian" speed="16.00" length="9.20" shape="498.00,-8.00 507.20,-8.00"/>
+        <lane id=":center_2_1" index="1" disallow="pedestrian" speed="16.00" length="9.20" shape="498.00,-4.80 507.20,-4.80"/>
+        <lane id=":center_2_2" index="2" disallow="pedestrian" speed="16.00" length="9.20" shape="498.00,-1.60 507.20,-1.60"/>
+    </edge>
+    <edge id=":center_5" function="internal">
+        <lane id=":center_5_0" index="0" disallow="pedestrian" speed="5.37" length="5.81" shape="498.00,-1.60 499.58,-1.38 500.70,-0.70 501.38,0.42 501.60,2.00"/>
+    </edge>
+    <edge id=":center_c0" function="crossing" crossingEdges="out">
+        <lane id=":center_c0_0" index="0" allow="pedestrian" speed="2.78" length="9.60" width="4.00" shape="505.20,-9.60 505.20,0.00" outlineShape="507.20,-9.70 507.20,0.10 503.20,2.00 505.20,2.00 507.20,0.00 503.20,2.00 503.20,-11.60 503.31,-10.99 503.64,-10.49 504.20,-10.10 504.98,-9.82 505.98,-9.66"/>
+    </edge>
+    <edge id=":center_w0" function="walkingarea">
+        <lane id=":center_w0_0" index="0" allow="pedestrian" speed="2.78" length="2.24" width="4.00" shape="503.20,2.00 505.20,2.00 507.20,0.00 505.98,0.06 504.98,0.22 504.20,0.50 503.64,0.89 503.31,1.39"/>
+    </edge>
+    <edge id=":center_w1" function="walkingarea">
+        <lane id=":center_w1_0" index="0" allow="pedestrian" speed="2.78" length="2.24" width="4.00" shape="507.20,-9.60 505.20,-11.60 503.20,-11.60 503.31,-10.99 503.64,-10.49 504.20,-10.10 504.98,-9.82 505.98,-9.66"/>
+    </edge>
+
+    <edge id="cross_in" from="south" to="center" priority="-1">
+        <lane id="cross_in_0" index="0" allow="pedestrian" speed="10.00" length="168.40" width="2.00" shape="504.20,-180.00 504.20,-11.60"/>
+        <lane id="cross_in_1" index="1" disallow="pedestrian" speed="10.00" length="168.40" shape="501.60,-180.00 501.60,-11.60"/>
+    </edge>
+    <edge id="cross_out" from="center" to="north" priority="-1">
+        <lane id="cross_out_0" index="0" allow="pedestrian" speed="10.00" length="178.00" width="2.00" shape="504.20,2.00 504.20,180.00"/>
+        <lane id="cross_out_1" index="1" disallow="pedestrian" speed="10.00" length="178.00" shape="501.60,2.00 501.60,180.00"/>
+    </edge>
+    <edge id="in" from="west" to="center" priority="-1">
+        <lane id="in_0" index="0" disallow="pedestrian" speed="16.00" length="498.00" shape="0.00,-8.00 498.00,-8.00"/>
+        <lane id="in_1" index="1" disallow="pedestrian" speed="16.00" length="498.00" shape="0.00,-4.80 498.00,-4.80"/>
+        <lane id="in_2" index="2" disallow="pedestrian" speed="16.00" length="498.00" shape="0.00,-1.60 498.00,-1.60"/>
+    </edge>
+    <edge id="out" from="center" to="east" priority="-1">
+        <lane id="out_0" index="0" disallow="pedestrian" speed="16.00" length="492.80" shape="507.20,-8.00 1000.00,-8.00"/>
+        <lane id="out_1" index="1" disallow="pedestrian" speed="16.00" length="492.80" shape="507.20,-4.80 1000.00,-4.80"/>
+        <lane id="out_2" index="2" disallow="pedestrian" speed="16.00" length="492.80" shape="507.20,-1.60 1000.00,-1.60"/>
+    </edge>
+
+    <tlLogic id="center" type="static" programID="0" offset="0">
+        <phase duration="37" state="gGrrrrG"/>
+        <phase duration="5"  state="gGrrrrr"/>
+        <phase duration="3"  state="yyrrrrr"/>
+        <phase duration="42" state="rrGGGGr"/>
+        <phase duration="3"  state="rryyyyr"/>
+    </tlLogic>
+
+    <junction id="center" type="traffic_light" x="500.00" y="0.00" incLanes="cross_in_0 cross_in_1 in_0 in_1 in_2 :center_w1_0" intLanes=":center_6_0 :center_1_0 :center_2_0 :center_2_1 :center_2_2 :center_5_0 :center_c0_0" shape="500.00,2.00 505.20,2.00 505.42,0.89 505.70,0.50 506.09,0.22 506.59,0.06 507.20,0.00 507.20,-9.60 506.09,-9.82 505.70,-10.10 505.42,-10.49 505.26,-10.99 505.20,-11.60 500.00,-11.60 499.78,-10.49 499.50,-10.10 499.11,-9.82 498.61,-9.66 498.00,-9.60 498.00,0.00 499.11,0.22 499.50,0.50 499.78,0.89 499.94,1.39">
+        <request index="0" response="1011100" foes="1011100" cont="1"/>
+        <request index="1" response="0111100" foes="0111100" cont="0"/>
+        <request index="2" response="1000001" foes="1000011" cont="0"/>
+        <request index="3" response="1000000" foes="1000011" cont="0"/>
+        <request index="4" response="1000000" foes="1000011" cont="0"/>
+        <request index="5" response="0000000" foes="0000010" cont="0"/>
+        <request index="6" response="0000000" foes="0011101" cont="0"/>
+    </junction>
+    <junction id="east" type="dead_end" x="1000.00" y="0.00" incLanes="out_0 out_1 out_2" intLanes="" shape="1000.00,-9.60 1000.00,0.00"/>
+    <junction id="north" type="dead_end" x="500.00" y="180.00" incLanes="cross_out_0 cross_out_1" intLanes="" shape="505.20,180.00 500.00,180.00"/>
+    <junction id="south" type="dead_end" x="500.00" y="-180.00" incLanes="" intLanes="" shape="500.00,-180.00 505.20,-180.00"/>
+    <junction id="west" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-9.60"/>
+
+    <junction id=":center_6_0" type="internal" x="503.20" y="-8.82" incLanes=":center_0_0" intLanes=":center_2_0 :center_2_1 :center_2_2 :center_c0_0"/>
+
+    <connection from="cross_in" to="out" fromLane="1" toLane="0" via=":center_0_0" tl="center" linkIndex="0" dir="r" state="o"/>
+    <connection from="cross_in" to="cross_out" fromLane="1" toLane="1" via=":center_1_0" tl="center" linkIndex="1" dir="s" state="o"/>
+    <connection from="in" to="out" fromLane="0" toLane="0" via=":center_2_0" tl="center" linkIndex="2" dir="s" state="o"/>
+    <connection from="in" to="out" fromLane="1" toLane="1" via=":center_2_1" tl="center" linkIndex="3" dir="s" state="o"/>
+    <connection from="in" to="out" fromLane="2" toLane="2" via=":center_2_2" tl="center" linkIndex="4" dir="s" state="o"/>
+    <connection from="in" to="cross_out" fromLane="2" toLane="1" via=":center_5_0" tl="center" linkIndex="5" dir="l" state="O"/>
+
+    <connection from=":center_0" to="out" fromLane="0" toLane="0" via=":center_6_0" dir="r" state="m"/>
+    <connection from=":center_6" to="out" fromLane="0" toLane="0" dir="r" state="m"/>
+    <connection from=":center_1" to="cross_out" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":center_2" to="out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":center_2" to="out" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":center_2" to="out" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":center_5" to="cross_out" fromLane="0" toLane="1" dir="l" state="M"/>
+
+    <connection from=":center_c0" to=":center_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":center_w0" to="cross_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":center_w1" to=":center_c0" fromLane="0" toLane="0" tl="center" linkIndex="6" dir="s" state="M"/>
+    <connection from="cross_in" to=":center_w1" fromLane="0" toLane="0" dir="s" state="M"/>
+</net>

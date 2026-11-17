@@ -1,0 +1,41 @@
+{
+  "source_commit": "9cb98cda253850ba6a9b43362014108c5ccb67cf",
+  "source_command": [
+    "tools/probes/calibration.py"
+  ],
+  "calibration_seeds": [
+    9101,
+    9102
+  ],
+  "n_calibration_plans": 192,
+  "feasible": 192,
+  "ax_rms_range": [
+    0.1778104764850224,
+    2.0420725664292325
+  ],
+  "terminal_x_range": [
+    120.7008490449201,
+    124.81548636739849
+  ],
+  "alpha_values": [
+    "[1.0, 1.0, 1.0]",
+    "[1.0, 1.0, 2.0]",
+    "[1.0, 2.0, 1.0]",
+    "[2.0, 1.0, 1.0]"
+  ],
+  "beta_values": [
+    "[0.1, 0.3, 1.0]",
+    "[0.1, 0.3, 2.0]",
+    "[0.1, 0.6, 1.0]",
+    "[0.2, 0.3, 1.0]"
+  ],
+  "merge_threshold_values": [
+    "0.0",
+    "0.25",
+    "1.0"
+  ],
+  "trajectory_objective_reading_values": [
+    "\"printed_beta2\"",
+    "\"three_weights\""
+  ]
+}
