@@ -39,6 +39,23 @@ def part_b_report():
         speed=f"{seconds/wall:.6g}" if seconds is not None and wall else "unavailable"
         spec=r["spec"]
         text+=f"| {spec['condition']} / {spec['method']} / {spec['seed']} | {speed} | {r.get('peak_host_memory_fraction','unavailable')} |\n"
+    stage_totals = Counter()
+    counted_plans = 0
+    for row in rows:
+        if not observed(row) or row["spec"]["method"] != "KARS":
+            continue
+        spec = row["spec"]
+        folder = ROOT / "results/raw" / spec["campaign"] / spec["condition"] / spec["method"] / str(spec["seed"])
+        plans = read(folder / "plans.json", [])
+        for plan in plans:
+            timings = plan.get("research", {}).get("timings_ms", {})
+            if timings:
+                counted_plans += 1
+                stage_totals.update(timings)
+    if counted_plans:
+        text+=f"\nCumulative stage time across {counted_plans} recorded KARS replans from observed historical reruns. Unlisted work, including simulator execution, is outside these timers.\n\n| Stage | Total s |\n|---|---:|\n"
+        for name, milliseconds in stage_totals.most_common():
+            text+=f"| {name} | {milliseconds/1000:.3f} |\n"
     text+="\nThese timings include observed host contention and are not a controlled before/after speedup estimate. The 80% host RAM ceiling can censor a run because of other applications as well as these workers. Public Frenetix installation and closest red-start initialization remain unresolved execution limitations; the larger campaign is not launched.\n\n"
     text+="[Full Python suite](pytest.txt), [JavaScript suite](javascript.txt), [city trace equality](city_comparison.json), [machine-readable stop record](CHECKPOINT.json), [raw evidence archive](checklist_evidence.zip) and [archive identity](evidence_archive.json).\n"
     (DOC/"partB/CHECKPOINT.md").write_text(text,encoding="utf-8")
