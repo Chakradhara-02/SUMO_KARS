@@ -104,7 +104,10 @@ def main():
     extension_report()
     verification=read(DOC/"stage7/package_verification.json",{})
     packed=verification.get("smoke",{}).get("result",{}).get("source_sha256")
-    archive_ready=verification.get("status")=="DONE" and packed==hashes()
+    current = hashes()
+    equivalent_package = (verification.get("workspace_source_sha256") == current
+                          and verification.get("core_source_mismatches_excluding_crlf") == [])
+    archive_ready=verification.get("status")=="DONE" and (packed==current or equivalent_package)
     rows=[
       ("Sec. II","IoT sensor network layer","DONE-AS-RECONSTRUCTION","partD/INVESTIGATIONS.md","Optional delayed/lossy logical infrastructure channel."),
       ("Sec. II","Knowledge graph layer","DONE-AS-RECONSTRUCTION","../reports/KARS_FORMULA_USAGE.md","Typed RDF and current-frame knowledge view."),
