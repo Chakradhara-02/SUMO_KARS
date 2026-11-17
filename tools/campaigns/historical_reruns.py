@@ -11,6 +11,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 from tools.campaigns.benchmark import specs,run_worker
 from tools.campaigns.common import commit,hashes,save,record
+from tools.campaigns.native import trial_folder
 from tools.reports.aggregate import observed,is_censored
 
 
@@ -37,11 +38,15 @@ def main():
     groups={30:[r for r in rows if r["overrides"]["steps"]==30],
             60:[r for r in rows if r["overrides"]["steps"]==60]}
     worker_policy={30:workers,60:1}
-    batch_hours=sum(len(group)*limit/worker_policy[steps]/3600 for steps,group in groups.items())
+    from math import ceil
+    pending = {steps: sum(not (trial_folder(spec)/"checkpoint.json").exists() for spec in group)
+               for steps, group in groups.items()}
+    batch_hours=sum(ceil(pending[steps]/worker_policy[steps])*limit/3600 for steps in groups)
     out=ROOT/"docs/reproduction_20261103/partB";out.mkdir(exist_ok=True)
     save(out/"historical_protocol.json",{"command":sys.argv,"commit":commit(),"source_sha256":hashes(),"rows":rows,
-        "workers":worker_policy,"wall_limit_s":limit,"max_batch_wall_hours":batch_hours,
-        "max_worker_hours":len(rows)*limit/3600,"ram_ceiling_fraction":.8,"storage_budget_gb":5,
+        "workers":worker_policy,"wall_limit_s":limit,"max_batch_wall_hours_remaining":batch_hours,
+        "pending_at_start":pending,"max_worker_hours_remaining":sum(pending.values())*limit/3600,
+        "ram_ceiling_fraction":.8,"storage_budget_gb":5,
         "unit":"one rerun per archived slot, same scene/seed/method; repeated historical units are audit attempts and are not pooled as independent trials"})
     record("Part B/rerun preregistration","DONE",repr(sys.argv),str(out/"historical_protocol.json"))
     if batch_hours>args.budget_hours:

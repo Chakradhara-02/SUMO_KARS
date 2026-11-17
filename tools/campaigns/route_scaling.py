@@ -11,7 +11,6 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.campaigns.benchmark import run_worker, specs
 from tools.campaigns.common import commit, record, save
-from tools.campaigns.native import trial_folder
 from tools.reports.aggregate import observed
 
 
@@ -32,11 +31,18 @@ def main():
               "80% host RAM ceiling and 2 GB raw output allowance")
     record("route-scaling/preregistration", "DONE", f"{sys.argv!r}; {budget}", str(out))
     for workers in worker_counts[len(batches):]:
-        campaign = f"{args.campaign}_w{workers}"
-        cases = [s for s in specs(campaign, workers, ["construction_ngsim_small"], full_route=True)
-                 if s["method"] == "KARS"]
-        if any((trial_folder(s)/"checkpoint.json").exists() for s in cases):
-            parser.error(f"{campaign} already contains a partial timed batch; use a new ID for a clean batch")
+        stem = f"{args.campaign}_w{workers}"
+        campaign = stem
+        attempt = 1
+        # Batch throughput needs a single uninterrupted timer. Preserve any
+        # interrupted cohort's raw data and timestamp a fresh attempt.
+        while (ROOT / "results/raw" / campaign).exists():
+            record("route-scaling/interrupted cohort", "PARTIAL", f"Preserve {campaign}; repeat the same cohort with a fresh timer", str(out))
+            attempt += 1
+            campaign = f"{stem}_attempt{attempt}"
+        cases = [spec for spec in specs(campaign, workers, ["construction_ngsim_small"], full_route=True)
+                 if spec["method"] == "KARS"]
+        record("route-scaling/cohort", "DONE", f"{campaign}: {workers} workers, same {len(cases)} planned routes, {wall_limit:.6f}s per route", str(out))
         start = time.perf_counter()
         with ThreadPoolExecutor(workers) as pool:
             rows = list(pool.map(lambda spec: run_worker(spec, wall_limit), cases))
