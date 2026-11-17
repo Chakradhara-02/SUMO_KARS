@@ -2,7 +2,7 @@
   "command": [
     "tools/reports/construction_diagnosis.py"
   ],
-  "commit": "7202b8783da0a6b68d613ba25fdbc539a16944f6",
+  "commit": "68cc98bc4f33cff95a1e921a95a7b759046fd102",
   "seed": 10000,
   "at_4p1": {
     "distance_to_first_m": 0.554664014165354,
@@ -70,5 +70,16 @@
   },
   "sumo_ego_comfortable_decel_mps2": 2.0,
   "planner_ax_lower_mps2": -4.0,
+  "observed_stop": {
+    "time_s": 5.7,
+    "front_x_m": 126.56262875249472,
+    "final_position_first_sample_s": 5.6,
+    "speed_at_first_final_position_mps": 0.0115285111067183,
+    "overshoot_m": 1.5626287524947173,
+    "arrived": false,
+    "collision_events": 818,
+    "termination": "duration_limit",
+    "wall_seconds": 697.3700697000022
+  },
   "alternative_higher_dp_cost": true
 }

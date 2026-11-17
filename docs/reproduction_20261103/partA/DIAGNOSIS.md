@@ -2,6 +2,8 @@
 
 The replay uses the archived seed-10000 default from the 86 s route, source commit e8c0ed281ffa82580cf8b9c769a8a39ebb68dc81. It is an offline diagnostic. [Per-replan replay](stop_forensics.json), [derived calculations and SUMO flags](diagnosis_summary.json), [all restrictions and continuous motions](../stage5/runtime_route_evidence.zip).
 
+The observed ego reached its final position at 5.6 s with speed 0.011529 m/s. The first exact-zero speed sample followed at 5.7 s, with the front 1.562629 m beyond the first work-area entry. The run reached its simulated limit without arrival after 697.370 wall seconds and logged 818 collision notifications, including repeated notifications across ticks.
+
 At 4.1 s the raw reachable graph has 2693 nodes. No terminal-viable node remains. The first empty forward layer is 2, 0.2 s after the current state. Its last candidate is rejected by both the work-area rule and the corresponding stopped-truck occupancy. From 5.1 s, those rules reject the root itself. The same condition persists at the recorded standstill replans through 85.1 s. Removing either duplicate source alone leaves the other prohibition active.
 
 ## Cause assessment

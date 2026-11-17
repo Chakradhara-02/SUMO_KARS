@@ -24,6 +24,7 @@ def main():
     replay=read(out/"stop_forensics.json");alternative=read(out/"alternative.json");kin=read(out/"kinematics.json")
     folder=ROOT/"results/raw/runtime_representative/construction_ngsim_small/KARS/10000"
     ego=pd.read_csv(folder/"ego.csv");actuation=read(folder/"actuation.json")
+    outcome=read(folder/"checkpoint.json")
     first=replay["rows"][0];x,vx,y,vy=first["state"]
     area=next(r for r in first["restrictions"] if r["source"].endswith("#work_truck_area"))
     from shapely import from_wkt
@@ -33,6 +34,9 @@ def main():
     left_escape=(-vy+math.sqrt(vy*vy+2*ay*(bounds[3]-y)))/ay
     distance=bounds[0]-x
     stop_distance=vx*vx/8
+    final=ego.iloc[-1]
+    stationary_position=ego[ego.x == final.x].iloc[0]
+    stopped=ego[(ego.speed == 0) & (ego.x == final.x)].iloc[0]
     entry=(vx-math.sqrt(vx*vx-8*distance))/4 if vx*vx>=8*distance else None
     target=next(a for a in actuation if abs(a["time"]-4)<1e-8)
     routes=ET.parse(folder/"traffic.rou.xml")
@@ -46,6 +50,12 @@ def main():
                        "commanded_speed":target["command_speed"],"observed_next_speed":target.get("observed_next_speed"),
                        "sumo_flags":target["before"]},
              "sumo_ego_comfortable_decel_mps2":decel,"planner_ax_lower_mps2":-4.,
+             "observed_stop":{"time_s":float(stopped.timestamp),"front_x_m":float(stopped.x),
+                              "final_position_first_sample_s":float(stationary_position.timestamp),
+                              "speed_at_first_final_position_mps":float(stationary_position.speed),
+                              "overshoot_m":float(stopped.x-bounds[0]),"arrived":outcome["arrived"],
+                              "collision_events":outcome["metrics"]["collision_events"],
+                              "termination":outcome["termination"],"wall_seconds":outcome["wall_seconds"]},
              "alternative_higher_dp_cost":alternative["alternative_chain_cost"]>alternative["default_chain_cost"]}
     save(out/"diagnosis_summary.json",summary)
     fig,axes=plt.subplots(2,2,figsize=(10,6),layout="constrained")
@@ -67,6 +77,8 @@ def main():
     text=f"""# Part A construction diagnosis
 
 The replay uses the archived seed-10000 default from the 86 s route, source commit {replay['commit']}. It is an offline diagnostic. [Per-replan replay](stop_forensics.json), [derived calculations and SUMO flags](diagnosis_summary.json), [all restrictions and continuous motions](../stage5/runtime_route_evidence.zip).
+
+The observed ego reached its final position at {stationary_position.timestamp:g} s with speed {stationary_position.speed:.6f} m/s. The first exact-zero speed sample followed at {stopped.timestamp:g} s, with the front {stopped.x-bounds[0]:.6f} m beyond the first work-area entry. The run reached its simulated limit without arrival after {outcome['wall_seconds']:.3f} wall seconds and logged {outcome['metrics']['collision_events']} collision notifications, including repeated notifications across ticks.
 
 At 4.1 s the raw reachable graph has {first['raw_nodes']} nodes. No terminal-viable node remains. The first empty forward layer is {first['first_empty_forward_layer']}, 0.2 s after the current state. Its last candidate is rejected by both the work-area rule and the corresponding stopped-truck occupancy. From 5.1 s, those rules reject the root itself. The same condition persists at the recorded standstill replans through 85.1 s. Removing either duplicate source alone leaves the other prohibition active.
 
