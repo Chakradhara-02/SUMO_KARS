@@ -34,6 +34,17 @@ def vertices(geometry):
     raise ValueError('Expected one convex axial geometry')
 
 
+def axial_parts(geometry):
+    """Preserve each primitive of an axial intersection as an alternative.
+
+    GEOS can return collections with boundary fragments even when intersecting
+    convex inputs. Never bridge components with a hull or drop small fragments.
+    """
+    if geometry.is_empty:return []
+    if geometry.geom_type in ('Polygon','LineString','Point'):return [geometry]
+    return [part for component in geometry.geoms for part in axial_parts(component)]
+
+
 def advance_axis(geometry, dt, lower, upper):
     """Exact A_axis P (+) B_axis [lower,upper], including degenerate sets."""
     v = vertices(geometry)

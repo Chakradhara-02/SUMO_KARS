@@ -41,8 +41,9 @@ def connected_unions(geometries):
 
 def drivable_areas(viable):
     areas=nx.DiGraph();membership={}
-    for k in range(viable.graph['horizon']+1):
-        nodes=[n for n in viable if viable.nodes[n]['layer']==k]
+    layers=[[] for _ in range(viable.graph['horizon']+1)]
+    for n,data in viable.nodes(data=True):layers[data['layer']].append(n)
+    for k,nodes in enumerate(layers):
         regions=connected_unions([viable.nodes[n]['cell'].position for n in nodes])
         for index,region in enumerate(regions):
             members=frozenset(n for n in nodes if region.covers(viable.nodes[n]['cell'].position))

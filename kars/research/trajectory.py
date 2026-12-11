@@ -84,7 +84,7 @@ def _roots(a,b,c,dt):
 def segment_valid(state,control,dt,restrictions,allowed=None):
     """Legacy floating-point event-partition check for quadratic point motion.
 
-    The known narrow speed/time boundary gap is preserved for comparison.
+    Speed roots and membership share the nominal open interval endpoints.
     The optional interval alternative is in safety.py. Callers inflate bodies.
     """
     p=np.array([state.x,state.y]);v=np.array([state.vx,state.vy]);u=np.asarray(control)
@@ -121,7 +121,7 @@ def segment_valid(state,control,dt,restrictions,allowed=None):
                 if math.isfinite(limit):extra.extend(_roots(0,u[0],state.vx-limit,dt))
         for t in probes_for(r.region,origin,relative,extra,relative_acceleration):
             if r.active and not r.active[0]<=state.time+t<r.active[1]:continue
-            if r.prohibited_velocity and not r.prohibited_velocity[0]+1e-8<state.vx+u[0]*t<r.prohibited_velocity[1]:continue
+            if r.prohibited_velocity and not r.prohibited_velocity[0]<state.vx+u[0]*t<r.prohibited_velocity[1]:continue
             if r.region.covers(Point(*(origin+relative*t+.5*relative_acceleration*t*t))):return False
     return True
 

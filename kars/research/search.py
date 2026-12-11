@@ -6,7 +6,7 @@ import time
 import networkx as nx
 from shapely.ops import unary_union
 from .costs import center_velocity
-from .reachability import advance_axis
+from .reachability import advance_axis,axial_parts
 
 
 @dataclass
@@ -70,18 +70,22 @@ def witness_dynamic_programming(graph,model,weights,road_center,reference_region
             if x.is_empty or y.is_empty:continue
             dv=velocity[child]-velocity[node];cost=label['cost']+base[child]+weights.velocity*math.hypot(*dv)
             current=labels.setdefault(child,[])
-            if any(a['cost']<=cost and a['x'].covers(x) and a['y'].covers(y) for a in current):continue
-            dominated=[a for a in current if cost<=a['cost'] and x.covers(a['x']) and y.covers(a['y'])]
-            for a in dominated:a['active']=False;current.remove(a)
-            following={'node':child,'cost':cost,'x':x,'y':y,'parent':label,'active':True}
-            current.append(following);created+=1;heapq.heappush(queue,(cost+suffix[child],created,following))
-            if max_labels is not None and created>max_labels:raise SearchBudgetExceeded('Continuous-witness multitree label budget exhausted')
+            for x_part in axial_parts(x):
+                for y_part in axial_parts(y):
+                    if any(a['cost']<=cost and a['x'].covers(x_part) and a['y'].covers(y_part) for a in current):continue
+                    dominated=[a for a in current if cost<=a['cost'] and x_part.covers(a['x']) and y_part.covers(a['y'])]
+                    for a in dominated:a['active']=False;current.remove(a)
+                    following={'node':child,'cost':cost,'x':x_part,'y':y_part,'parent':label,'active':True}
+                    current.append(following);created+=1;heapq.heappush(queue,(cost+suffix[child],created,following))
+                    if max_labels is not None and created>max_labels:raise SearchBudgetExceeded('Continuous-witness multitree label budget exhausted')
     return SearchResult([],math.inf,{n:min(a['cost'] for a in items) for n,items in labels.items()})
 
 
 def layer_regions(graph):
-    return {k:unary_union([graph.nodes[n]['cell'].position for n in graph if graph.nodes[n]['layer']==k])
-            for k in range(graph.graph['horizon']+1)}
+    layers=[[] for _ in range(graph.graph['horizon']+1)]
+    for _,data in graph.nodes(data=True):layers[data['layer']].append(data['cell'].position)
+    # Preserve each union's original geometry order, including empty layers.
+    return {k:unary_union(geometries) for k,geometries in enumerate(layers)}
 
 
 def dynamic_programming(graph,weights,road_center,reference_regions=None):

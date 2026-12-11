@@ -315,6 +315,25 @@ def _run_simulation(scenario='demo',algorithm='kars_delay',seed=1,duration=None,
         trace.close()
         connection.close()
     frame = pd.DataFrame(ego_rows)
+    if frame.empty:
+        if not stopped:
+            raise RuntimeError('No ego samples recorded.')
+        # Cancellation can arrive during initialization, before any ego exists.
+        # Preserve an exportable zero-sample run with unavailable measurements.
+        pd.DataFrame(columns=Vehicle.__dataclass_fields__).to_csv(output/'ego.csv',index=False)
+        pd.DataFrame(traffic_rows).to_csv(output/'traffic.csv',index=False)
+        atomic_json(output/'plans.json',plans)
+        atomic_json(output/'events.json',events)
+        atomic_json(output/'timeline.json',world.timeline)
+        kg.export(output)
+        metrics = {'scenario':scenario, 'algorithm':algorithm, 'seed':seed,
+                   'end_reason':'cancelled', 'final_time':0., 'sample_count':0,
+                   'arrived':0, 'success':0, 'collision_events':collisions,
+                   'average_speed':None, 'acceleration_rms':None, 'max_jerk':None,
+                   'metrics_scope':'cancelled before the first ego sample',
+                   'sumo_safety_enabled':True}
+        atomic_json(output/'metrics.json',metrics)
+        return metrics
     frame['jerk'] = frame.acceleration.diff().fillna(0)/config['simulation_dt']
     frame.to_csv(output/'ego.csv',index=False)
     pd.DataFrame(traffic_rows).to_csv(output/'traffic.csv',index=False)

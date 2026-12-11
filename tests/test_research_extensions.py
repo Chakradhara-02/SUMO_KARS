@@ -15,7 +15,7 @@ def test_narrow_time_speed_witness_is_rejected_by_interval_checker():
     rule=Restriction('spatial_temporal_speed',box(-1,-1,1,1),'narrow',
                      (.5,math.inf),(.5,.500000015))
     state=PointState(0,0,0,0)
-    assert segment_valid(state,(1,0),1,[rule])
+    assert not segment_valid(state,(1,0),1,[rule])
     assert not conservative_segment_valid(state,(1,0),1,[rule])
     assert checker_for('legacy') is segment_valid
     assert checker_for('conservative') is conservative_segment_valid
@@ -73,7 +73,7 @@ def test_resource_budget_censors_before_launch(monkeypatch,tmp_path):
     monkeypatch.setattr(benchmark,"hashes",lambda:{"fixture":"only"})
     monkeypatch.setattr(benchmark,"commit",lambda:"fixture")
     monkeypatch.setattr(benchmark.subprocess,"Popen",lambda *a,**k:pytest.fail("worker launched above RAM ceiling"))
-    row=benchmark.run_worker({"duration":1},1)
+    row=benchmark.run_worker({"duration":1},1,memory_wait_seconds=0)
     assert row["status"]=="CENSORED" and row["termination"]=="memory_limit"
     assert row["arrived"] is None
 

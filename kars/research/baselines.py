@@ -44,32 +44,55 @@ def valid_controls(state,controls,model,restrictions,allowed,segment_checker='le
     return states
 
 
-def geometric_astar(graph,target,model):
+def _axial_parts(geometry):
+    """Keep multipart intersections as separate prefix alternatives.
+
+    Convexifying the union could connect states absent from the intersection.
+    GEOS may return points or dangling lines at nearly coincident boundaries.
+    """
+    if geometry.is_empty:
+        return []
+    if geometry.geom_type in ('Polygon', 'LineString', 'Point'):
+        return [geometry]
+    return [part for component in geometry.geoms for part in _axial_parts(component)]
+
+
+def geometric_astar(graph,target,model,diagnostics=None,*,max_seconds=20.,max_labels=50000):
     """A* axial-prefix labels prevent pairwise lattice links inventing history."""
+    began=time.perf_counter()
+    details=diagnostics if diagnostics is not None else {}
+    def finish(termination,chain=(),labels_generated=0):
+        details.update(termination=termination,elapsed_seconds=time.perf_counter()-began,
+                       labels_generated=labels_generated,max_seconds=max_seconds,max_labels=max_labels)
+        return list(chain)
     root=graph.graph['root'];suffix={target:0.}
     for n in reversed(list(nx.topological_sort(graph))):
         choices=[graph.edges[n,c]['weight']+suffix[c] for c in graph.successors(n) if c in suffix]
         if choices:suffix[n]=min(choices)
-    if root not in suffix:return []
+    if root not in suffix:return finish('unreachable_target')
     cell=graph.nodes[root]['cell'];first=(root,cell.longitudinal,cell.lateral,None,0.)
     queue=[(suffix[root],0.,0,first)];serial=0;labels={};start=time.perf_counter()
     while queue:
-        if serial>50000 or time.perf_counter()-start>20:return []
+        if serial>max_labels:return finish('label_budget_exhausted',labels_generated=serial)
+        if time.perf_counter()-start>max_seconds:return finish('time_budget_exhausted',labels_generated=serial)
         _,_,_,label=heapq.heappop(queue);node,x,y,parent,cost=label
         if node==target:
             chain=[]
             while label is not None:chain.append(label[0]);label=label[3]
-            return list(reversed(chain))
+            return finish('found',reversed(chain),serial)
         xx=advance_axis(x,model.dt,model.inputs.lower[0],model.inputs.upper[0]);yy=advance_axis(y,model.dt,model.inputs.lower[1],model.inputs.upper[1])
         for child in graph.successors(node):
             if child not in suffix:continue
             cell=graph.nodes[child]['cell'];a=xx.intersection(cell.longitudinal);b=yy.intersection(cell.lateral)
-            if a.is_empty or b.is_empty:continue
             g=cost+graph.edges[node,child]['weight'];previous=labels.setdefault(child,[])
-            if any(c<=g and u.covers(a) and v.covers(b) for c,u,v in previous):continue
-            previous.append((g,a,b));serial+=1;following=(child,a,b,label,g)
-            heapq.heappush(queue,(g+suffix[child],-g,serial,following))
-    return []
+            for x_part in _axial_parts(a):
+                for y_part in _axial_parts(b):
+                    if any(c<=g and u.covers(x_part) and v.covers(y_part) for c,u,v in previous):
+                        continue
+                    previous.append((g,x_part,y_part));serial+=1
+                    following=(child,x_part,y_part,label,g)
+                    heapq.heappush(queue,(g+suffix[child],-g,serial,following))
+    return finish('exhausted',labels_generated=serial)
 
 
 def cell_inequalities(cell):
@@ -116,19 +139,32 @@ class MatchedPlanner:
             t=time.perf_counter();adjusted=adjust_reachable_set(raw,rules,allowed);adjustment=(time.perf_counter()-t)*1000
             result=ResearchPlan(raw,adjusted,None,None,None,rules,{'projection':projection,'adjustment':adjustment},'No A* path')
             result.method='ASTAR'
+            result.search_diagnostics={'termination':'no_terminal_viable_graph'}
             if adjusted.failure:return result
-            graph=adjusted.graph;last=max(d['layer'] for _,d in graph.nodes(data=True));terminals=[n for n,d in graph.nodes(data=True) if d['layer']==last]
-            maximum=max(graph.nodes[n]['cell'].position.centroid.x for n in terminals)
-            target=min((n for n in terminals if graph.nodes[n]['cell'].position.centroid.x>=maximum-1e-8),key=lambda n:graph.nodes[n]['cell'].position.centroid.distance(center))
-            goal=graph.nodes[target]['cell'].position.centroid
-            for a,b in graph.edges:graph.edges[a,b]['weight']=graph.nodes[a]['cell'].position.centroid.distance(graph.nodes[b]['cell'].position.centroid)
-            chain=geometric_astar(graph,target,self.base.model)
-            if not chain:return result
-            result.search=SearchResult(chain,0.,{});result.trajectory=unsmoothed_chain(state,chain,graph,self.base.model,rules,allowed,self.base.segment_checker)
-            result.reason='validated unsmoothed A* LP witness' if result.feasible else 'A* selected chain has no continuous safe witness'
-            result.timings_ms['search_and_lp']=(time.perf_counter()-start)*1000-projection-adjustment
-            return result
+            search_started=time.perf_counter()
+            try:
+                return self._astar_trajectory(result,state,allowed,center,rules)
+            finally:
+                result.timings_ms['search_and_lp']=(time.perf_counter()-search_started)*1000
         if self.method!='FRENET':raise ValueError('Unknown matched baseline')
+        return self._frenet(state,restrictions,allowed,start,length,width)
+
+    def _astar_trajectory(self,result,state,allowed,center,rules):
+        adjusted=result.adjustment
+        graph=adjusted.graph;last=max(d['layer'] for _,d in graph.nodes(data=True));terminals=[n for n,d in graph.nodes(data=True) if d['layer']==last]
+        maximum=max(graph.nodes[n]['cell'].position.centroid.x for n in terminals)
+        target=min((n for n in terminals if graph.nodes[n]['cell'].position.centroid.x>=maximum-1e-8),key=lambda n:graph.nodes[n]['cell'].position.centroid.distance(center))
+        for a,b in graph.edges:graph.edges[a,b]['weight']=graph.nodes[a]['cell'].position.centroid.distance(graph.nodes[b]['cell'].position.centroid)
+        result.search_diagnostics={}
+        chain=geometric_astar(graph,target,self.base.model,result.search_diagnostics)
+        if not chain:
+            result.reason='A* '+result.search_diagnostics['termination']
+            return result
+        result.search=SearchResult(chain,0.,{});result.trajectory=unsmoothed_chain(state,chain,graph,self.base.model,rules,allowed,self.base.segment_checker)
+        result.reason='validated unsmoothed A* LP witness' if result.feasible else 'A* selected chain has no continuous safe witness'
+        return result
+
+    def _frenet(self,state,restrictions,allowed,start,length,width):
         rules=[configuration_space(r,length,width,self.base.inflation_margin) for r in current_frame(restrictions,state.time)]
         model=self.base.model;n=self.base.offline.steps;T=n*model.dt;candidates=[]
         for ax in (-2.,0.,1.):

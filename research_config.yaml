@@ -23,6 +23,9 @@ trajectory_solver: osqp
 # Selected by the pre-registered full-fixture rejection count. Paper names SQP;
 # direct convex QP is a documented reconstruction deviation. SQP/hybrid selectable.
 paper_consistent_actuation: false
+# Intersect longitudinal prediction limits with the actual ego XML type.
+# legacy retains the earlier bounds for explicitly labeled comparisons.
+tracking_policy: actuator_bounds
 # Explicit engineering interpretation of the paper's situational assessment.
 # Disabled until the operator elects to relax unoccupied construction/markings;
 # road boundaries, signals and protected participants can never be relaxed.

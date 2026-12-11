@@ -1,0 +1,35 @@
+{
+  "geometry_type": "GeometryCollection",
+  "wkt": "GEOMETRYCOLLECTION (LINESTRING (126.30345248493614 7.416101345800966, 126.30345248493614 7.416101345800967), POLYGON ((125.45411915160282 6.202768012467696, 125.6816191516028 6.552768012467697, 126.23695248493593 7.346101345800739, 126.30345248493614 7.416101345800966, 126.30345248493614 6.816101345801059, 126.29789692938061 6.7605457902457395, 126.21595248493607 6.432768012467572, 126.09345248493607 6.082768012467572, 125.93595248493608 5.732768012467594, 125.7434524849361 5.382768012467632, 125.30345248493614 4.649434679134365, 125.30345248493614 5.928828618528271, 125.45411915160282 6.202768012467696)))",
+  "is_valid": true,
+  "parts": [
+    {
+      "type": "LineString",
+      "bounds": [
+        126.30345248493614,
+        7.416101345800966,
+        126.30345248493614,
+        7.416101345800967
+      ],
+      "area": 0.0,
+      "length": 8.881784197001252e-16
+    },
+    {
+      "type": "Polygon",
+      "bounds": [
+        125.30345248493614,
+        4.649434679134365,
+        126.30345248493614,
+        7.416101345800966
+      ],
+      "area": 1.162674528619489,
+      "length": 6.077384509301618
+    }
+  ],
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\outputs\\diagnose_step5_geometry.py\", line 15, in capture\n    try:return original(geometry)\n  File \"C:\\Users\\srini\\Downloads\\TRAFFIC\\SUMO_PROJECT\\SUMO_PROJECT\\SUMO_KARS final version\\kars\\research\\reachability.py\", line 34, in vertices\n    raise ValueError('Expected one convex axial geometry')\nValueError: Expected one convex axial geometry\n",
+  "diagnostic_only": true,
+  "duration_limit": 3.0,
+  "seed": 10002,
+  "layer": 15,
+  "node": "(15, -1, 0)"
+}

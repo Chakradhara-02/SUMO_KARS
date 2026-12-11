@@ -1,13 +1,18 @@
 """Matched resumable trials. Command: python tools/campaigns/benchmark.py --trials 5."""
 import argparse,concurrent.futures,copy,json,math,os,subprocess,sys,time
+import threading
+import traceback
 from pathlib import Path
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tools.campaigns.native import base,trial_folder
 from tools.campaigns.common import save,record,commit,hashes,tests
 from kars.research.sumo import prepare_offline
+from tools.campaigns.resources import MemoryRecorder
 
 METHODS=('KARS','RS','ASTAR','FRENET')
+WORKER_CAP=10
+_WORKER_SLOTS=threading.BoundedSemaphore(WORKER_CAP)
 
 
 def system_memory_fraction():
@@ -77,7 +82,32 @@ def specs(campaign,trials,selected=None,full_route=False):
     return rows
 
 
-def run_worker(spec,timeout):
+def _terminate_worker(process):
+    if process.poll() is not None:
+        return
+    if os.name=='nt':
+        result=subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],
+            capture_output=True,timeout=5,creationflags=subprocess.CREATE_NO_WINDOW)
+        if result.returncode and process.poll() is None:
+            raise RuntimeError('Could not terminate owned campaign worker')
+    else:
+        import signal
+        os.killpg(process.pid,signal.SIGTERM)
+    process.wait(timeout=5)
+
+
+def _worker_provenance():
+    """Keep failure records writable even when process creation is unavailable."""
+    result={}
+    for name,reader in (('commit',commit),('source_sha256',hashes)):
+        try:result[name]=reader()
+        except Exception as error:
+            result[name]=None
+            result.setdefault('provenance_errors',{})[name]=type(error).__name__+': '+str(error)
+    return result
+
+
+def _run_worker(spec,timeout,memory_limit,memory_wait_seconds):
     folder=trial_folder(spec);folder.mkdir(parents=True,exist_ok=True)
     checkpoint=folder/'checkpoint.json'
     if checkpoint.exists():
@@ -87,49 +117,95 @@ def run_worker(spec,timeout):
         return row
     file=folder/'spec.json';save(file,spec);start=time.perf_counter()
     peak_memory=system_memory_fraction()
-    if peak_memory is not None and peak_memory>.8:
-        row={'spec':spec,'status':'CENSORED','termination':'memory_limit','error':'host RAM exceeds declared 80% ceiling',
-             'wall_seconds':0.,'simulated_limit_seconds':spec['duration'],'simulated_seconds':None,'arrived':None,
-             'peak_host_memory_fraction':peak_memory,'commit':commit(),'source_sha256':hashes(),'timeout_seconds':timeout}
-        save(checkpoint,row)
-        return row
+    waiting=time.perf_counter()
+    while peak_memory is not None and peak_memory>memory_limit:
+        elapsed=time.perf_counter()-waiting
+        save(folder/'status.json',{'state':'waiting_resources','time':0.,
+             'host_memory_fraction':peak_memory,'memory_limit':memory_limit,'resource_wait_seconds':elapsed})
+        if elapsed>=memory_wait_seconds:
+            row={'spec':spec,'status':'CENSORED','termination':'memory_limit',
+                 'error':'host RAM unavailable before launch','worker_launched':False,
+                 'wall_seconds':time.perf_counter()-start,'simulated_limit_seconds':spec['duration'],
+                 'simulated_seconds':None,'arrived':None,'peak_host_memory_fraction':peak_memory,
+                 **_worker_provenance(),'timeout_seconds':timeout,
+                 'resource_policy':{'memory_limit':memory_limit,'worker_cap':WORKER_CAP,
+                                    'preflight_wait_seconds':memory_wait_seconds}}
+            save(folder/'status.json',{'state':'censored','time':0.,'end_reason':'memory_limit'})
+            save(checkpoint,row)
+            return row
+        time.sleep(min(.5,max(0.,memory_wait_seconds-elapsed)))
+        peak_memory=system_memory_fraction()
+    resource_wait_seconds=time.perf_counter()-waiting
+    start=time.perf_counter()
     with (folder/'console.txt').open('w',encoding='utf-8') as stream:
         process=subprocess.Popen([sys.executable,str(ROOT/'tools/campaigns/native.py'),'--spec',str(file)],cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,
             creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0,start_new_session=os.name!='nt')
+        recorder=MemoryRecorder(folder,process.pid)
         termination=None
-        while process.poll() is None:
-            memory=system_memory_fraction()
-            if memory is not None:peak_memory=max(peak_memory or 0,memory)
-            if memory is not None and memory>.8:
-                termination='memory_limit';break
-            remaining=timeout-(time.perf_counter()-start)
-            if remaining<=0:
-                termination='wall_timeout';break
-            try:process.wait(timeout=min(1.,remaining))
-            except subprocess.TimeoutExpired:pass
+        try:
+            while process.poll() is None:
+                memory=system_memory_fraction()
+                if memory is not None:peak_memory=max(peak_memory or 0,memory)
+                recorder.sample(time.perf_counter()-start,memory)
+                if memory is not None and memory>memory_limit:
+                    termination='memory_limit';break
+                remaining=timeout-(time.perf_counter()-start)
+                if remaining<=0:
+                    termination='wall_timeout';break
+                try:process.wait(timeout=min(1.,remaining))
+                except subprocess.TimeoutExpired:pass
+        except Exception:
+            _terminate_worker(process)
+            raise
         if termination:
-            if os.name=='nt':subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-            else:
-                import signal
-                os.killpg(process.pid,signal.SIGTERM)
-            process.wait()
+            _terminate_worker(process)
             progress = folder/'status.json'
             simulated = json.loads(progress.read_text()).get('time') if progress.exists() else None
             save(folder/'status.json',{'state':'censored','time':simulated,'end_reason':termination})
             save(checkpoint,{'spec':spec,'status':'CENSORED','error':'per-trial wall timeout' if termination=='wall_timeout' else 'host RAM exceeds declared 80% ceiling','wall_seconds':time.perf_counter()-start,
                 'termination':termination,'simulated_limit_seconds':spec['duration'],'simulated_seconds':simulated,'arrived':None,
-                'commit':commit(),'source_sha256':hashes(),'timeout_seconds':timeout})
+                **_worker_provenance(),'timeout_seconds':timeout})
     if not checkpoint.exists():save(checkpoint,{'spec':spec,'status':'FAILED','error':f'worker exit {process.returncode}',
         'termination':'worker_error','simulated_limit_seconds':spec['duration'],'simulated_seconds':None,'arrived':None,
-        'commit':commit(),'source_sha256':hashes(),'wall_seconds':time.perf_counter()-start})
+        **_worker_provenance(),'wall_seconds':time.perf_counter()-start})
     row=json.loads(checkpoint.read_text())
     row['peak_host_memory_fraction']=peak_memory
     row['timeout_seconds']=timeout
+    row['worker_launched']=True
+    row['resource_wait_seconds']=resource_wait_seconds
+    row['resource_observation']=recorder.summary()
+    row['resource_policy']={'memory_limit':memory_limit,'worker_cap':WORKER_CAP,'preflight_wait_seconds':memory_wait_seconds}
     save(checkpoint,row)
     return row
 
 
+def run_worker(spec,timeout,*,memory_limit=.8,memory_wait_seconds=60.):
+    """Bound coordinator concurrency, wait for RAM, and preserve launch errors."""
+    if not 0<memory_limit<=.8 or memory_wait_seconds<0 or timeout<=0:
+        raise ValueError('Invalid worker resource allowance')
+    folder=trial_folder(spec)
+    if (folder/'checkpoint.json').exists():
+        return _run_worker(spec,timeout,memory_limit,memory_wait_seconds)
+    with _WORKER_SLOTS:
+        began=time.perf_counter()
+        try:
+            return _run_worker(spec,timeout,memory_limit,memory_wait_seconds)
+        except Exception as error:
+            folder.mkdir(parents=True,exist_ok=True)
+            (folder/'coordinator_error.txt').write_text(traceback.format_exc(),encoding='utf-8')
+            row={'spec':spec,'status':'FAILED','termination':'worker_error',
+                 'error':str(error),'error_type':type(error).__name__,
+                 'wall_seconds':time.perf_counter()-began,'simulated_limit_seconds':spec['duration'],
+                 'simulated_seconds':None,'arrived':None,**_worker_provenance(),
+                 'timeout_seconds':timeout,'resource_policy':{'memory_limit':memory_limit,
+                 'worker_cap':WORKER_CAP,'preflight_wait_seconds':memory_wait_seconds}}
+            save(folder/'status.json',{'state':'failed','time':None,'end_reason':'worker_error','error':str(error)})
+            save(folder/'checkpoint.json',row)
+            return row
+
+
 def main(args):
+    if not 1<=args.workers<=WORKER_CAP:raise ValueError(f'Workers must be between1 and{WORKER_CAP}')
     out=ROOT/'docs/reproduction_20261103/stage5';rows=specs(args.campaign,args.trials,args.conditions,full_route=True)
     for steps in (30,60):
         if not (out/f'offline_{steps}.json').exists():prepare_offline(out/f'offline_{steps}.json',{'steps':steps})

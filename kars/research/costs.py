@@ -43,11 +43,13 @@ def subcorridor_cost(previous,current,layer_region,road_center,weights):
 
 def merge_subcorridor(graph,chain,dp_costs,threshold):
     if not math.isfinite(threshold) or threshold<0:raise ValueError('Explicit nonnegative merge threshold required')
-    merged=[]
+    merged=[];by_layer={}
+    for node,data in graph.nodes(data=True):
+        if node in dp_costs:by_layer.setdefault(data['layer'],[]).append(node)
     for selected in chain:
         layer=graph.nodes[selected]['layer'];region=graph.nodes[selected]['cell'].position
         members={selected}
-        candidates=[n for n in graph if n!=selected and graph.nodes[n]['layer']==layer and n in dp_costs
+        candidates=[n for n in by_layer.get(layer,[]) if n!=selected
                     and abs(dp_costs[n]-dp_costs[selected])<threshold]
         changed=True
         while changed:

@@ -19,6 +19,23 @@ class Adjustment:
     failure: bool
 
 
+def ordered_induced_copy(graph,nodes):
+    """Copy a DiGraph's induced subgraph without per-edge view filters.
+
+    Obtain node order from the original NetworkX view: for small node filters
+    NetworkX can iterate the filter set, so using source order instead would
+    change DP tie breaking. Attribute dictionaries remain shallow copies,
+    exactly like subgraph(...).copy().
+    """
+    order=list(graph.subgraph(nodes));retained=set(order)
+    result=graph.__class__();result.graph.update(graph.graph)
+    node_data=graph.nodes;adjacency=graph.adj
+    result.add_nodes_from((n,node_data[n].copy()) for n in order)
+    result.add_edges_from((a,b,data.copy()) for a in order
+                          for b,data in adjacency[a].items() if b in retained)
+    return result
+
+
 def adjust_reachable_set(raw,restrictions,allowed_region=None):
     horizon=raw.graph['horizon'];root=raw.graph['root']
     layers=[[] for _ in range(horizon+1)]
@@ -82,7 +99,7 @@ def adjust_reachable_set(raw,restrictions,allowed_region=None):
     for k in range(horizon-1,-1,-1):
         viable[k] &= np.asarray(transitions[k].T@viable[k+1],dtype=bool)
     keep={node for layer,mask in zip(layers,viable) for node,retained in zip(layer,mask) if retained}
-    graph=raw.subgraph(keep).copy()
+    graph=ordered_induced_copy(raw,keep)
     return Adjustment(graph,layers,prohibited,forward,viable,transitions,rejected,
                       root not in graph or not viable[-1].any())
 

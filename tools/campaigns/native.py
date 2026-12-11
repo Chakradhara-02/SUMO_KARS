@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tools.campaigns.common import save,commit,hashes
 from tools.reports.axis_metrics import road_axis_metrics
-from kars.research.sumo import prepare_offline
+from kars.research.sumo import prepare_offline,InitializationError
 from kars.research.stage2 import prepare_stage2_network,paper_construction_areas
 from kars.simulation import run_simulation
 
@@ -65,6 +65,9 @@ def execute(spec):
                 row.update(termination='simulator_failure',error='demand exhausted before destination arrival')
     except Exception as error:
         (folder/'error.txt').write_text(traceback.format_exc(),encoding='utf-8');row.update(status='FAILED',error=str(error))
+        if isinstance(error,InitializationError):
+            row.update(termination='initialization_error',initialization=error.evidence,
+                       simulated_seconds=error.evidence['observation_time'])
     row['wall_seconds']=time.perf_counter()-started
     if source!=hashes():row.update(status='FAILED',error='Source changed during measurement',termination='worker_error')
     save(checkpoint,row);return row

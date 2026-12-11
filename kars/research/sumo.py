@@ -30,7 +30,51 @@ from .trajectory import TrajectoryWeights
 from .planner import ResearchPlanner
 from .traffic_models import IDMParameters,IDMMOBILController
 from .metrics import sample_metrics
+from .rdf_io import serialize_trig
 from .restrictions import restriction_at
+
+
+class InitializationError(RuntimeError):
+    """Requested initial scene was not admitted; no delayed-window substitution."""
+    def __init__(self, evidence):
+        self.evidence=evidence
+        super().__init__('Ego initialization failed: '+evidence['reason'])
+
+
+def check_initial_insertion(connection, ego_node, now, output):
+    """Fail closed if SUMO queues the requested initial scene past its due tick.
+
+    SUMO reports the completed tick at now, but insertion for that tick is
+    attempted at its beginning. An ordinary depart=0 is first observed at dt.
+    The native departure time, rather than observation time, detects delay.
+    No insertion, car-following or junction safety option is overridden.
+    """
+    expected=float(ego_node.get('depart','0'))
+    if now<=expected+1e-8:return False
+    present='ego' in connection.vehicle.getIDList()
+    actual=connection.vehicle.getDeparture('ego') if present else None
+    evidence={'requested_departure_time':expected,'observation_time':now,
+        'actual_departure_time':actual,'requested_position':ego_node.get('departPos'),
+        'requested_speed':ego_node.get('departSpeed'),'requested_lane':ego_node.get('departLane'),
+        'ego_present':present,'pending_vehicles':list(connection.simulation.getPendingVehicles()),
+        'signals':{name:connection.trafficlight.getRedYellowGreenState(name)
+                   for name in connection.trafficlight.getIDList()},
+        'policy':'strict initial scene; SUMO insertion checks unchanged'}
+    if present:
+        evidence.update(observed_position=list(connection.vehicle.getPosition('ego')),
+            observed_speed=connection.vehicle.getSpeed('ego'),
+            observed_lane=connection.vehicle.getLaneID('ego'))
+    passed=present and abs(actual-expected)<=1e-8
+    evidence['status']='admitted' if passed else 'initialization_error'
+    evidence['reason']='requested departure admitted' if passed else (
+        'ego queued by SUMO at the requested departure tick' if not present else
+        'ego departed later than requested')
+    atomic_json(output/'initialization.json',evidence)
+    if not passed:
+        atomic_json(output/'status.json',{'state':'failed','time':now,
+            'end_reason':'initialization_error','error':evidence['reason']})
+        raise InitializationError(evidence)
+    return True
 
 
 def settings(overrides=None):
@@ -55,6 +99,8 @@ def settings(overrides=None):
         raise ValueError('Inflation margin must be finite and nonnegative')
     if result.get('fallback_behavior','brake') not in ('brake','safe_previous_maneuver'):
         raise ValueError('Unknown fallback behavior')
+    if result.get('tracking_policy','actuator_bounds') not in ('legacy','actuator_bounds'):
+        raise ValueError('Unknown tracking policy')
     return result
 
 
@@ -197,9 +243,10 @@ def observe_knowledge(kg,connection,vehicles,ego,now,config,scenario):
             return
         if profile.get('kind') in ('red_to_green','green_to_red'):
             switch=profile['switch_seconds'];before,after=('r','G') if profile['kind']=='red_to_green' else ('G','r')
+            end=now+config['steps']*config['dt']+1
             schedule=[]
-            if now<switch:schedule.append((now,switch,before))
-            schedule.append((max(now,switch),now+config['steps']*config['dt']+1,after))
+            if now<switch:schedule.append((now,min(switch,end),before))
+            if switch<end:schedule.append((max(now,switch),end,after))
             stop=ego.x+distance-1
             kg.add_signal(name,box(stop,-10,stop+.1,1),color,schedule)
             return
@@ -222,6 +269,47 @@ def experiment_signal_state(profile,now,links,main_links=None):
     # Synthetic controlled main movement; conflicting movements stay red.
     indices=set(main_links if main_links is not None else range(min(2,links)))
     return ''.join('G' if green and i in indices else 'r' for i in range(links))
+
+
+def install_experiment_signals(connection, profile):
+    """Publish the actual schedule before SUMO checks departures at time zero."""
+    programs = {}
+    for signal in connection.trafficlight.getIDList():
+        links = connection.trafficlight.getControlledLinks(signal)
+        main = [i for i, movements in enumerate(links)
+                if any(a.startswith('in_') and b.startswith('out_') for a,b,_ in movements)]
+        initial = experiment_signal_state(profile, 0., len(links), main)
+        if initial is None or not main:
+            continue
+        kind = profile.get('kind')
+        switch = float(profile['switch_seconds']) if kind in ('red_to_green','green_to_red') else None
+        if switch is not None and (not math.isfinite(switch) or switch <= 0):
+            raise ValueError('Signal switch must be finite and positive')
+        phases = [traci.trafficlight.Phase(switch if switch is not None else 1e6, initial)]
+        if switch is not None:
+            phases.append(traci.trafficlight.Phase(1e6, experiment_signal_state(profile,switch,len(links),main)))
+        logic = traci.trafficlight.Logic('research_schedule', 0, 0, phases)
+        connection.trafficlight.setProgramLogic(signal, logic)
+        connection.trafficlight.setProgram(signal, logic.programID)
+        connection.trafficlight.setPhase(signal, 0)
+        programs[signal] = {'main_links':main, 'states':[p.state for p in phases],
+                            'durations':[p.duration for p in phases]}
+    return programs
+
+
+def actuator_tracking_config(config, vehicle_type):
+    """Intersect longitudinal planner bounds with the declared ego actuators."""
+    effective = dict(config)
+    accel = float(vehicle_type.get('accel'))
+    decel = float(vehicle_type.get('decel'))
+    speed = float(vehicle_type.get('maxSpeed'))
+    if not all(math.isfinite(v) and v > 0 for v in (accel,decel,speed)):
+        raise ValueError('Ego actuator limits must be finite and positive')
+    effective['acceleration_lower'] = [max(config['acceleration_lower'][0],-decel),config['acceleration_lower'][1]]
+    effective['acceleration_upper'] = [min(config['acceleration_upper'][0],accel),config['acceleration_upper'][1]]
+    effective['velocity_upper'] = [min(config['velocity_upper'][0],speed),config['velocity_upper'][1]]
+    model_for(effective)
+    return effective
 
 
 def _snapshot(plan,state,ego,kg,record_graphs=True,road=None):
@@ -264,6 +352,7 @@ def _snapshot(plan,state,ego,kg,record_graphs=True,road=None):
         'trajectory_objective':plan.trajectory.objective if plan.feasible else None,
         'backward_viability':'graph' if not plan.viability_diagnostics else plan.viability_diagnostics.get('scope','refinement failed; no certificate'),
         'continuous_viability':plan.viability_diagnostics,
+        'search_diagnostics':plan.search_diagnostics,
         'solver_diagnostics':plan.trajectory.solver_diagnostics if plan.trajectory else None,
         'offline_required':True,'relaxed_sources':plan.relaxed_sources,
         'infrastructure_relaxation_would_trigger':plan.infrastructure_relaxation_would_trigger},
@@ -275,14 +364,7 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
     from kars.simulation import collect
     config=settings(overrides);model=model_for(config)
     cache=Path(legacy_config.get('research_cache') or ROOT/'research_cache/pointmass.json')
-    planner=ResearchPlanner(cache,model,config['steps'],config['grid'],CostWeights(*config['alpha']),
-                            TrajectoryWeights(*config['beta'],reading=config.get('trajectory_objective_reading','three_weights')),config['merge_threshold'],config.get('emergency_relax_infrastructure',False),
-                            corridor_revision=config.get('corridor_revision',True),continuous_viability=config.get('continuous_viability',False),
-                            trajectory_solver=config.get('trajectory_solver','hybrid'),continuous_viability_mode=config.get('continuous_viability_mode','bounds'),
-                            inflation_margin=config.get('inflation_margin',0.),segment_checker=config.get('segment_checker','legacy'))
-    if config.get('research_method','KARS')!='KARS':
-        from .baselines import MatchedPlanner
-        planner=MatchedPlanner(planner,config['research_method'])
+    OfflineReachability.load(cache,model,config['steps'],config['grid'])
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
     net=Path(config.get('network_file',ROOT/'sumo/network/road.net.xml'))
     lanes=config.get('road_lanes',3);lane_width=config.get('lane_width',3.2)
@@ -343,6 +425,25 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
         aligned.set('maxSpeedLat',str(max(map(abs,model.states.velocity_lower[1:]+model.states.velocity_upper[1:]))))
         aligned.set('lcAccelLat',str(max(abs(model.inputs.lower[1]),abs(model.inputs.upper[1]))))
         aligned.set('latAlignment','center');tree.getroot().insert(0,aligned);ego_node.set('type','paper_ego_actuation')
+    requested_config = dict(config)
+    if config.get('tracking_policy','actuator_bounds') == 'actuator_bounds':
+        ego_node=tree.getroot().find("vehicle[@id='ego']")
+        ego_type=tree.getroot().find(f"vType[@id='{ego_node.get('type')}']")
+        config=actuator_tracking_config(config,ego_type)
+        effective_model=model_for(config)
+        if effective_model.inputs != model.inputs:
+            key=json.dumps({k:config[k] for k in ('dt','steps','grid','acceleration_lower','acceleration_upper')},sort_keys=True)
+            cache=ROOT/'research_cache'/('actuator_'+hashlib.sha256(key.encode()).hexdigest()+'.json')
+            if not cache.exists():prepare_offline(cache,config)
+        model=effective_model
+    planner=ResearchPlanner(cache,model,config['steps'],config['grid'],CostWeights(*config['alpha']),
+                            TrajectoryWeights(*config['beta'],reading=config.get('trajectory_objective_reading','three_weights')),config['merge_threshold'],config.get('emergency_relax_infrastructure',False),
+                            corridor_revision=config.get('corridor_revision',True),continuous_viability=config.get('continuous_viability',False),
+                            trajectory_solver=config.get('trajectory_solver','hybrid'),continuous_viability_mode=config.get('continuous_viability_mode','bounds'),
+                            inflation_margin=config.get('inflation_margin',0.),segment_checker=config.get('segment_checker','legacy'))
+    if config.get('research_method','KARS')!='KARS':
+        from .baselines import MatchedPlanner
+        planner=MatchedPlanner(planner,config['research_method'])
     tree.write(routes)
     dt=min(config['dt'],legacy_config['simulation_dt']);label='research_'+str(time.time_ns())
     traci.start([binary('sumo-gui' if gui else 'sumo'),'-c',str(ROOT/'sumo/configs/demo.sumocfg'),'--net-file',str(net),
@@ -350,7 +451,12 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
         '--end',str(duration),'--step-length',str(dt),'--lateral-resolution','0.2',
         '--no-step-log','true','--duration-log.disable','true',
         '--tripinfo-output',str(output/'tripinfo.xml'),'--start','--quit-on-end'],label=label)
-    con=traci.getConnection(label);kg=static_knowledge(config);frame=RoadFrame()
+    con=traci.getConnection(label);kg=static_knowledge(config)
+    try:
+        signal_programs=install_experiment_signals(con,profile)
+    except Exception:
+        con.close()
+        raise
     oracle=None
     if config.get('infrastructure_channel'):
         from .communication import InfrastructureChannel
@@ -367,7 +473,9 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
         for lane in con.lane.getIDList():
             if lane.startswith(('in_','out_')):con.lane.setMaxSpeed(lane,22.2222222222)
     manifest=read_json(output/'manifest.json',{})
-    manifest.update(research_config=config,offline_sha256=hashlib.sha256(cache.read_bytes()).hexdigest(),
+    manifest.update(research_config=config,requested_research_config=requested_config,
+        tracking_policy=config.get('tracking_policy','actuator_bounds'),signal_programs=signal_programs,
+        offline_sha256=hashlib.sha256(cache.read_bytes()).hexdigest(),
         actual_delay=0.,actual_loss=0.,observation_model='perfect TraCI semantic observations',
         background_model='Python IDM/full MOBIL decisions with SUMO SL2015 actuator' if background else 'SUMO defaults',
         reconstruction_parameters=True,synthetic_alternative=True,sumo_version=con.getVersion()[1],
@@ -384,7 +492,8 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
         manifest['ngsim']=ngsim;atomic_json(output/'manifest.json',manifest)
     rows=[];traffic=[];plans=[];actuation=[];active=None;last_plan=-math.inf;arrived=False;collisions=0;cancelled=False
     previous_command=None;previous_state=None;previous_restrictions=[];now=0.;snapshot={};initialized=False
-    fault_events=[];takeover=False;last_feasible=None
+    fault_events=[];takeover=False;last_feasible=None;insertion_checked=False
+    initial_ego=tree.getroot().find("vehicle[@id='ego']")
     trace=(output/'trace.jsonl').open('w',encoding='utf-8')
     try:
         while now<duration and con.simulation.getMinExpectedNumber()>0:
@@ -393,12 +502,13 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
             if command.get('action')=='pause':
                 atomic_json(output/'status.json',{'state':'paused','time':now});time.sleep(.1);continue
             begin=time.perf_counter()
-            for signal in con.trafficlight.getIDList():
-                main_links=[i for i,connections in enumerate(con.trafficlight.getControlledLinks(signal))
-                            if any(a.startswith('in_') and b.startswith('out_') for a,b,_ in connections)]
-                value=experiment_signal_state(profile,con.simulation.getTime()+dt,len(con.trafficlight.getRedYellowGreenState(signal)),main_links)
-                if value is not None:con.trafficlight.setRedYellowGreenState(signal,value)
+            for signal,program in signal_programs.items():
+                value=experiment_signal_state(profile,con.simulation.getTime()+dt,len(program['states'][0]),program['main_links'])
+                if con.trafficlight.getRedYellowGreenState(signal) != value:
+                    con.trafficlight.setPhase(signal,program['states'].index(value))
             con.simulationStep();now=con.simulation.getTime()
+            if not insertion_checked:
+                insertion_checked=check_initial_insertion(con,initial_ego,now,output)
             collisions+=sum('ego' in (c.collider,c.victim) for c in con.simulation.getCollisions())
             if 'ego' in con.simulation.getArrivedIDList():arrived=True;break
             vehicles=collect(con,now);ego=next((v for v in vehicles if v.vehicle_id=='ego'),None)
@@ -433,7 +543,7 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
             if oracle is not None:
                 kg.finalize_frame()
                 observe_knowledge(oracle,con,vehicles,ego,now,config,scenario)
-            state=frame.observe(ego,now)
+            state=PointState(ego.x,ego.speed,ego.y,con.vehicle.getLateralSpeed('ego'),now)
             planned=now-last_plan>=config['replan_seconds']-1e-8
             semantic=None
             if planned:
@@ -471,13 +581,13 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
                         except ValueError:candidate=None
                         allowed=box(ego.length,road_low+ego.width/2,1000,road_high-ego.width/2)
                         if candidate is not None and model.states.contains(candidate) and conservative_segment_valid(state,control,dt,rules,allowed):
-                            target_speed=math.hypot(candidate.vx,candidate.vy);offset=candidate.y-state.y
+                            target_speed=candidate.vx;offset=candidate.y-state.y
                             fallback_source='validated_previous_maneuver'
             else:
                 last_feasible=active
                 index=min(len(active.trajectory.states)-1,max(1,round((now-last_plan+dt)/model.dt)))
                 target=active.trajectory.states[index]
-                target_speed=math.hypot(target.vx,target.vy);offset=target.y-ego.y
+                target_speed=target.vx;offset=target.y-ego.y
             if fallback and not takeover:
                 fault_events.append({'time':now,'event':'takeover_requested','reconstruction':True,
                                      'reason':active.reason if active else 'no active plan',
@@ -490,12 +600,12 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
                 from .actuation import sample_actuator
                 entry={'time':now,'observed_y':ego.y,'observed_speed':ego.speed,
                     'target_y':ego.y+offset,'requested_offset':offset,'command_speed':target_speed,
-                    'command_issued':bool(abs(offset)>.005 and ego.road_id in ('in','out')),
-                    'deadband_suppressed':bool(abs(offset)<=.005),'edge_suppressed':ego.road_id not in ('in','out'),
+                    'command_issued':ego.road_id in ('in','out'),
+                    'deadband_suppressed':False,'edge_suppressed':ego.road_id not in ('in','out'),
                     'fallback':fallback,'horizon_y':active.trajectory.states[-1].y if active and active.feasible else None,
                     'before':sample_actuator(con)}
             con.vehicle.setSpeed('ego',float(target_speed))
-            if abs(offset)>.005 and ego.road_id in ('in','out'):con.vehicle.changeSublane('ego',float(offset))
+            if ego.road_id in ('in','out'):con.vehicle.changeSublane('ego',float(offset))
             if config.get('record_actuation'):
                 entry['after']=sample_actuator(con);actuation.append(entry)
             if semantic is None:semantic=kg.restrictions()
@@ -550,8 +660,8 @@ def run_research(output,legacy_config,seed,duration,gui=False,control_file=None,
         exported=Dataset()
         for graph in (kg.static,kg.dynamic):
             for triple in graph:exported.graph(graph.identifier).add(triple)
-        exported.serialize(output/'knowledge.trig',format='trig')
-    else:kg.dataset.serialize(output/'knowledge.trig',format='trig')
+        serialize_trig(exported,output/'knowledge.trig')
+    else:serialize_trig(kg.dataset,output/'knowledge.trig')
     manifest['knowledge_export_scope']=config.get('knowledge_export','all')
     atomic_json(output/'manifest.json',manifest)
     from .ontology_validation import validate_instances

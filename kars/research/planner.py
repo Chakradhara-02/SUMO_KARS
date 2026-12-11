@@ -4,7 +4,7 @@ import math
 import time
 from shapely.geometry import box
 from .reachability import OfflineReachability
-from .adjustment import adjust_reachable_set,assert_terminal_viability
+from .adjustment import adjust_reachable_set,assert_terminal_viability,ordered_induced_copy
 from .corridors import drivable_areas,ranked_corridors
 from .search import dynamic_programming,witness_dynamic_programming,layer_regions,SearchBudgetExceeded
 from .costs import merge_subcorridor
@@ -35,6 +35,7 @@ class ResearchPlan:
     relaxed_sources: tuple = ()
     infrastructure_relaxation_would_trigger: bool = False
     viability_diagnostics: dict | None = None
+    search_diagnostics: dict | None = None
 
     @property
     def feasible(self):return self.trajectory is not None and self.trajectory.feasible
@@ -98,7 +99,7 @@ class ResearchPlanner:
         for index,corridor in enumerate(candidates):
             suffix='' if index==0 else '_alternative_'+str(index)
             result.corridor=corridor
-            graph=adjusted.graph.subgraph(corridor.members).copy()
+            graph=ordered_induced_copy(adjusted.graph,corridor.members)
             result.search=run('dp'+suffix,lambda:dynamic_programming(graph,self.cost_weights,road_center,references))
             if not result.search.chain:
                 result.reason='Area sequence has no compatible sub-RS chain';continue

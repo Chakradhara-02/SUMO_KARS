@@ -19,7 +19,7 @@ import zipfile
 from .models import ROOT
 from .scenarios import SCENARIO_INFO
 from .simulation import SCENARIOS, ALGORITHMS, atomic_json
-from .storage import read_json
+from .storage import read_json, filesystem_path
 
 
 def process_alive(pid):
@@ -48,7 +48,7 @@ def process_alive(pid):
 
 class RunManager:
     def __init__(self, root=None):
-        self.root = Path(root) if root else ROOT/'outputs/runs'
+        self.root = filesystem_path(Path(root) if root else ROOT/'outputs/runs')
         self.root.mkdir(parents=True,exist_ok=True)
         self.lock = threading.RLock()
         self.processes = {}
@@ -57,7 +57,7 @@ class RunManager:
     def folder(self, run_id):
         if not run_id or any(c not in '0123456789abcdefghijklmnopqrstuvwxyz_-' for c in run_id):
             raise ValueError('Invalid run ID')
-        folder = self.root/run_id
+        folder = filesystem_path(self.root/run_id)
         if not folder.is_dir():
             raise ValueError('Run not found')
         return folder
@@ -107,7 +107,7 @@ class RunManager:
                 city_count=numeric('city_vehicles',180,20,600)
                 if not city_count.is_integer():raise ValueError('City traffic count must be an integer')
             run_id = time.strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6]
-            folder = self.root/run_id
+            folder = filesystem_path(self.root/run_id)
             folder.mkdir()
             atomic_json(folder/'control.json',{'action':'run','realtime_factor':values['realtime']})
             args = [sys.executable,str(ROOT/'main.py'),'run','--scenario',scenario,'--algorithm',algorithm,
@@ -147,7 +147,43 @@ class RunManager:
                     raise ValueError('Playback speed must be between 0 and 20')
                 control['realtime_factor'] = speed
             atomic_json(folder/'control.json',control)
+            if action == 'stop':
+                self._stop_owned_worker(run_id, folder)
             return control
+
+    def _stop_owned_worker(self, run_id, folder):
+        """Bound cleanup for a Popen handle created by this manager.
+
+        A legacy recovered PID alone is insufficient authority to force-kill a
+        process. Such runs keep the cooperative stop request and explicit record.
+        """
+        process = self.processes.get(run_id)
+        if process is None:
+            atomic_json(folder/'stop.json', {'mode': 'cooperative',
+                        'reason': 'recovered_worker_has_no_owned_handle'})
+            return
+        started = time.monotonic()
+        try:
+            process.wait(timeout=5)
+            mode, reason = 'graceful', 'worker_exited'
+        except subprocess.TimeoutExpired:
+            if process.poll() is not None:
+                mode, reason = 'graceful', 'worker_exited_after_grace'
+            else:
+                if os.name == 'nt':
+                    result = subprocess.run(['taskkill', '/PID', str(process.pid), '/T', '/F'],
+                        capture_output=True, timeout=3, creationflags=subprocess.CREATE_NO_WINDOW)
+                    if result.returncode and process.poll() is None:
+                        raise RuntimeError('Could not terminate the owned simulation process tree')
+                else:
+                    process.kill()
+                process.wait(timeout=2)
+                mode, reason = 'forced', 'grace_timeout'
+                status = read_json(folder/'status.json', {})
+                atomic_json(folder/'status.json', {**status, 'state': 'cancelled',
+                            'end_reason': 'forced_stop', 'stop_reason': reason})
+        atomic_json(folder/'stop.json', {'mode': mode, 'reason': reason,
+                    'returncode': process.returncode, 'elapsed_seconds': time.monotonic()-started})
 
     def select_parking(self,run_id,slot_id):
         from .parking import choose_slot
